@@ -217,8 +217,8 @@ entry:w6-shift-recap                  bddc31dfde  2026-11-27  Exam mid04, built 
 entry:w6-summary                      28552ee78b  2026-11-27  Exam mid04, built and checked
 entry:w6-techniques                   bc6ccbef59  2026-11-27  Exam mid04, built and checked
 exercise:backEdges                    8e5152f3e6  2026-11-30  Weekly DFS/BFS widgets: tree edges grow from the parent (reported by the user)
-exercise:bfOrder                      00f489300c  2026-11-25  Week 6, whole-week review with the review pack
-exercise:bfTable                      4b00962e55  2026-11-25  Week 6, whole-week review with the review pack
+exercise:bfOrder                      c738bc3545  2026-11-30  Exam mid22, built, content review with the review pack, and visual review
+exercise:bfTable                      4039c2e030  2026-11-30  Exam mid22, built, content review with the review pack, and visual review
 exercise:bfsByHand                    e29df0ec7b  2026-11-30  Weekly DFS/BFS widgets: tree edges grow from the parent (reported by the user)
 exercise:bipLeaves                    b0156aa294  2026-11-30  Exams mid25 and mid04, tree edges grew from the wrong end (reported by the user)
 exercise:bipartiteSums                eacf9a05b7  2026-11-27  Exam mid05, built, content review with the review pack, and visual review
@@ -232,10 +232,12 @@ exercise:countSpanning                25eea21738  2026-11-25  Week 3, whole-week
 exercise:cutVertex                    81bc6a8d6f  2026-11-30  Weekly DFS/BFS widgets: tree edges grow from the parent (reported by the user)
 exercise:deBruijnBuild                77785d1a8c  2026-11-24  Week 2, reviewed with the review pack
 exercise:deBruijnCount                8b9fbc3ad3  2026-11-27  Exam mid04, content review with the review pack
+exercise:deBruijnStrong               2a3c9e5078  2026-11-30  Exam mid22, built, content review with the review pack, and visual review
 exercise:deBruijnTrace                c9dc52735d  2026-11-24  Week 2, reviewed with the review pack
 exercise:dfsBfsLabels                 c90e0b4919  2026-11-30  Exams mid25 and mid04, tree edges grew from the wrong end (reported by the user)
 exercise:dfsByHand                    bb740bd2fc  2026-11-30  Weekly DFS/BFS widgets: tree edges grow from the parent (reported by the user)
 exercise:edgeBudget                   ba1caaddc8  2026-11-27  Exam mid04, content review with the review pack
+exercise:eulerAddDirected             a7f72563df  2026-11-30  Exam mid22, built, content review with the review pack, and visual review
 exercise:eulerBfsBuild                877e5ec20b  2026-11-30  Exams mid25 and mid04, tree edges grew from the wrong end (reported by the user)
 exercise:eulerClassify                dca00f2990  2026-11-24  Week 2, reviewed with the review pack
 exercise:eulerHam                     ff7622915d  2026-11-27  Exam mid04, content review with the review pack
@@ -246,20 +248,24 @@ exercise:findRoots                    5091ec1e31  2026-11-25  Week 3, whole-week
 exercise:flipEdge                     1267a081c8  2026-11-30  Exam mid25, built, content review with the review pack, and visual review
 exercise:fwByHand                     49d4b5c031  2026-11-25  Week 6, whole-week review with the review pack
 exercise:fwClaims                     7e2bbd357c  2026-11-27  Exam mid05, built, content review with the review pack, and visual review
-exercise:fwFirstDrop                  36b0b743ec  2026-11-30  Exam mid23, built, content review with the review pack, and visual review
+exercise:fwFirstDrop                  486e83234b  2026-11-30  Exam mid22, built, content review with the review pack, and visual review
 exercise:fwWeights                    8f2aad1d04  2026-11-30  Exam mid25, built, content review with the review pack, and visual review
-exercise:graphConditions              cabf5817bc  2026-11-30  Exam mid23, built, content review with the review pack, and visual review
+exercise:graphConditions              9a2d20c664  2026-11-30  Exam mid22, built, content review with the review pack, and visual review
 exercise:graphFigure                  4b54328b00  2026-11-30  Exam mid25, built, content review with the review pack, and visual review
 exercise:handshake                    943e6673fe  2026-11-24  Week 1, first review with the review pack
 exercise:happyRoot                    0dd867bcc9  2026-11-30  Exam mid23, built, content review with the review pack, and visual review
 exercise:identifyTrees                aab3e6dd43  2026-11-25  Week 3, whole-week review with the review pack
 exercise:labelDistances               2cff131ab1  2026-11-25  Week 4, whole-week review with the review pack
 exercise:minimalTree                  b15812b7c7  2026-11-25  Week 3, whole-week review with the review pack
+exercise:negFromSource                ea2a992c08  2026-11-30  Exam mid22, built, content review with the review pack, and visual review
 exercise:order                        49ea1d6cf0  2026-11-24  Week 1, first review with the review pack
+exercise:piTie                        021b593590  2026-11-30  Exam mid22, built, content review with the review pack, and visual review
 exercise:relaxTool                    70d2e799b8  2026-11-25  Week 4, whole-week review with the review pack
+exercise:removeForTopo                e2ca7b119c  2026-11-30  Exam mid22, built, content review with the review pack, and visual review
 exercise:represent                    9c54f6c9b9  2026-11-24  Week 1, first review with the review pack
 exercise:roundPaths                   8d169da87e  2026-11-30  Exam mid23, built, content review with the review pack, and visual review
 exercise:shiftFix                     c820eef73e  2026-11-25  Week 5, whole-week review with the review pack
+exercise:sinkhole                     97547d5a15  2026-11-30  Exam mid22, built, content review with the review pack, and visual review
 exercise:spByHand                     ee5eccfa1c  2026-11-30  Exam mid25, built, content review with the review pack, and visual review
 exercise:spClaims                     99b3d7de45  2026-11-30  Weekly DFS/BFS widgets: tree edges grow from the parent (reported by the user)
 exercise:spEdgeCount                  ec99dfbea9  2026-11-25  Week 6, whole-week review with the review pack
@@ -273,7 +279,7 @@ exercise:upgradePick                  8def17b6bc  2026-11-30  Exams mid25 and mi
 exercise:weightedPath                 05c9fcd314  2026-11-25  Week 4, whole-week review with the review pack
 exercise:whichTreeEx1                 7f28bd3d13  2026-11-25  Week 3, whole-week review with the review pack
 exercise:whichTreeEx7                 df48f9db84  2026-11-25  Week 3, whole-week review with the review pack
-file:css/exam.css                     7acc4181bc  2026-11-30  Exam mid23, built, content review with the review pack, and visual review
+file:css/exam.css                     7acc4181bc  2026-11-30  Exam mid22, built, content review with the review pack, and visual review
 file:js/algo-view.js                  ec501da91b  2026-11-30  Exam mid25, built, content review with the review pack, and visual review
 file:js/algorithms/anagram.js         d0e1095382  2026-11-24  Week 1, first review with the review pack
 file:js/algorithms/bfs.js             f70d174dc9  2026-11-27  Exam mid05, built, content review with the review pack, and visual review
@@ -287,20 +293,23 @@ file:js/algorithms/source-removal.js  2d3360fbfa  2026-11-24  Week 1, first revi
 file:js/algorithms/sssp.js            a1098c6b0b  2026-11-27  Exam mid04, content review with the review pack
 file:js/algorithms/toposort.js        3186987d04  2026-11-25  Week 1, first review with the review pack
 file:js/algorithms/tournament.js      bbcbd5fbcd  2026-11-24  Week 2, reviewed with the review pack
-file:js/exam.js                       226a3f8780  2026-11-30  Exam mid23, built, content review with the review pack, and visual review
-file:js/graph-logic.js                8239b47e6a  2026-11-30  Exam mid23, built, content review with the review pack, and visual review
+file:js/exam.js                       226a3f8780  2026-11-30  Exam mid22, built, content review with the review pack, and visual review
+file:js/graph-logic.js                96a9014d21  2026-11-30  Exam mid22, built, content review with the review pack, and visual review
 file:js/render.js                     35d91147bd  2026-11-27  Exam mid04, content review with the review pack
-file:past-exams/index.html            719346dd50  2026-11-30  Exam mid23, built, content review with the review pack, and visual review
+file:past-exams/index.html            6fbcc4ca94  2026-11-30  Exam mid22, built, content review with the review pack, and visual review
 file:past-exams/mid04/index.html      11c9c24591  2026-11-27  Exam mid04, moved to past-exams/
 file:past-exams/mid04/mid04.js        d71d543713  2026-11-27  Exam mid04, moved to past-exams/
 file:past-exams/mid05/index.html      a7ba6dc664  2026-11-27  Exam mid05, built, content review with the review pack, and visual review
 file:past-exams/mid05/mid05.js        91cc2a46e2  2026-11-27  Exam mid05, built, content review with the review pack, and visual review
+file:past-exams/mid22/index.html      c19bcdac5f  2026-11-30  Exam mid22, built, content review with the review pack, and visual review
+file:past-exams/mid22/mid22.js        81d8b88672  2026-11-30  Exam mid22, built, content review with the review pack, and visual review
 file:past-exams/mid23/index.html      d365191f4f  2026-11-30  Exam mid23, built, content review with the review pack, and visual review
 file:past-exams/mid23/mid23.js        a7f6028c76  2026-11-30  Exam mid23, built, content review with the review pack, and visual review
 file:past-exams/mid25/index.html      73034128eb  2026-11-30  Weekly DFS/BFS widgets: tree edges grow from the parent (reported by the user)
 file:past-exams/mid25/mid25.js        7dcbabf18f  2026-11-30  Weekly DFS/BFS widgets: tree edges grow from the parent (reported by the user)
 file:tools/checks/exam-mid04.js       165bd9e9a0  2026-11-27  Exam mid04, moved to past-exams/
 file:tools/checks/exam-mid05.js       2ffe68380a  2026-11-27  Exam mid05, built, content review with the review pack, and visual review
+file:tools/checks/exam-mid22.js       652116de51  2026-11-30  Exam mid22, built, content review with the review pack, and visual review
 file:tools/checks/exam-mid23.js       386102e77e  2026-11-30  Exam mid23, built, content review with the review pack, and visual review
 file:tools/checks/exam-mid25.js       8c705dcd19  2026-11-30  Weekly DFS/BFS widgets: tree edges grow from the parent (reported by the user)
 file:tools/checks/week1.js            c9b5452b07  2026-11-24  Week 1, first review with the review pack
@@ -333,6 +342,16 @@ graph:2005E6                          9ab0077197  2026-11-27  Exam mid05, built,
 graph:2005E8a                         ac41bf9329  2026-11-27  Exam mid05, built, content review with the review pack, and visual review
 graph:2005E8b                         2758e0882a  2026-11-27  Exam mid05, built, content review with the review pack, and visual review
 graph:2005E9                          63ffa5f371  2026-11-27  Exam mid05, built, content review with the review pack, and visual review
+graph:2022E11                         9dbeca383f  2026-11-30  Exam mid22, built, content review with the review pack, and visual review
+graph:2022E12                         947afbafd2  2026-11-30  Exam mid22, built, content review with the review pack, and visual review
+graph:2022E13                         07cacc0f7f  2026-11-30  Exam mid22, built, content review with the review pack, and visual review
+graph:2022E2                          b02d74e186  2026-11-30  Exam mid22, built, content review with the review pack, and visual review
+graph:2022E25                         2b9f3756bd  2026-11-30  Exam mid22, built, content review with the review pack, and visual review
+graph:2022E3                          55541b19f9  2026-11-30  Exam mid22, built, content review with the review pack, and visual review
+graph:2022E3′                         fee663d8cc  2026-11-30  Exam mid22, built, content review with the review pack, and visual review
+graph:2022E42                         f26ddc2c74  2026-11-30  Exam mid22, built, content review with the review pack, and visual review
+graph:2022E43a                        7b463e8998  2026-11-30  Exam mid22, built, content review with the review pack, and visual review
+graph:2022E43b                        77d916f423  2026-11-30  Exam mid22, built, content review with the review pack, and visual review
 graph:2023E11                         fa50769bbb  2026-11-30  Exam mid23, built, content review with the review pack, and visual review
 graph:2023E12                         2c770e3ab2  2026-11-30  Exam mid23, built, content review with the review pack, and visual review
 graph:2023E13                         b0941e4873  2026-11-30  Exam mid23, built, content review with the review pack, and visual review
@@ -687,7 +706,35 @@ Decided in a review, with the reason. A reviewer should not raise these again.
 - **Added examples and names, all tagged:** 1.3's graph (satisfies a–c, its BFS(b) tree is the path c-a-b-d-e); 2.3's sparseExample (sizes 1002, 2001, 3000; bars on a log scale); 2.4's three DAGs on 1..14; Q4's happy graph v1..v6 (root v6). The question titles are headings, untagged, as on the other exams.
 - **No score table in the exam:** the intro gives each question's points from its header.
 
+### Exam mid22 (past-exams/mid22/, Exams/MidTermExams/mid22sol.pdf, 12.12.22)
+- **The stems and official solutions are copied word for word**, typos kept ("need to visit", "alg.on", "Θ(|E|'+|V|')", "x = 3" boxed). The 2.1 table is the exam's (column titles, rows 1–10, rows 9–10 empty) with the solution's values. The official drawings of 1.1 and 1.2 are graphFigure drawings inside the box. 2.5a's official box holds only the underlined answer (כן): the PDF has no text for it. Subscripts 0/1 in question 3 are typeset as <sub>, as in the PDF.
+- **Question 2's numbering** is the exam's ("1." … "5."); the page titles them 2.1–2.5, and 2.5 is two entries (2.5a, a כן/לא choice; 2.5b, open).
+- **⚠️ 1.1:** "Every Hamilton path that begins in b, need to visit b more than once" is garbled; meant: no Hamiltonian path starts at b. The graph's Hamiltonian paths are abced, abdec and reverses (computed).
+- **⚠️ 1.2 (user's decision: ⚠️, not only an explanation):** the step "removing v leaves two components ⇒ v has two children in every DFS(v)" uses root children = components of G − v; 3R43 gives only the ≥ 2 direction. Checked on every connected graph on 5 vertices.
+- **⚠️ 1.3:** the solution writes d(s,·) for the source a.
+- **⚠️ 4.1 (user's decision):** the solution shows only that 2^(n−1) edges can be removed (|E| = 2^n, the Hamiltonian cycle keeps 2^(n−1)), not that more cannot (every vertex needs an out-edge); "every De-Bruijn graph" is proved in 2R32 for G(2,n). Brute force n = 2, 3, 4: 2, 4, 8.
+- **Not ⚠️, explained as added:** 2.5b's "the proof of Dijkstra is valid" (the negative edge lies inside the first two vertices out of Q); 4.3's third option is impossible since v.d ≥ d(s,v); 2.2's "arbitrary order" is exact (210 of 5040 orders, exactly those with SA<AB<BC<CD); 2.4's set is the only one of size 3.
+- **Added examples and names, all tagged:** 1.3's graph (a→b 3, a→c 0, a→d 6, b→e 5, c→e 8, d→e 4); 2.5b's graph s, x, y, z with four choices of negative edge; question 3's network s, a, b, c, t and its G′; 4.2's DAG on 1..7 (δ(2,6) drops at k = 3, 5); 4.3's graph s, p, q, v in two edge orders. 4.1 reuses G(2,3) of 2L29 and G(2,4) of 2025E13. The exam's graph names (S, A, B, C, D) are the exam's.
+- **No score table in the exam:** the intro gives each question's points from its header.
+
 ## Reviews
+
+### 2026-11-30: Exam mid22, built, content review with the review pack, and visual review
+- **Scope:** the new page past-exams/mid22/ (13 entries: 3 open in Q1, 2.1–2.4 and 2.5b open, 2.5a כן/לא, Q3 open, 4.1–4.3 choice) against the 7 pages of Exams/MidTermExams/mid22sol.pdf; the 2022E graphs and the new widgets piTie, removeForTopo, eulerAddDirected, negFromSource, sinkhole, deBruijnStrong in js/exercises.js; graphConditions (cases 2211, 2212), bfTable/bfOrder (data-source, data-official) and fwFirstDrop (data-graphs, `pair`; mid23 unchanged); bfsAllRunTrees, bfsLeafCounts, hamiltonianPathFrom, eulerPathFrom, eulerSurplus, stronglyConnected, sinkholeGraph, sinkholeByCopies, sinkholeBrute in js/graph-logic.js; past-exams/index.html; tools/checks/exam-mid22.js. Pack: `node tools/review-pack.js exam mid22` (flags cleared: the 6 NUM? are question numbers). Reviewer P (prose) and Reviewer C (code).
+- **Consultation:** C agreed with P1; P agreed with C3 and did not open the code for C1, C2, which the builder reproduced (C1 in the page, C2 by reading the branch).
+- **Checked and found correct:** coverage of all 7 pages, every stem, option, table and official solution word for word, the answer keys against the underlines, the tags, every ⚠️ note (P); the copied graphs edge by edge, the added examples' premises, G′ against the official algorithm, the checks' PDF values, every widget sentence and logic comment except C1, C2 (C). check-answers all passed, make-inventory clean; VisualCheck.run('X'): 10 animation runs end ok, back/forward the same, 390px light and dark, nothing clipped (after V1); console clean; a right and a wrong move in every widget and on the option buttons; edges grow from the vertex the run comes from (animate() logged in sinkhole and graphConditions); hover cards, search, the viewer ("בוחן 12.12.22, עמוד 5 מתוך 7"), "נלמד ב" links to the weekly page; the weekly page and mid23 load cleanly with their widgets unchanged.
+- **Not testable from the page:** smooth motion.
+
+| # | Kind | Finding | Decision |
+|---|---|---|---|
+| V1 | layout | 2.4's in/out badge beside S and G₂,₄'s side loops in 4.1 ran past the viewBox | Shorter badge (in ↘ out ↗); deBruijnStrong draws 10% narrower |
+| V2 | sheet | VisualCheck.sheet shows −6 as "6-" | Only the sheet (RTL clone); the page shows −6. No change |
+| P1 | false | 4.1 ⚠️ called "every De-Bruijn graph" too broad; the fact holds for every G(σ,n) | Agreed (C): the note now says only that 2R32 proves it for G(2,n) |
+| P2 | minor | 2.1 explain: "B gets its value through C" is loose | Reworded: values along paths that start S→C |
+| P3 | minor | 2.5b/Q3 explanations cite 5L30, not in the pack | Kept: 5L30 is the lecture's Dijkstra correctness proof |
+| C1 | false | graphConditions 2211: b with no edges gave "the odd vertices are , not b" | Fixed: "b has no edges" |
+| C2 | false | negFromSource: "the previous choice shows it can fail" | Fixed: "w(y,x) = −3 shows that it can fail" |
+| C3 | missing | explanations quoted random-test counts no check reproduced | Agreed (P): the checks now assert exact counts (11,863/11,863, 230/15,467; 600 DAGs, 3,324 drops; 4,000 graphs) and the page quotes them |
 
 ### 2026-11-30: Exam mid23, built, content review with the review pack, and visual review
 - **Scope:** the new page past-exams/mid23/ (9 open questions) against the 6 pages of Exams/MidTermExams/mid23sol.pdf; the 2023E graphs and the new widgets graphConditions, sparseBfs, fwFirstDrop, roundPaths, happyRoot in js/exercises.js; dfsRootChildCounts, bfsTwoLeafTrees, sparseExample, restrictedPath, roundUp8, roundLastGraph, roundLastByCopies, roundLastByEdges, commonSources, isHappy, happyInduction in js/graph-logic.js; css/exam.css; past-exams/index.html; tools/checks/exam-mid23.js. Pack: `node tools/review-pack.js exam mid23` (flags cleared: the 7 NUM? are question numbers). Reviewer P (prose) and Reviewer C (code).

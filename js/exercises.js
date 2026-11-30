@@ -308,6 +308,56 @@ window.Exercises = (function () {
     G['2023E3′'] = { title: 'G′: V0 on top, V1 below (built from the solution\'s step 1)', directed: true, start: 's0', height: 340,
       nodes: gp.ids.map(v => [v, ...pos[v]]), edges: gp.wedges.map(([a, b]) => [a, b]), weights: gp.wedges.map(e => e[2]), labels: sub23(gp.ids) };
   })();
+  /* Past exam: midterm 12.12.22 (Exams/MidTermExams/mid22sol.pdf), key = 2022E + question (1.1 → 11).
+     The exam draws the official answers of 1.1 and 1.2 (pages 1, 2) and the graph of question 2
+     (page 3). 1.3, 2.5b, question 3, 4.2 and 4.3 draw nothing: their graphs are added examples,
+     and the page tags them as added. */
+  Object.assign(G, {
+    /* 1.1: the official answer (page 1) */
+    '2022E11': { title: 'The official answer to 1.1 (page 1)', directed: false, start: 'b', nodes: nodes('b,250,40 c,110,115 a,420,140 d,250,200 e,130,250'),
+      edges: pairs(['b-c', 'b-d', 'b-a', 'c-e', 'e-d']) },
+    /* 1.2: the official answer (page 2) */
+    '2022E12': { title: 'The official answer to 1.2 (page 2)', directed: false, start: 'a', nodes: nodes('b,250,40 a,110,120 c,420,145 d,250,190 e,130,250'),
+      edges: pairs(['a-b', 'b-c', 'a-d', 'a-e', 'e-d']) },
+    /* 1.3: satisfies (a) and (b): the shortest paths a-b-e and a-c-e both weigh 8; a-d-e weighs 10 */
+    '2022E13': { title: '1.3: an example with (a) and (b) (added)', directed: true, start: 'a', nodes: nodes('a,50,145 b,250,40 d,250,145 c,250,250 e,450,145'),
+      edges: pairs(['a>b', 'a>c', 'a>d', 'b>e', 'c>e', 'd>e']), weights: [3, 0, 6, 5, 8, 4] },
+    /* Question 2: the exam's drawing (page 3). The edges are listed in the question's sweep order,
+       SC, CD, CA, AB, BD, SA, BC, so Bellman-Ford relaxes them in that order. */
+    '2022E2': { title: 'The exam\'s graph G (page 3)', directed: true, start: 'S', nodes: nodes('S,60,255 A,230,255 C,230,145 B,400,145 D,400,35'),
+      edges: pairs(['S>C', 'C>D', 'C>A', 'A>B', 'B>D', 'S>A', 'B>C']), weights: [3, 2, 2, 2, 10, -6, 5] },
+    /* 2.5b: one edge at a time carries a negative weight (added). variants[i].neg = the edge, or null. */
+    '2022E25': { title: '2.5b: a small graph (added)', directed: true, start: 's', nodes: nodes('s,60,145 x,250,50 y,250,240 z,440,50'),
+      edges: pairs(['s>x', 's>y', 'y>x', 'x>z']), weights: [2, 4, 3, 2],
+      variants: [{ neg: null, label: 'No negative edge' }, { neg: 's>x', w: -2, label: 'w(s,x) = −2' }, { neg: 'y>x', w: -3, label: 'w(y,x) = −3' }, { neg: 'x>z', w: -1, label: 'w(x,z) = −1' }] },
+    /* Question 3: a road network with the sinkhole at b (added). c is fastest through b, a and t are not. */
+    '2022E3': { title: 'Question 3: roads, the sinkhole at b (added)', directed: true, start: 's', sink: 'b', nodes: nodes('s,50,145 a,200,45 b,200,245 c,350,245 t,450,95'),
+      edges: pairs(['s>a', 's>b', 'a>c', 'b>c', 'a>t', 'c>t', 'b>a']), weights: [4, 1, 12, 2, 11, 1, 5] },
+    /* 4.3: two shortest paths from s to v, s-v (1 edge) and s-p-q-v (3 edges), both of weight 4 (added).
+       The same graph twice, with the edges in two orders for Bellman-Ford. */
+    '2022E43a': { title: '4.3: the long path\'s edges in reverse order (added)', directed: true, start: 's', nodes: nodes('s,60,200 p,170,60 q,330,60 v,440,200'),
+      edges: pairs(['q>v', 'p>q', 's>p', 's>v']), weights: [2, 1, 1, 4] },
+    '2022E43b': { title: '4.3: the long path\'s edges in path order (added)', directed: true, start: 's', nodes: nodes('s,60,200 p,170,60 q,330,60 v,440,200'),
+      edges: pairs(['s>p', 'p>q', 'q>v', 's>v']), weights: [1, 1, 2, 4] },
+  });
+  /* 4.2: a DAG on 1..7, numbered in topological order and drawn on a line (added). The arcs a path
+     from 2 to 6 can use go above the line, the rest below. δ(2,6) drops at k = 3 and k = 5. */
+  (function () {
+    const list = [['1>2', 1], ['1>3', 1], ['1>6', 2], ['2>3', 2], ['2>4', 1], ['2>6', 9], ['3>6', 2], ['3>7', 1], ['4>5', 1], ['5>6', 1], ['6>7', 1]];
+    const edges = list.map(([e]) => e.split('>')), x = v => 40 + (v - 1) * 70;
+    const up = ([a, b]) => +a >= 2 && +b <= 6;
+    G['2022E42'] = { title: '4.2: a DAG on 1..7, in topological order (added)', directed: true, width: 500, height: 290, pair: ['2', '6'],
+      nodes: Array.from({ length: 7 }, (_, i) => [String(i + 1), x(i + 1), 150]), edges, weights: list.map(([, w]) => w),
+      bends: Object.fromEntries(edges.filter(([a, b]) => b - a > 1).map(e => [e.join('>'), (up(e) ? -22 : 18) * (e[1] - e[0])])) };
+  })();
+  /* 2022E3′: G′ of question 3, built by GraphLogic.sinkholeGraph as the official solution defines it.
+     V0 on top, V1 below; the only edge between them is (b0,b1). */
+  (function () {
+    const g = G['2022E3'], gp = L.sinkholeGraph(g.nodes.map(n => n[0]), g.edges.map(([a, b], i) => [a, b, g.weights[i]]), g.sink);
+    const pos = { s0: [40, 80], a0: [150, 25], b0: [150, 140], c0: [290, 140], t0: [380, 50], s1: [120, 300], a1: [230, 210], b1: [230, 320], c1: [370, 320], t1: [460, 225] };
+    G['2022E3′'] = { title: 'G′: V0 on top, V1 below (built from the solution\'s step 1)', directed: true, start: 's0', height: 350,
+      nodes: gp.ids.map(v => [v, ...pos[v]]), edges: gp.wedges.map(([a, b]) => [a, b]), weights: gp.wedges.map(e => e[2]), labels: sub23(gp.ids) };
+  })();
   /* 4L11 draws the same graph and the same lists as 3L31 */
   G['4L11'] = Object.assign({}, G['3L31'], { title: 'The lecture graph (slide 11)', start: '1' });
   /* 5R15: G′ of Exercise 3 is built from G by GraphLogic.almostValidGraph (5R16), laid out as the slide draws it */
@@ -2611,6 +2661,9 @@ window.Exercises = (function () {
     /* data-graphs: the graphs offered (default 5L48). Up to 7 edges, every order is tried;
        above that (6R8 has 11), an order that follows a shortest-path tree gives the fewest. */
     const keys = (host.dataset.graphs || '5L48').split(',');
+    /* data-source: whose order the graph's edge list is ('slide' by default, 'exam' on an exam page);
+       data-official: an order to offer as well, as edge names (an exam's official answer) */
+    const src = host.dataset.source || 'slide', official = host.dataset.official ? host.dataset.official.split(',') : null;
     host.innerHTML = `<div class="ex"><p class="ex-title">Try it: order the edges, count the sweeps</p>
       <p class="ex-hint" data-hint></p>
       <div class="ex-controls" data-c></div>
@@ -2673,7 +2726,7 @@ window.Exercises = (function () {
         const howBest = tried ? `computed over all ${[...Array(g.edges.length).keys()].reduce((x, i) => x * (i + 1), 1)} orders` : 'an order that follows a shortest-path tree reaches it, and no order can do better, because the first sweep always updates something';
         say(msg, `Final: ${ids.map(v => `${v}.d = ${fmtD(d[v])}`).join(', ')}. Your order needed ${upd} ${upd === 1 ? 'sweep' : 'sweeps'} with updates, ${total} in all. ${why} ${isBest
           ? `That is the fewest possible on this graph (${howBest})${best.updating === 1 ? ': the first sweep already found every distance' : ''}.`
-          : `The fewest possible is ${best.updating}: try an order where each edge of a shortest path comes before the next edge on that path. (The slide's order needs ${slide.updating}.)`}`, isBest ? 'ok' : undefined);
+          : `The fewest possible is ${best.updating}: try an order where each edge of a shortest path comes before the next edge on that path. (The ${src}'s order needs ${slide.updating}.)`}`, isBest ? 'ok' : undefined);
       });
       stop = seq(steps, 420);
     }
@@ -2691,12 +2744,15 @@ window.Exercises = (function () {
       run();
     });
     if (keys.length > 1) c.append(presetSelect(keys, k => { setGraph(k); load(); }));
-    c.append(makeBtn('Use the slide\'s order', null, () => {
-      load(); chosen = g.edges.map((_, i) => i);
+    const useOrder = (idx, what) => {
+      load(); chosen = idx;
       chosen.forEach(i => vertexToken(orderBox, label(i), gv.edgeEl(`e${i}`)));
-      say(msg, `The slide's order: ${chosen.map(label).join(', ')}. Running the sweeps…`);
+      say(msg, `${what}: ${chosen.map(label).join(', ')}. Running the sweeps…`);
       run();
-    }), makeBtn('Clear', null, load));
+    };
+    c.append(makeBtn(`Use the ${src}'s order`, null, () => useOrder(g.edges.map((_, i) => i), `The ${src}'s order`)));
+    if (official) c.append(makeBtn('Use the official answer\'s order', null, () => useOrder(official.map(n => g.edges.findIndex(e => e.join('') === n)), 'The official answer\'s order, with the edges it leaves free put last')));
+    c.append(makeBtn('Clear', null, load));
     setGraph(keys[0]);
     load();
   }
@@ -2846,7 +2902,7 @@ window.Exercises = (function () {
     const run = L.bellmanFordRun(ids, all, g.start);
     const rowsN = run.sweeps.length;
     host.innerHTML = `<div class="ex"><p class="ex-title">Try it: fill in the table</p>
-      <p class="ex-hint">The edges are relaxed in the slide's order, ${g.edges.map(e => e.join('')).join(', ')}. For each cell, type the new value of v.d after relax(u, v), or press "No change".</p>
+      <p class="ex-hint">The edges are relaxed in the ${host.dataset.source || 'slide'}'s order, ${g.edges.map(e => e.join('')).join(', ')}. For each cell, type the new value of v.d after relax(u, v), or press "No change".</p>
       <div class="ex-controls" data-c></div>
       <div class="dfs-stage"><div class="ex-graph"></div>
         <div class="table-wrap"><table class="bf-table"><thead><tr><th></th>${g.edges.map(e => `<th>${e.join('')}</th>`).join('')}</tr></thead>
@@ -3895,6 +3951,9 @@ window.Exercises = (function () {
       11: { directed: true, official: '2023E11', title: 'build a simple directed graph in which every vertex is a root, with no Hamiltonian cycle' },
       12: { directed: false, official: '2023E12', title: 'build a graph with 6 edges, out-degree(a) = 2 in every DFS(a), and an Euler path that is not a cycle' },
       13: { directed: false, example: '2023E13', title: 'try to build a graph with all four conditions' },
+      /* 2022/23 (mid22) */
+      2211: { directed: false, official: '2022E11', title: 'build a graph where every BFS(b) tree has three leaves, with an Euler path from b and no Hamiltonian path from b' },
+      2212: { directed: false, official: '2022E12', title: 'build a graph with 5 edges, out-degree(a) = 2 in every DFS(a) and out-degree(b) = 2 in every DFS(b)' },
     }[q];
     const base = G[cfg.official || cfg.example], V = idsOf(base);
     host.innerHTML = `<div class="ex"><p class="ex-title">Try it: ${cfg.title}</p>
@@ -3907,6 +3966,20 @@ window.Exercises = (function () {
     const same = (e, a, b) => (cfg.directed ? e[0] === a && e[1] === b : e.includes(a) && e.includes(b));
     const show = e => (cfg.directed ? `${e[0]}→${e[1]}` : `${e[0]}–${e[1]}`);
     function judge() {
+      if (q === '2211') {
+        const connected = L.components(V, es, false).length === 1, counts = connected ? L.bfsLeafCounts(V, es, 'b') : [];
+        const ham = L.hamiltonianPathFrom(V, es, 'b'), eu = L.eulerPathFrom(V, es, 'b'), odd = L.oddVertices(V, es);
+        return { ham: null, rows: [[connected, connected ? 'simple, connected and undirected' : 'not connected'],
+          [connected && counts.length === 1 && counts[0] === 3, !connected ? 'BFS(b) does not reach every vertex' : counts.length === 1 ? `every BFS(b) tree has ${counts[0]} ${counts[0] === 1 ? 'leaf' : 'leaves'} (all runs)` : `BFS(b) trees have ${counts.join(' or ')} leaves, depending on the run`],
+          [eu, eu ? (odd.length ? `an Euler path from b: the odd vertices are ${odd.join(' and ')}` : 'an Euler path from b: every degree is even (an Euler cycle)') : !es.length ? 'no Euler path: no edges yet' : `no Euler path from b: ${!es.some(e => e.includes('b')) ? 'b has no edges' : L.eulerStatus(V, es, false).kind === 'none' ? (L.connectedExceptIsolated(V, es) ? `${odd.length} odd vertices` : 'the edges are not connected') : `the odd vertices are ${odd.join(' and ')}, not b`}`],
+          [!ham, ham ? `a Hamiltonian path from b: ${ham.join(' – ')}` : 'no Hamiltonian path from b (exhaustive search)']] };
+      }
+      if (q === '2212') {
+        const kids = r => (es.some(e => e.includes(r)) ? L.dfsRootChildCounts(V, es, r) : [0]), ca = kids('a'), cb = kids('b');
+        const connected = L.components(V, es, false).length === 1;
+        const row = (r, c) => [c.length === 1 && c[0] === 2, c.length === 1 ? `out-degree(${r}) = ${c[0]} in every run of DFS(${r})` : `out-degree(${r}) is ${c.join(' or ')}, depending on the run of DFS(${r})`];
+        return { ham: null, rows: [[connected, connected ? 'simple, connected and undirected' : 'not connected'], [es.length === 5, `${es.length} edges (the question asks for 5)`], row('a', ca), row('b', cb)] };
+      }
       if (q === '11') {
         const roots = L.rootsOf(V, es), ham = L.hamiltonianCycle(V, es, true);
         return { ham: null, rows: [[true, 'simple and directed: no self-loops, no parallel edges'],
@@ -4010,11 +4083,14 @@ window.Exercises = (function () {
     load(0);
   }
 
-  /* 2.4 (2023/24): Floyd-Warshall on a topologically numbered DAG; δᵏ(7,13) as k grows */
+  /* 2.4 (2023/24): Floyd-Warshall on a topologically numbered DAG; δᵏ(7,13) as k grows.
+     Also 4.2 (2022/23), with data-graphs (one key, whose `pair` is [i, j]): there every drop of
+     δᵏ(i,j) is collected, not only the first. */
   function fwFirstDrop(host) {
-    const keys = ['2023E24a', '2023E24b', '2023E24c'];
-    host.innerHTML = `<div class="ex"><p class="ex-title">Try it: when can δᵏ(7,13) first go down?</p>
-      <p class="ex-hint">Added DAGs on 1..14, numbered in topological order: every edge goes from left to right. "Next k" lets vertex k be an internal vertex. The arcs a path from 7 to 13 can use are drawn above the line.</p>
+    const keys = host.dataset.graphs ? host.dataset.graphs.split(',') : ['2023E24a', '2023E24b', '2023E24c'];
+    const [I, J] = G[keys[0]].pair || ['7', '13'], all = !!G[keys[0]].pair, N = G[keys[0]].nodes.length;
+    host.innerHTML = `<div class="ex"><p class="ex-title">Try it: ${all ? `at which k can δᵏ(${I},${J}) go down?` : `when can δᵏ(${I},${J}) first go down?`}</p>
+      <p class="ex-hint">${all ? `An added DAG on 1..${N}` : `Added DAGs on 1..${N}`}, numbered in topological order: every edge goes from left to right. "Next k" lets vertex k be an internal vertex. The arcs a path from ${I} to ${J} can use are drawn above the line.</p>
       <div class="ex-controls" data-c></div><div class="ex-graph wide"></div><div class="dk-chips" data-row></div>
       <div class="ex-msg" aria-live="polite"></div></div>`;
     const c = host.querySelector('[data-c]'), box = host.querySelector('.ex-graph'), rowBox = host.querySelector('[data-row]'), msg = host.querySelector('.ex-msg');
@@ -4022,7 +4098,7 @@ window.Exercises = (function () {
     const showPath = () => {
       stop();
       g.edges.forEach((_, i) => gv.setEdgeState(`e${i}`, ''));
-      const p = L.restrictedPath(ids, w, '7', '13', k).path;
+      const p = L.restrictedPath(ids, w, I, J, k).path;
       if (p) stop = seq(p.slice(1).map((v, i) => () => { const j = eIndex(g, p[i], v); gv.setEdgeState(`e${j}`, 'out'); drawFrom(gv, g, j, p[i]); }), 260);
       return p;
     };
@@ -4030,36 +4106,42 @@ window.Exercises = (function () {
     function load(key) {
       run(); run = () => {};
       curKey = key; g = G[key]; ids = idsOf(g); w = wedgesOf(g); k = 0;
-      row = L.floydWarshall(ids, w).steps.map(m => m[6][12]);
-      gv = gvWeighted(box, g, { width: g.width, height: g.height, r: 15 });
-      ['7', '13'].forEach(v => gv.setNodeState(v, 'target'));
+      row = L.floydWarshall(ids, w).steps.map(m => m[ids.indexOf(I)][ids.indexOf(J)]);
+      gv = gvWeighted(box, g, { width: g.width, height: g.height, r: all ? 18 : 15 });
+      [I, J].forEach(v => gv.setNodeState(v, 'target'));
       rowBox.innerHTML = row.map((_, x) => `<span class="chip">k=${x}: ${x === 0 ? fmtD(row[0]) : '?'}</span>`).join('');
       chip(0).classList.add('on');
       const p = showPath();
-      say(msg, `k = 0: no internal vertex is allowed, so only the edge (7,13) counts: δ⁰(7,13) = ${fmtD(row[0])}${p ? '' : ' (there is no such edge)'}.`);
+      say(msg, `k = 0: no internal vertex is allowed, so only the edge (${I},${J}) counts: δ⁰(${I},${J}) = ${fmtD(row[0])}${p ? '' : ' (there is no such edge)'}.`);
     }
     function next() {
-      if (k === 14) { const first = row.findIndex((x, i) => i > 0 && x < row[i - 1]); say(msg, `Done. The first k with δᵏ(7,13) < δᵏ⁻¹(7,13) was k = ${first}.`, 'ok'); return false; }
-      if (k > 0) gv.setNodeState(String(k), k === 7 || k === 13 ? 'target' : 'ready');
+      if (k === N) {
+        const drops = row.map((x, i) => (i > 0 && x < row[i - 1] ? i : 0)).filter(Boolean);
+        if (all) say(msg, `Done. δᵏ(${I},${J}) < δᵏ⁻¹(${I},${J}) at k = ${drops.join(' and ')}: ${drops.every(x => +I < x && x < +J) ? `every time, ${I} < k < ${J}` : 'NOT always between them'}.`, 'ok');
+        else say(msg, `Done. The first k with δᵏ(${I},${J}) < δᵏ⁻¹(${I},${J}) was k = ${drops[0]}.`, 'ok');
+        return false;
+      }
+      if (k > 0) gv.setNodeState(String(k), String(k) === I || String(k) === J ? 'target' : 'ready');
       chip(k).classList.remove('on');
       k++;
       const v = String(k), was = row[k - 1], now = row[k];
-      if (k !== 7 && k !== 13) gv.setNodeState(v, 'cur');
+      if (v !== I && v !== J) gv.setNodeState(v, 'cur');
       pop(gv.nodeEl(v));
       chip(k).textContent = `k=${k}: ${fmtD(now)}`; chip(k).classList.add('on'); pop(chip(k));
       const p = showPath();
       if (now < was) {
         chip(k).classList.add('drop');
-        say(msg, `k = ${k}: δ goes down from ${fmtD(was)} to ${now}, along ${p.join('-')}, through ${k}.`, 'ok');
-      } else if (k < 7) say(msg, `k = ${k}: ${k} comes before 7 in the topological order, so no path from 7 reaches it. δ stays ${fmtD(now)}.`);
-      else if (k === 7) say(msg, 'k = 7: 7 is where the path starts. As an internal vertex it would close a cycle, and a DAG has none. δ stays ' + fmtD(now) + '.');
-      else if (k === 13) say(msg, `k = 13: 13 is where the path ends. δ stays ${fmtD(now)}.`);
-      else if (k > 13) say(msg, `k = ${k}: ${k} comes after 13 in the topological order, so no path from it reaches 13. δ stays ${fmtD(now)}.`);
-      else say(msg, `k = ${k}: ${k} lies between 7 and 13, but no path through it is cheaper. δ stays ${fmtD(now)}.`);
+        say(msg, `k = ${k}: δ goes down from ${fmtD(was)} to ${now}, along ${p.join('-')}, through ${k}${all ? `. A path from ${I} reaches ${k} and goes on to ${J}, so ${I} < ${k} < ${J} in the topological order` : ''}.`, 'ok');
+      } else if (k < +I) say(msg, `k = ${k}: ${k} comes before ${I} in the topological order, so no path from ${I} reaches it. δ stays ${fmtD(now)}.`);
+      else if (v === I) say(msg, `k = ${I}: ${I} is where the path starts. As an internal vertex it would close a cycle, and a DAG has none. δ stays ${fmtD(now)}.`);
+      else if (v === J) say(msg, `k = ${J}: ${J} is where the path ends. δ stays ${fmtD(now)}.`);
+      else if (k > +J) say(msg, `k = ${k}: ${k} comes after ${J} in the topological order, so no path from it reaches ${J}. δ stays ${fmtD(now)}.`);
+      else say(msg, `k = ${k}: ${k} lies between ${I} and ${J}, but no path through it is cheaper. δ stays ${fmtD(now)}.`);
       return true;
     }
-    c.append(presetSelect(keys, load), makeBtn('Next k', 'primary', () => { run(); next(); }),
-      makeBtn('Run to the end', null, () => { run(); run = seq(Array.from({ length: 14 - k + 1 }, () => () => next()), 700); }),
+    if (keys.length > 1) c.append(presetSelect(keys, load));
+    c.append(makeBtn('Next k', 'primary', () => { run(); next(); }),
+      makeBtn('Run to the end', null, () => { run(); run = seq(Array.from({ length: N - k + 1 }, () => () => next()), 700); }),
       makeBtn('Restart', null, () => load(curKey)));
     load(keys[0]);
   }
@@ -4152,6 +4234,298 @@ window.Exercises = (function () {
     start();
   }
 
+  /* ---- Past exam: midterm 12.12.22 (mid22) ---- */
+  const rangeField = (label, min, max, value) => {
+    const f = document.createElement('label');
+    f.className = 'algo-field';
+    f.innerHTML = `${label} <input type="range" min="${min}" max="${max}" value="${value}"> <b>${value}</b>`;
+    return { el: f, input: f.querySelector('input'), shown: f.querySelector('b') };
+  };
+  const chipsInto = (box, items, gap = 0) => {
+    box.innerHTML = items.map(t => `<span class="chip">${t}</span>`).join('');
+    [...box.children].forEach((ch, i) => anim(ch, [{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: i * gap, fill: 'backwards' }));
+  };
+
+  /* 1.3 (2022/23): two shortest paths a→e, one ending (b,e) of weight 5, one ending (c,e) of weight 8.
+     The student changes w(a,b) and w(a,c); Dijkstra(a) runs and shows who sets e.π. */
+  function piTie(host) {
+    const base = G['2022E13'], ids = idsOf(base), iab = eIndex(base, 'a', 'b'), iac = eIndex(base, 'a', 'c');
+    host.innerHTML = `<div class="ex"><p class="ex-title">Try it: can e.π end as b?</p>
+      <p class="ex-hint">An added example with w(b,e) = 5 and w(c,e) = 8, as in (b). Change w(a,b) and w(a,c). Condition (b) is checked, Dijkstra(a) runs, and the edge (e.π, e) is drawn thick. Try to get e.π = b while (b) holds.</p>
+      <div class="ex-controls" data-c></div>
+      <div class="dfs-stage"><div class="ex-graph"></div><div><p class="strip-name">The order vertices leave Q</p><div class="seq-chips" data-order></div>
+        <p class="strip-name">The conditions</p><ul class="cond-list" data-checks></ul></div></div>
+      <div class="ex-msg" aria-live="polite"></div></div>`;
+    const c = host.querySelector('[data-c]'), box = host.querySelector('.ex-graph'), msg = host.querySelector('.ex-msg'), orderBox = host.querySelector('[data-order]'), checks = host.querySelector('[data-checks]');
+    const fab = rangeField('w(a,b) =', 0, 8, base.weights[iab]), fac = rangeField('w(a,c) =', 0, 8, base.weights[iac]);
+    let stop = () => {};
+    function update() {
+      stop();
+      const weights = base.weights.slice();
+      weights[iab] = +fab.input.value; weights[iac] = +fac.input.value;
+      fab.shown.textContent = weights[iab]; fac.shown.textContent = weights[iac];
+      const g = Object.assign({}, base, { weights }), we = wedgesOf(g);
+      const gv = gvWeighted(box, g, { badges: true });
+      const run = L.dijkstraRun(ids, we, 'a'), paths = L.allShortestPaths(ids, we, 'a', 'e');
+      const ends = paths.map(p => p[p.length - 2]).sort().join(','), condB = paths.length === 2 && ends === 'b,c';
+      const X = run.d.e, pi = run.pi.e;
+      condRows(checks, [[true, 'directed, with non-negative weights'],
+        [condB, condB ? `two shortest paths from a to e, of weight ${X}: ${paths.map(p => p.join('-')).join(' and ')}` : `the shortest paths from a to e (weight ${X}) are ${paths.map(p => p.join('-')).join(', ')}: not exactly one ending (b,e) and one ending (c,e)`],
+        [pi === 'b', `e.π = ${pi} at the end of Dijkstra(a)`]]);
+      orderBox.innerHTML = '';
+      const steps = run.order.map((u, i) => () => {
+        gv.setNodeState(u, 'c1'); pop(gv.nodeEl(u));
+        ids.forEach(v => gv.setBadge(v, fmtD(run.steps[i].d[v])));
+        vertexToken(orderBox, `${u} · ${fmtD(run.d[u])}`);
+      });
+      steps.push(() => {
+        const j = eIndex(g, pi, 'e');
+        gv.setEdgeState(`e${j}`, 'active'); drawFrom(gv, g, j, pi);
+        if (condB) {
+          const dc = run.d.c, db = run.d.b;
+          say(msg, `(b) holds: both shortest paths weigh ${X}. c leaves Q with d = ${dc}, before b with d = ${db}: d(a,c) = ${X} − 8 is smaller than d(a,b) = ${X} − 5. relax(c,e) sets e.d = ${X} and e.π = c. When b leaves Q, relax(b,e) finds ${db} + 5 = ${X}, not smaller than e.d, so nothing changes: e.π = c. It always ends this way, so (c) never holds with (b): no such graph exists.`, 'ok');
+        } else say(msg, `(b) does not hold here, so this graph is not a candidate. e.π = ${pi}${pi === 'b' ? ': it is b, but only because (b) fails' : ''}.`, pi === 'b' ? 'fail' : null);
+      });
+      stop = seq(steps, 380);
+    }
+    [fab, fac].forEach(f => f.input.addEventListener('input', update));
+    c.append(fab.el, fac.el);
+    update();
+  }
+
+  /* 2.3 (2022/23): remove one edge; is there a topological sort now? */
+  function removeForTopo(host) {
+    const base = G['2022E2'], ids = idsOf(base), g = Object.assign({}, base, { weights: null });
+    const name = i => g.edges[i].join(''), restOf = i => g.edges.filter((_, j) => j !== i);
+    const answers = g.edges.map((_, i) => i).filter(i => !L.findCycle(ids, restOf(i)));
+    host.innerHTML = `<div class="ex"><p class="ex-title">Try it: remove one edge</p>
+      <p class="ex-hint">Click an edge to remove it (click it again to put it back). The page looks for a cycle in what is left (computed). With none, it shows a topological sort.</p>
+      <div class="dfs-stage"><div class="ex-graph"></div><div><p class="strip-name" data-head>A cycle</p><div class="seq-chips" data-order></div>
+        <p class="strip-name">Edges whose removal works, found so far</p><div class="seq-chips" data-found></div></div></div>
+      <div class="ex-msg" aria-live="polite"></div></div>`;
+    const box = host.querySelector('.ex-graph'), msg = host.querySelector('.ex-msg'), orderBox = host.querySelector('[data-order]'), foundBox = host.querySelector('[data-found]'), head = host.querySelector('[data-head]');
+    const gv = gvWeighted(box, g);
+    const found = new Set();
+    let removed = null, stop = () => {};
+    function show() {
+      stop();
+      g.edges.forEach((_, j) => gv.setEdgeState(`e${j}`, j === removed ? 'gone' : ''));
+      ids.forEach(v => gv.setNodeState(v, ''));
+      const rest = removed == null ? g.edges : restOf(removed), cyc = L.findCycle(ids, rest);
+      const what = removed == null ? 'G' : `Without ${name(removed)}`;
+      if (cyc) {
+        head.textContent = 'A cycle';
+        chipsInto(orderBox, cyc, 120);
+        stop = seq(cyc.slice(1).map((v, k) => () => { const j = eIndex(g, cyc[k], v); gv.setEdgeState(`e${j}`, 'blocked'); drawFrom(gv, g, j, cyc[k]); }), 300);
+        say(msg, `${what}: the cycle ${cyc.join(' → ')} is still there, so there is no topological sort.${removed == null ? ' Click an edge to remove it.' : ''}`, removed == null ? null : 'fail');
+        return;
+      }
+      const order = L.topoOrder(ids, rest);
+      found.add(removed);
+      head.textContent = 'A topological sort';
+      chipsInto(orderBox, order, 150);
+      chipsInto(foundBox, [...found].map(name));
+      order.forEach((v, k) => setTimeout(() => { gv.setNodeState(v, 'c1'); pop(gv.nodeEl(v)); }, reduced() ? 0 : k * 150));
+      const left = answers.filter(i => !found.has(i));
+      say(msg, `${what}: no cycle is left, so there is a topological sort: ${order.join(', ')}. ${left.length ? `${found.size} of the edges that work found; ${left.length} more.` : `All ${answers.length} found: ${answers.map(name).join(', ')}, the edges of the only cycle. Removing any other edge leaves that cycle.`}`, 'ok');
+    }
+    box.addEventListener('click', ev => {
+      const eg = ev.target.closest('.edge');
+      if (!eg) { if (ev.target.closest('.node')) say(msg, 'Click an edge, not a vertex.', 'fail'); return; }
+      const i = +eg.dataset.id.slice(1);
+      removed = removed === i ? null : i;
+      if (removed != null) shake(eg);
+      show();
+    });
+    show();
+  }
+
+  /* 2.4 (2022/23): add as few edges as possible for a directed Euler cycle, keeping G simple */
+  function eulerAddDirected(host) {
+    const base = G['2022E2'], V = idsOf(base), baseE = base.edges.map(e => e.slice());
+    const need = L.eulerSurplus(V, baseE);
+    const deg0 = L.inOutDegrees(V, baseE), short = V.filter(v => deg0.inD[v] > deg0.outD[v]);
+    host.innerHTML = `<div class="ex"><p class="ex-title">Try it: add edges for a directed Euler cycle</p>
+      <p class="ex-hint">Click two vertices to add an edge from the first to the second (click them again to remove an edge you added). The graph must stay simple: no self-loops and no parallel edges. The badge beside each vertex shows its in-degree ↘ and out-degree ↗.</p>
+      <div class="ex-controls" data-c></div>
+      <div class="dfs-stage"><div class="ex-graph"></div><div><p class="strip-name">The conditions</p><ul class="cond-list" data-checks></ul></div></div>
+      <div class="ex-msg" aria-live="polite"></div></div>`;
+    const c = host.querySelector('[data-c]'), box = host.querySelector('.ex-graph'), msg = host.querySelector('.ex-msg'), checks = host.querySelector('[data-checks]');
+    let added = [], pick = null, gv, g, stop = () => {};
+    function draw() {
+      stop(); stop = () => {};
+      g = { title: 'G and the added edges', directed: true, nodes: base.nodes, edges: [...baseE, ...added] };
+      gv = gvWeighted(box, g, { badges: true });
+      const { inD, outD } = L.inOutDegrees(V, g.edges);
+      V.forEach(v => gv.setBadge(v, `${inD[v]}↘ ${outD[v]}↗`));
+      added.forEach((_, k) => gv.setEdgeState(`e${baseE.length + k}`, 'out'));
+      if (pick) gv.setNodeState(pick, 'cur');
+      const bad = V.filter(v => inD[v] !== outD[v]), st = L.eulerStatus(V, g.edges, true);
+      condRows(checks, [[true, 'simple and directed'], [!bad.length, bad.length ? `in-degree ≠ out-degree at ${bad.join(', ')}` : 'in-degree = out-degree at every vertex'],
+        [st.connected, st.connected ? 'connected' : 'not connected'], [added.length <= need, `${added.length} ${added.length === 1 ? 'edge' : 'edges'} added (at least ${need} are needed, computed)`]]);
+      return { st, inD, outD };
+    }
+    function report(change) {
+      const { st } = draw();
+      if (st.kind !== 'cycle') { say(msg, `${change} ${st.connected ? 'Not balanced yet: some vertex has more edges in than out.' : 'The graph is not connected.'}`); return; }
+      const tour = L.eulerTour(V, g.edges, true);
+      g.edges.forEach((_, i) => gv.setEdgeState(`e${i}`, ''));
+      stop = seq(tour.edges.map((i, k) => () => { gv.setEdgeState(`e${i}`, 'out'); drawFrom(gv, g, i, tour.vertices[k]); }), 260);
+      say(msg, `${change} Every vertex is balanced and the graph is connected: a directed Euler cycle exists, ${tour.vertices.join(' → ')} (drawn). ${added.length === need ? `${need} added edges: the fewest possible. Each added edge gives one vertex one more edge out, and ${short.join(' and ')} ${short.length === 1 ? 'is' : 'are'} short of ${need} edges out in all (in-degree − out-degree: ${short.map(v => `${v} ${deg0.inD[v] - deg0.outD[v]}`).join(', ')}).` : `That is ${added.length} edges; ${need} are enough.`}`, added.length === need ? 'ok' : null);
+    }
+    box.addEventListener('click', ev => {
+      const n = ev.target.closest('.node');
+      if (!n) return;
+      const v = n.dataset.id;
+      if (!pick) { pick = v; draw(); pop(gv.nodeEl(v)); say(msg, `An edge from ${v}. Click where it ends.`); return; }
+      const a = pick; pick = null;
+      if (a === v) { draw(); shake(gv.nodeEl(v)); say(msg, `${v} → ${v} is a self-loop: the graph would not be simple.`, 'fail'); return; }
+      const at = added.findIndex(([x, y]) => x === a && y === v);
+      if (at >= 0) { added.splice(at, 1); report(`Removed ${a} → ${v}.`); return; }
+      if (baseE.some(([x, y]) => x === a && y === v)) { draw(); shake(gv.nodeEl(v)); say(msg, `${a} → ${v} is already in G: a second copy would be a parallel edge, and the graph would not be simple.`, 'fail'); return; }
+      added.push([a, v]);
+      report(`Added ${a} → ${v}.`);
+      if (L.eulerStatus(V, g.edges, true).kind !== 'cycle') { const i = g.edges.length - 1; drawFrom(gv, g, i, a); pop(gv.edgeEl(`e${i}`)); }
+    });
+    c.append(makeBtn('Show the official answer', null, () => { pick = null; added = [['D', 'S'], ['D', 'B'], ['A', 'S']]; report('The official answer: DS, DB, AS.'); }),
+      makeBtn('Clear', null, () => { pick = null; added = []; draw(); say(msg, 'No edges added.'); }));
+    draw();
+    const { inD, outD } = L.inOutDegrees(V, baseE);
+    say(msg, `In G: ${V.map(v => `${v} in ${inD[v]}, out ${outD[v]}`).join('; ')}. Click two vertices.`);
+  }
+
+  /* 2.5b (2022/23): Dijkstra with one negative edge, out of s or elsewhere, against the true distances */
+  function negFromSource(host) {
+    const base = G['2022E25'], ids = idsOf(base);
+    host.innerHTML = `<div class="ex"><p class="ex-title">Try it: one negative edge, out of s or not</p>
+      <p class="ex-hint">An added graph. Pick which edge is negative. Dijkstra(s) runs, step by step, and its output is compared with the true distances (computed with Bellman-Ford). A vertex it gets wrong turns red.</p>
+      <div class="ex-controls" data-c></div>
+      <div class="dfs-stage"><div class="ex-graph"></div><div><p class="strip-name">Dijkstra, step by step</p><div class="sweep-log" data-log></div></div></div>
+      <div class="ex-msg" aria-live="polite"></div></div>`;
+    const c = host.querySelector('[data-c]'), box = host.querySelector('.ex-graph'), msg = host.querySelector('.ex-msg'), log = host.querySelector('[data-log]');
+    let stop = () => {};
+    function load(x) {
+      stop();
+      const vr = base.variants[x], weights = base.weights.map((w, i) => (vr.neg && base.edges[i].join('>') === vr.neg ? vr.w : w));
+      const g = Object.assign({}, base, { weights }), we = wedgesOf(g);
+      const gv = gvWeighted(box, g, { badges: true });
+      if (vr.neg) gv.setEdgeState(`e${base.edges.findIndex(e => e.join('>') === vr.neg)}`, 'blocked');
+      const run = L.dijkstraRun(ids, we, 's'), truth = L.shortestPaths(ids, we, 's').d;
+      ids.forEach(v => gv.setBadge(v, v === 's' ? '0' : '∞'));
+      log.innerHTML = '';
+      const steps = run.order.map((u, i) => () => {
+        const before = i ? run.steps[i - 1].d : Object.fromEntries(ids.map(v => [v, v === 's' ? 0 : Infinity])), after = run.steps[i].d;
+        gv.setNodeState(u, 'c1'); pop(gv.nodeEl(u));
+        ids.forEach(v => gv.setBadge(v, fmtD(after[v])));
+        const ch = ids.filter(v => after[v] !== before[v]);
+        const late = ch.filter(v => run.order.indexOf(v) < i);
+        const row = document.createElement('p'); row.className = 'sweep-row';
+        row.textContent = `${u} leaves Q (d = ${fmtD(before[u])}): ${ch.length ? ch.map(v => `${v}.d → ${after[v]}`).join(', ') : 'no change'}${late.length ? ` (${late.join(', ')} already left Q)` : ''}`;
+        log.appendChild(row); pop(row);
+      });
+      steps.push(() => {
+        const wrong = ids.filter(v => run.d[v] !== truth[v]);
+        wrong.forEach(v => { gv.setNodeState(v, 'bad'); shake(gv.nodeEl(v)); });
+        const out = `Dijkstra: ${ids.map(v => `${v} = ${fmtD(run.d[v])}`).join(', ')}. True: ${ids.map(v => `${v} = ${fmtD(truth[v])}`).join(', ')}.`;
+        const fromS = vr.neg && vr.neg[0] === 's';
+        if (!vr.neg) say(msg, `${out} No negative edge, so Dijkstra is correct (5L30).`, 'ok');
+        else if (fromS) say(msg, `${out} The only negative edge leaves s, as in the claim: relax(${vr.neg.replace('>', ',')}) gives ${vr.neg[2]}.d = ${vr.w}, the only negative d, so ${vr.neg[2]} leaves Q right after s, with its true distance. From there on every edge is non-negative, and the output is right.`, 'ok');
+        else if (wrong.length) say(msg, `${out} The negative edge does not leave s, and Dijkstra fails at ${wrong.join(', ')}: the cheaper path through ${vr.neg.split('>')[1]} is found only after ${vr.neg.split('>')[1]} has left Q, so its edges are never relaxed again.`, 'fail');
+        else say(msg, `${out} The negative edge does not leave s, but here Dijkstra happens to be right: the claim gives no promise for this case, and w(y,x) = −3 shows that it can fail.`);
+      });
+      stop = seq(steps, 650);
+    }
+    c.append(segOf(base.variants.map(v => v.label), load, 'Negative edge'));
+    load(0);
+  }
+
+  /* 3 (2022/23): the sinkhole. Click a vertex v: the fastest time avoiding b, through b, and the answer. */
+  function sinkhole(host) {
+    const g = G['2022E3'], ids = idsOf(g), w = wedgesOf(g), s = g.start, b = g.sink;
+    const cp = L.sinkholeByCopies(ids, w, s, b), br = L.sinkholeBrute(ids, w, s, b);
+    const sumAlong = p => p.slice(1).reduce((t, v, i) => t + w.find(([x, y]) => x === p[i] && y === v)[2], 0);
+    host.innerHTML = `<div class="ex"><p class="ex-title">Try it: the fastest time to v, with the sinkhole at b</p>
+      <p class="ex-hint">Click a vertex v ≠ b. The table shows d(s0,v0), the fastest time avoiding b, and d(s0,v1), the fastest time through b: k0 to reach b, 10 minutes in b, and every later road at 2·w. The answer is the smaller.</p>
+      <div class="dfs-stage"><div class="ex-graph"></div><div><p class="strip-name" data-head>Click a vertex</p>
+        <table class="relax-table"><thead><tr><th>Route</th><th>Path</th><th>Time</th></tr></thead><tbody data-rows></tbody></table></div></div>
+      <div class="ex-msg" aria-live="polite"></div></div>`;
+    const box = host.querySelector('.ex-graph'), rows = host.querySelector('[data-rows]'), head = host.querySelector('[data-head]'), msg = host.querySelector('.ex-msg');
+    const gv = gvWeighted(box, g, { badges: true });
+    const mark = () => { ids.forEach(x => gv.setNodeState(x, '')); gv.setNodeState(b, 'bad'); gv.setBadge(b, 'sinkhole'); };
+    mark();
+    let stop = () => {};
+    const back = target => L.pathByPi(cp.run.pi, s + '0', target).map(x => x.slice(0, -1)).filter((x, i, a) => i === 0 || x !== a[i - 1]);
+    box.addEventListener('click', ev => {
+      const n = ev.target.closest('.node');
+      if (!n) return;
+      const v = n.dataset.id;
+      stop(); g.edges.forEach((_, i) => gv.setEdgeState(`e${i}`, '')); mark();
+      if (v === b) { rows.innerHTML = ''; head.textContent = 'The sinkhole'; shake(n); say(msg, 'b is the sinkhole: the question asks for every vertex except b.'); return; }
+      gv.setNodeState(v, 'cur'); pop(n);
+      head.textContent = `To ${v}`;
+      const p0 = cp.d0[v] < Infinity ? back(v + '0') : null, p1 = cp.d1[v] < Infinity ? back(v + '1') : null;
+      let via = '—';
+      if (p1) { const k = p1.indexOf(b), k0 = sumAlong(p1.slice(0, k + 1)), k1 = sumAlong(p1.slice(k)); via = `${k0} + 10 + 2·${k1} = ${cp.d1[v]}`; }
+      const best = cp.d0[v] <= cp.d1[v] ? 0 : 1, path = best ? p1 : p0;
+      rows.innerHTML = `<tr data-r="0"><td>Avoiding b: d(s0,${v}0)</td><td>${p0 ? p0.join('-') : 'none'}</td><td>${fmtD(cp.d0[v])}</td></tr>`
+        + `<tr data-r="1"><td>Through b: d(s0,${v}1)</td><td>${p1 ? p1.join('-') : 'none'}</td><td>${p1 ? via : '∞'}</td></tr>`;
+      const hot = rows.querySelector(`tr[data-r="${best}"]`); hot.classList.add('hot'); pop(hot);
+      if (path) stop = seq(path.slice(1).map((x, i) => () => { const j = eIndex(g, path[i], x); gv.setEdgeState(`e${j}`, path.indexOf(b) >= 0 && i >= path.indexOf(b) ? 'blocked' : 'out'); drawFrom(gv, g, j, path[i]); }), 380);
+      gv.setBadge(v, fmtD(cp.d[v]));
+      if (v === s) { say(msg, `s: the empty path, time 0${cp.d1[s] < Infinity ? `; coming back to s through b would take ${cp.d1[s]}` : ''}.`, 'ok'); return; }
+      say(msg, `${v}: min(${fmtD(cp.d0[v])}, ${fmtD(cp.d1[v])}) = ${fmtD(cp.d[v])}, ${best ? `through the sinkhole, along ${p1.join('-')} (the roads after b, drawn red, take twice as long)` : `avoiding the sinkhole, along ${p0.join('-')}`}. Trying every path from s with the question's rule gives ${fmtD(br.d[v])}${br.d[v] === cp.d[v] ? ', the same' : ' (DIFFERENT)'}.`, 'ok');
+    });
+    say(msg, 'Click a vertex.');
+  }
+
+  /* 4.1 (2022/23): remove edges from G(2,n) and keep it strongly connected */
+  function deBruijnStrong(host) {
+    const keys = (host.dataset.graphs || '2L29,2025E13').split(',');
+    host.innerHTML = `<div class="ex"><p class="ex-title">Try it: remove edges, stay strongly connected</p>
+      <p class="ex-hint">Click an edge to remove it (click it again to put it back). After every click the page checks that every vertex still reaches every vertex (computed).</p>
+      <div class="ex-controls" data-c></div><div class="ex-graph"></div>
+      <div class="ex-msg" aria-live="polite"></div></div>`;
+    const c = host.querySelector('[data-c]'), box = host.querySelector('.ex-graph'), msg = host.querySelector('.ex-msg');
+    let g, ids, gv, removed, stop = () => {};
+    const kept = () => g.edges.filter((_, i) => !removed.has(i));
+    function load(key) {
+      stop(); g = G[key]; ids = idsOf(g); removed = new Set();
+      box.innerHTML = '';
+      const edges = GraphView.autoBend(g.edges.map((e, i) => ({ id: `e${i}`, from: e[0], to: e[1], label: g.words[i], loopAngle: g.loops[e[0]] })));
+      /* drawn 10% narrower than the stored layout, so the self-loops at the sides stay inside the drawing */
+      gv = GraphView.create(box, { nodes: g.nodes.map(([id, x, y]) => ({ id, x: 250 + (x - 250) * 0.9, y, label: id })), edges, width: 500, height: 290, r: 22, directed: true, edgeLabels: true, ariaLabel: g.title });
+      say(msg, `G${g.n === 3 ? '₂,₃' : '₂,₄'}: ${ids.length} vertices and ${g.edges.length} edges. Click an edge to remove it.`);
+    }
+    function report(change) {
+      const k = kept(), strong = L.stronglyConnected(ids, k), r = removed.size, most = g.edges.length - ids.length;
+      g.edges.forEach((_, i) => gv.setEdgeState(`e${i}`, removed.has(i) ? 'gone' : ''));
+      ids.forEach(v => gv.setNodeState(v, ''));
+      if (!strong) {
+        const reach = L.reachability(ids, k, true), u = ids.find(x => ids.some(y => !reach[x][y])), v = ids.find(y => !reach[u][y]);
+        gv.setNodeState(u, 'cur'); gv.setNodeState(v, 'bad'); shake(gv.nodeEl(v));
+        const out = ids.find(x => !k.some(([a, bb]) => a === x && bb !== x));
+        say(msg, `${change} Not strongly connected: there is no path from ${u} to ${v}${out ? ` (${out} has no edge out to another vertex)` : ''}. ${r} removed.`, 'fail');
+        return;
+      }
+      say(msg, `${change} Still strongly connected, with ${r} of ${g.edges.length} edges removed.${r === most ? ` That is the most: ${r} = 2^${g.n - 1}. Each of the ${ids.length} vertices needs an edge out to another vertex, so at least ${ids.length} edges stay, and ${g.edges.length} − ${ids.length} = ${most}.` : ` The most possible is ${most} (computed: |E| − |V|).`}`, r === most ? 'ok' : null);
+    }
+    box.addEventListener('click', ev => {
+      const eg = ev.target.closest('.edge');
+      if (!eg) return;
+      const i = +eg.dataset.id.slice(1), word = g.words[i];
+      stop();
+      if (removed.has(i)) { removed.delete(i); report(`Put back ${word}.`); drawIn(eg); return; }
+      removed.add(i); report(`Removed ${word}.`);
+    });
+    c.append(presetSelect(keys, load), makeBtn('Keep only a Hamiltonian cycle', null, () => {
+      const hc = L.hamiltonianCycle(ids, g.edges, true), cyc = hc.slice(1).map((v, k) => g.edges.findIndex(([a, bb]) => a === hc[k] && bb === v));
+      removed = new Set(g.edges.map((_, i) => i).filter(i => !cyc.includes(i)));
+      report(`A Hamiltonian cycle (2R32): ${hc.join(' → ')}. Every other edge is removed.`);
+      stop = seq(cyc.map(i => () => { gv.setEdgeState(`e${i}`, 'out'); drawIn(gv.edgeEl(`e${i}`)); }), 300);
+    }), makeBtn('Put all back', null, () => { stop(); removed = new Set(); report('All edges are back.'); }));
+    load(keys[0]);
+  }
+
   const whichTreeEx1 = host => whichTree(host, 'ex1');
   const whichTreeEx7 = host => whichTree(host, 'ex7');
 
@@ -4162,5 +4536,6 @@ window.Exercises = (function () {
     bfTable, spEdgeCount, fwByHand, fwClaims, taxPath, fwWeights,
     graphFigure, dfsBfsLabels, eulerHam, treeOrigin, edgeBudget, deBruijnCount, treeCount,
     bipartiteSums, topoTree, cayleyDecode, bipLeaves, flipEdge, eulerBfsBuild, upgradePick,
-    graphConditions, sparseBfs, fwFirstDrop, roundPaths, happyRoot };
+    graphConditions, sparseBfs, fwFirstDrop, roundPaths, happyRoot,
+    piTie, removeForTopo, eulerAddDirected, negFromSource, sinkhole, deBruijnStrong };
 })();

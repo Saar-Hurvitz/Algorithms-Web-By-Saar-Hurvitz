@@ -1024,7 +1024,91 @@ window.GraphLogic = (function () {
     return { steps, root: v };
   }
 
+  /* ---- The 2022/23 midterm (mid22) ---- */
+
+  /* 1.1: every tree BFS(s) can build. Only the order in which each dequeued vertex marks its
+     still-unmarked neighbors matters, so the runs branch over those orders alone (faster than
+     every order of every list, and the same trees). Returns [[parent, child], …] lists. */
+  function bfsAllRunTrees(ids, edges, s) {
+    const adj = neighbors(ids, edges), out = [], seen = new Set();
+    const perms = x => (x.length <= 1 ? [x] : x.flatMap((y, i) => perms([...x.slice(0, i), ...x.slice(i + 1)]).map(p => [y, ...p])));
+    (function step(queue, marked, tree) {
+      if (!queue.length) { const k = treeKey(tree); if (!seen.has(k)) { seen.add(k); out.push(tree); } return; }
+      const [u, ...rest] = queue, fresh = adj[u].filter(w => !marked.has(w));
+      perms(fresh).forEach(p => step([...rest, ...p], new Set([...marked, ...p]), [...tree, ...p.map(w => [u, w])]));
+    })([s], new Set([s]), []);
+    return out;
+  }
+  /* The distinct numbers of leaves (out-degree 0) over every BFS(s) tree, sorted */
+  const bfsLeafCounts = (ids, edges, s) => [...new Set(bfsAllRunTrees(ids, edges, s).map(t => leavesOf(ids, t).length))].sort((x, y) => x - y);
+  /* An undirected Hamiltonian path that starts at s, or null (exhaustive search) */
+  function hamiltonianPathFrom(ids, edges, s) {
+    const adj = neighbors(ids, edges), path = [s], seen = new Set(path);
+    const extend = () => {
+      if (path.length === ids.length) return true;
+      for (const w of adj[path[path.length - 1]]) {
+        if (seen.has(w)) continue;
+        path.push(w); seen.add(w);
+        if (extend()) return true;
+        path.pop(); seen.delete(w);
+      }
+      return false;
+    };
+    return extend() ? path : null;
+  }
+  /* An undirected Euler path that starts at s: an Euler cycle through s, or an Euler path whose
+     two odd vertices include s (2L15–2L17) */
+  function eulerPathFrom(ids, edges, s) {
+    const st = eulerStatus(ids, edges, false), touches = edges.some(e => e.includes(s));
+    return touches && (st.kind === 'cycle' || (st.kind === 'path' && st.odd.includes(s)));
+  }
+
+  /* 2.4: the fewest edges to add for a directed Euler cycle is at least Σ max(0, din − dout):
+     each added edge raises one vertex's out-degree by 1 */
+  function eulerSurplus(ids, edges) {
+    const { inD, outD } = inOutDegrees(ids, edges);
+    return ids.reduce((t, v) => t + Math.max(0, inD[v] - outD[v]), 0);
+  }
+  /* Strongly connected: every vertex reaches every vertex */
+  const stronglyConnected = (ids, edges) => components(ids, edges, true).length === 1;
+
+  /* Question 3: a sinkhole at b. G′ of the official solution: copies v0, v1 of every vertex. Every
+     edge (u,v) with u ≠ b gives (u0,v0) of weight w and (u1,v1) of weight 2w; every edge (b,v) gives
+     (b1,v1) of weight 2w; and (b0,b1) weighs 10. So no edge leaves b0 but (b0,b1). */
+  function sinkholeGraph(ids, wedges, b) {
+    const out = [];
+    wedges.forEach(([u, v, w]) => {
+      if (u !== b) out.push([u + '0', v + '0', w], [u + '1', v + '1', 2 * w]);
+      else out.push([b + '1', v + '1', 2 * w]);
+    });
+    out.push([b + '0', b + '1', 10]);
+    return { ids: [...ids.map(v => v + '0'), ...ids.map(v => v + '1')], wedges: out };
+  }
+  /* Steps 2–3: Dijkstra on G′ from s0; for every v ≠ b, min(d(s0,v0), d(s0,v1)) */
+  function sinkholeByCopies(ids, wedges, s, b) {
+    const gp = sinkholeGraph(ids, wedges, b), run = dijkstraRun(gp.ids, gp.wedges, s + '0');
+    const d0 = {}, d1 = {}, d = {};
+    ids.filter(v => v !== b).forEach(v => { d0[v] = run.d[v + '0']; d1[v] = run.d[v + '1']; d[v] = Math.min(d0[v], d1[v]); });
+    return { d, d0, d1, gp, run };
+  }
+  /* Independently of G′: every simple path from s, with the question's rule. Reaching b adds
+     10 minutes, and every edge after b takes 2·w(e). Returns { d, path } for every v ≠ b. */
+  function sinkholeBrute(ids, wedges, s, b) {
+    const d = Object.fromEntries(ids.map(v => [v, Infinity])), path = {};
+    (function go(v, walk, cost, passed) {
+      if (cost < d[v]) { d[v] = cost; path[v] = walk.slice(); }
+      wedges.forEach(([u, x, w]) => {
+        if (u !== v || walk.includes(x)) return;
+        go(x, [...walk, x], cost + (passed ? 2 * w : w) + (x === b ? 10 : 0), passed || x === b);
+      });
+    })(s, [s], 0, s === b);
+    delete d[b]; delete path[b];
+    return { d, path };
+  }
+
   return {
+    bfsAllRunTrees, bfsLeafCounts, hamiltonianPathFrom, eulerPathFrom, eulerSurplus, stronglyConnected,
+    sinkholeGraph, sinkholeByCopies, sinkholeBrute,
     dfsRootChildCounts, bfsTwoLeafTrees, sparseExample, restrictedPath, roundUp8, roundLastGraph, roundLastByCopies, roundLastByEdges,
     commonSources, isHappy, happyInduction,
     completeBipartite, eulerWalkCheck, upgradeGraph, upgradeByCopies, upgradeByValues, upgradeBrute,
