@@ -82,11 +82,23 @@
 .box.solution .box-label { color: var(--pen); }
 .exam-official { color: var(--pen); font-size: 1.05rem; }
 .exam-answer { margin-bottom: .4rem; }
+/* An official solution written in English (mid05) reads left to right inside the Hebrew box */
+.exam-official .en { display: block; direction: ltr; text-align: left; unicode-bidi: isolate; font-family: var(--font-read); }
+.exam-official .en + .en { margin-top: .35rem; }
+.exam-official .drawn { display: block; white-space: pre; font-family: var(--font-code); line-height: 1.35; margin: .3rem 0 .5rem; }
+/* Code as the exam prints it (left to right) */
+.exam-code { direction: ltr; text-align: left; font-family: var(--font-code); font-size: .92rem; background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius-card); padding: .7rem 1rem; margin: .6rem 0; white-space: pre; overflow-x: auto; }
+.exam-ltr { direction: ltr; unicode-bidi: isolate; }
 .exam-viz { margin: 1rem 0; }
 .exam-taught { font-family: var(--font-ui); font-size: .92rem; color: var(--ink-soft); }
 .exam-taught a { direction: ltr; unicode-bidi: isolate; }
 
 /* ---------- Exam widgets ---------- */
+/* 2025 midterm: the official Dijkstra table (2.3), the row of the edge being upgraded (3) */
+.exam-table { width: auto; margin: .4rem 0; direction: ltr; }
+.exam-table th[dir="rtl"] { text-align: right; font-weight: 400; color: var(--ink); }
+.exam-table td { text-align: center; min-width: 2.4rem; }
+.relax-table tr.hot td { background: var(--pen-wash); font-weight: 700; }
 .ex-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
 .seq-chip.db-0 { background: var(--pen-wash); }
 .seq-chip.db-1 { background: var(--caution-wash); }
@@ -101,6 +113,20 @@
 .mini-tree circle.one { fill: var(--pen); stroke: var(--pen); }
 .mini-tree text { font-size: 12px; text-anchor: middle; fill: var(--ink); font-family: var(--font-ui); }
 .mini-tree circle.one + text { fill: var(--paper); font-weight: 700; }
+
+/* 2023/24 midterm: the conditions of question 1, the bars of 2.3, the δᵏ(7,13) row of 2.4 */
+.cond-list { list-style: none; padding: 0; margin: .3rem 0; font-family: var(--font-ui); font-size: .92rem; }
+.cond-list li { padding: .15rem 0; }
+.cond-list li.ok { color: var(--intuition); }
+.cond-list li.bad { color: var(--crucial); }
+.bar-rows { display: grid; grid-template-columns: minmax(0, max-content) minmax(60px, 1fr) max-content; gap: .3rem .6rem; align-items: center; font-family: var(--font-ui); font-size: .9rem; margin: .6rem 0; }
+.bar-rows .bar { height: .8rem; border-radius: 3px; background: var(--pen); transform-origin: left; }
+.bar-rows .bar.matrix { background: var(--crucial); }
+.bar-rows span:nth-child(3n) { font-variant-numeric: tabular-nums; text-align: right; }
+.ex-graph.wide svg.graph { max-width: 900px; }
+.dk-chips { display: flex; flex-wrap: wrap; gap: .3rem; margin: .5rem 0; font-family: var(--font-code); font-size: .85rem; }
+.dk-chips .chip.drop { border-color: var(--intuition); color: var(--intuition); font-weight: 700; }
+.dk-chips .chip.drop.on { background: var(--intuition); color: #fff; }
 
 /* ---------- Exams list (past-exams/index.html) ---------- */
 .exam-list { list-style: none; padding: 0; }

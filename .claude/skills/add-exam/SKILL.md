@@ -47,6 +47,7 @@ Follow `past-exams/mid04/` exactly. The format is documented at the top of `js/e
 - `past-exams/<id>/<id>.js`: **data only**. `window.EXAM = { id, pdf, title, deck, deckInfo, parts, questions }`. Exam-only animation presets go here (`Algorithms.<algo>.presets.x<id>… = Object.assign(Algorithms.ssspPreset(key), …)` or a toposort-style object), so the weekly pages never list them. Mounts in `viz` use `data-lazy-ex` / `data-lazy-algo`, so they are mounted when the solution opens. Stem drawings use `<div class="ex-mount" data-ex="graphFigure" data-graph="<key>">` (add `data-tree` to draw a graph's `tree`).
 - The exam's graphs go into `Exercises.graphs` in `js/exercises.js` (a block per exam, as for 2004). New widgets go into `js/exercises.js`, and their logic into `js/graph-logic.js` (under "Past exams"). Right and wrong answers are computed, never typed in. Every action gets an animation and a sentence saying what changed.
   - Floyd-Warshall numbers vertices by their **position in the `nodes` list**: list them 1..n.
+  - **Animations follow the run's direction.** A line grows from its edge's stored `from` end, and an undirected edge u–w is stored only once. So when a widget grows a tree or path edge it reaches from w, it must say so: use `drawFrom(gv, g, i, parent)`, never a bare `drawIn(gv.edgeEl(…))`. Otherwise half of a BFS or DFS tree grows from the child back toward the vertex that marked it. This happened in mid25 1.2 and mid04 A7. The same goes for any other motion: it starts where the algorithm starts (the root, the vertex being processed, the first vertex clicked), not where the data happens to store it.
 - `tools/checks/exam-<id>.js` (same shape as `tools/checks/exam-mid04.js`): for every question, the answer key against what its visualization computes, plus every number the solution states. Write it before the visuals.
 - Add the exam to `past-exams/index.html`.
 
@@ -58,6 +59,7 @@ Follow `past-exams/mid04/` exactly. The format is documented at the top of `js/e
    - **layout:** no `.exam-viz` content extends past its entry, and every visualization is visible without sideways scrolling;
    - `VisualCheck.sheet('X')`: compare every drawn graph with the exam's drawing, and every added example with its premise;
    - a right and a wrong answer on the option buttons, and a right and a wrong move in every widget, reading each sentence;
+   - **direction of motion:** for every widget that grows edges, log `Element.prototype.animate` while it runs: each edge must grow from the vertex the run comes from (in BFS/DFS, the parent), on both sides of an undirected graph. A growing edge is `strokeDashoffset` going from +len to 0 (grows from `from`) or from −len to 0 (grows from `to`);
    - term hover cards, search, the page buttons, the slide viewer ("עמוד n מתוך m"), and the links to the weekly pages;
    - the weekly pages still load cleanly, and their widgets are unchanged.
 3. **Content review** (`docs/CONTENT_REVIEW.md`, section "Past exams"), exactly as for a week:

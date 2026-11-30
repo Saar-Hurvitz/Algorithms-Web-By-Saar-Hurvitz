@@ -813,6 +813,66 @@ window.GraphLogic = (function () {
     return out.join('');
   }
 
+  /* The tree of a word over {1..n} of length n − 2 (Prüfer decoding, the inverse of pruferCode):
+     at each letter, the smallest vertex that is not yet used and does not appear in the rest of
+     the word is joined to that letter; the last two unused vertices are joined at the end.
+     Returns { steps: [{ leaf, to, rest }], edges }. Not taught in the course: used by an exam question. */
+  function pruferDecode(ids, word) {
+    const letters = [...word], used = new Set(), steps = [];
+    letters.forEach((x, k) => {
+      const rest = letters.slice(k);
+      const leaf = ids.filter(v => !used.has(v) && !rest.includes(v)).sort((a, b) => +a - +b)[0];
+      steps.push({ leaf, to: x, rest: rest.join('') });
+      used.add(leaf);
+    });
+    const last = ids.filter(v => !used.has(v));
+    steps.push({ leaf: last[0], to: last[1], rest: '' });
+    return { steps, edges: steps.map(s => [s.leaf, s.to]) };
+  }
+
+  /* Every topological order of a small directed graph, as strings of vertex ids (countTopoOrders lists none) */
+  function topoOrders(ids, edges) {
+    const out = [];
+    (function rec(done) {
+      if (done.length === ids.length) { out.push(done.join('')); return; }
+      ids.filter(v => !done.includes(v) && edges.every(([a, b]) => b !== v || done.includes(a))).forEach(v => rec([...done, v]));
+    })([]);
+    return out;
+  }
+
+  /* Is the directed graph a directed tree (3L24): it has a root, and its underlying graph is a tree.
+     Two opposite edges a→b, b→a are a cycle of the underlying graph, which treeStatus (simple
+     graphs) does not see, so a tree also needs exactly n − 1 edges (3L13). */
+  function directedTreeStatus(ids, edges) {
+    const roots = rootsOf(ids, edges), t = treeStatus(ids, edges), count = edges.length === ids.length - 1;
+    return { tree: roots.length > 0 && t.tree && count, roots, underlying: Object.assign({}, t, { cycle: t.cycle || (t.connected && !count) }) };
+  }
+
+  /* Mystery(v) of the 2005 midterm, B4: DFS that prints '*' for every neighbor that is already Black.
+     lists: { v: [neighbors in order] }. Returns the order colored Black, the tree edges, the number of
+     stars, how often the "for each neighbor" line ran, the deepest recursion, and every moment a Red
+     vertex has two Black neighbors that are not adjacent: { at (the vertex just colored), red, black: [x, y] }. */
+  function mysteryRun(lists, start) {
+    const black = new Set(), order = [], tree = [], gaps = [];
+    let stars = 0, neighborChecks = 0, depth = 0, maxDepth = 0;
+    const adjacent = (x, y) => lists[x].includes(y);
+    (function M(v) {
+      depth++; maxDepth = Math.max(maxDepth, depth);
+      black.add(v); order.push(v);
+      Object.keys(lists).filter(r => !black.has(r)).forEach(r => {
+        const nb = lists[r].filter(x => black.has(x));
+        nb.forEach((x, i) => nb.slice(i + 1).forEach(y => { if (!adjacent(x, y)) gaps.push({ at: v, red: r, black: [x, y] }); }));
+      });
+      lists[v].forEach(u => {
+        neighborChecks++;
+        if (black.has(u)) stars++;
+        else { tree.push([v, u]); M(u); }
+      });
+      depth--;
+    })(start);
+    return { order, tree, stars, neighborChecks, maxDepth, gaps };
+  }
+
   /* A De Bruijn sequence over {0,…,σ−1}: the first letter of each edge word along an Euler cycle of G(σ,n) (2L31) */
   function deBruijnSequence(sigma, n) {
     const g = deBruijnGraph(sigma, n);
@@ -820,8 +880,156 @@ window.GraphLogic = (function () {
     return tour.edges.map(i => g.edges[i].word[0]).join('');
   }
 
+  /* The complete bipartite graph K(a,b) of the 2025 midterm, 1.2: V1 = u1…ua, V2 = w1…wb, E = V1 × V2.
+     Each vertex lists the other side in index order. */
+  function completeBipartite(a, b) {
+    const V1 = Array.from({ length: a }, (_, i) => `u${i + 1}`), V2 = Array.from({ length: b }, (_, i) => `w${i + 1}`);
+    const lists = Object.fromEntries([...V1.map(v => [v, V2.slice()]), ...V2.map(v => [v, V1.slice()])]);
+    return { V1, V2, ids: [...V1, ...V2], edges: V1.flatMap(x => V2.map(y => [x, y])), lists };
+  }
+
+  /* Does the walk (a list of vertices) use every edge exactly once (an Euler path, 2L14)?
+     Returns { ok, why, at } with why one of 'short', 'noEdge', 'twice', 'missing'. */
+  function eulerWalkCheck(edges, walk, directed) {
+    const used = edges.map(() => false);
+    for (let k = 1; k < walk.length; k++) {
+      const a = walk[k - 1], b = walk[k];
+      const fits = ([x, y]) => (x === a && y === b) || (!directed && x === b && y === a);
+      const i = edges.findIndex((e, j) => !used[j] && fits(e));
+      if (i < 0) return { ok: false, why: edges.some(fits) ? 'twice' : 'noEdge', at: k };
+      used[i] = true;
+    }
+    if (walk.length < 2) return { ok: false, why: 'short', at: 0 };
+    const left = edges.filter((_, j) => !used[j]);
+    return left.length ? { ok: false, why: 'missing', left } : { ok: true };
+  }
+
+  /* The 2025 midterm, question 3: upgrade at most one edge of F, halving its weight.
+     G′ (the official solution): two copies, v1 and v2, of every vertex; every edge in both copies;
+     an edge (v1,u2) of weight w(v,u)/2 for every (v,u) ∈ F. F: [[v, u], …]. */
+  function upgradeGraph(ids, wedges, F) {
+    const inF = (v, u) => F.some(([a, b]) => a === v && b === u);
+    return {
+      ids: [...ids.map(v => v + '1'), ...ids.map(v => v + '2')],
+      wedges: [...wedges.map(([v, u, w]) => [v + '1', u + '1', w]), ...wedges.map(([v, u, w]) => [v + '2', u + '2', w]),
+        ...wedges.filter(([v, u]) => inF(v, u)).map(([v, u, w]) => [v + '1', u + '2', w / 2])],
+    };
+  }
+  /* Steps 2–3: Dijkstra on G′ from s1; if d(s1,t1) > d(s1,t2), backtrack from t2 with π to the edge from V1 to V2 */
+  function upgradeByCopies(ids, wedges, F, s, t) {
+    const g = upgradeGraph(ids, wedges, F), r = dijkstraRun(g.ids, g.wedges, s + '1');
+    const d1 = r.d[t + '1'], d2 = r.d[t + '2'];
+    const path = pathByPi(r.pi, s + '1', t + '2') || [];
+    const k = path.findIndex((v, i) => i > 0 && path[i - 1].endsWith('1') && v.endsWith('2'));
+    const cross = k > 0 ? [path[k - 1].slice(0, -1), path[k].slice(0, -1)] : null;
+    return { d1, d2, path, edge: d1 > d2 ? cross : null, run: r };
+  }
+  /* The other algorithm: Dijkstra from s in G and from t in G with every edge reversed;
+     val(v,u) = d(s,v) + w(v,u)/2 + d′(t,u) for every (v,u) ∈ F; upgrade the minimum if it beats d(s,t) */
+  function upgradeByValues(ids, wedges, F, s, t) {
+    const fromS = dijkstraRun(ids, wedges, s).d, toT = dijkstraRun(ids, wedges.map(([v, u, w]) => [u, v, w]), t).d;
+    const vals = F.map(([v, u]) => { const w = wedges.find(([a, b]) => a === v && b === u)[2]; return { edge: [v, u], w, dsv: fromS[v], dtu: toT[u], val: fromS[v] + w / 2 + toT[u] }; });
+    const best = vals.reduce((m, x) => (!m || x.val < m.val ? x : m), null);
+    return { dst: fromS[t], vals, edge: best && best.val < fromS[t] ? best.edge : null, fromS, toT };
+  }
+  /* By brute force: d(s,t) with each edge of F halved in turn (null = no upgrade) */
+  function upgradeBrute(ids, wedges, F, s, t) {
+    return [null, ...F].map(e => ({ edge: e, d: dijkstraRun(ids, wedges.map(([v, u, w]) => [v, u, e && e[0] === v && e[1] === u ? w / 2 : w]), s).d[t] }));
+  }
+
+  /* ---- The 2023/24 midterm (mid23) ---- */
+
+  /* 1.2: the out-degree of a in the trees of DFS(a), over every run. A child of a takes into its
+     subtree everything it reaches without passing a, so a has one child per component of G − a
+     next to a, whatever the lists' order. As a check, every order of a's list is run (the other
+     lists sorted). Returns the sorted distinct counts: always one value. */
+  function dfsRootChildCounts(ids, edges, a) {
+    const adj = neighbors(ids, edges);
+    const perms = x => (x.length <= 1 ? [x] : x.flatMap((y, i) => perms([...x.slice(0, i), ...x.slice(i + 1)]).map(p => [y, ...p])));
+    const counts = new Set();
+    perms(adj[a]).forEach(p => {
+      const lists = Object.assign({}, ...ids.map(v => ({ [v]: adj[v].slice().sort() })), { [a]: p });
+      counts.add(dfsRun(lists, a).tree.filter(([x]) => x === a).length);
+    });
+    return [...counts].sort((x, y) => x - y);
+  }
+  /* 1.3: the trees BFS(s) can output (over every list order) that have exactly two leaves */
+  const bfsTwoLeafTrees = (ids, edges, s) => allBfsTrees(ids, edges, s).filter(t => leavesOf(ids, t).length === 2);
+
+  /* 2.3: an example graph that satisfies the question's premise: n > 1000 vertices (n divisible
+     by 3), five hubs h1..h5 of degree n/3, and every other vertex of degree at most 10.
+     The n − 5 others o0, o1, … sit on a ring and are joined to the next 3 on it (degree 6);
+     hub i is joined to n/3 consecutive others starting at i·n/3, so each other gets at most 2 hubs. */
+  function sparseExample(n) {
+    const m = n - 5, third = n / 3, others = Array.from({ length: m }, (_, j) => `o${j}`), hubs = [1, 2, 3, 4, 5].map(i => `h${i}`);
+    const edges = [];
+    others.forEach((v, j) => [1, 2, 3].forEach(k => edges.push([v, others[(j + k) % m]])));
+    hubs.forEach((h, i) => { for (let j = 0; j < third; j++) edges.push([h, others[(i * third + j) % m]]); });
+    return { ids: [...hubs, ...others], edges, hubs };
+  }
+
+  /* 2.4: a shortest path from i to j whose internal vertices are all among the first k of ids
+     (δᵏ(i,j) of 6L22, with the vertices numbered by their place in ids). Positive weights:
+     Dijkstra on the allowed vertices, with no edge leaving j. Returns { d, path } (path null if none). */
+  function restrictedPath(ids, wedges, i, j, k) {
+    const ok = new Set([...ids.slice(0, k), i, j]), sub = ids.filter(v => ok.has(v));
+    const r = dijkstraRun(sub, wedges.filter(([a, b]) => ok.has(a) && ok.has(b) && a !== j), i);
+    return { d: r.d[j], path: r.d[j] < Infinity ? pathByPi(r.pi, i, j) : null };
+  }
+
+  /* Question 3: the last edge of a path costs 8·⌈w/8⌉ */
+  const roundUp8 = w => 8 * Math.ceil(w / 8);
+  /* G′ of the official solution: copies v0 and v1 of every vertex; for every edge (u,v) of G, the
+     edge (u0,v0) of weight w(u,v) and the edge (u0,v1) of weight 8·⌈w(u,v)/8⌉. No edges leave V1. */
+  function roundLastGraph(ids, wedges) {
+    return {
+      ids: [...ids.map(v => v + '0'), ...ids.map(v => v + '1')],
+      wedges: [...wedges.map(([u, v, w]) => [u + '0', v + '0', w]), ...wedges.map(([u, v, w]) => [u + '0', v + '1', roundUp8(w)])],
+    };
+  }
+  /* Steps 2–3: Dijkstra on G′ from s0; s gets 0, every other v gets d(s0,v1) */
+  function roundLastByCopies(ids, wedges, s) {
+    const gp = roundLastGraph(ids, wedges), r = dijkstraRun(gp.ids, gp.wedges, s + '0');
+    return { d: Object.fromEntries(ids.map(v => [v, v === s ? 0 : r.d[v + '1']])), gp, run: r };
+  }
+  /* Independently of G′: the cheapest such path to v ends with some edge (u,v), and before it
+     goes along a shortest path to u. So the cost is the least d(s,u) + 8·⌈w(u,v)/8⌉. */
+  function roundLastByEdges(ids, wedges, s) {
+    const d = dijkstraRun(ids, wedges, s).d, out = {}, via = {};
+    ids.forEach(v => {
+      const cands = wedges.filter(([, b]) => b === v).map(([u, , w]) => ({ u, w, cost: d[u] + roundUp8(w) }));
+      via[v] = cands;
+      out[v] = v === s ? 0 : Math.min(Infinity, ...cands.map(c => c.cost));
+    });
+    return { d: out, via, plain: d };
+  }
+
+  /* Question 4: u is a common source of x and y if both are reachable from u (u = x or u = y allowed) */
+  function commonSources(ids, edges, x, y) {
+    const reach = reachability(ids, edges, true);
+    return ids.filter(u => reach[u][x] && reach[u][y]);
+  }
+  const isHappy = (ids, edges) => ids.every((x, i) => ids.slice(i + 1).every(y => commonSources(ids, edges, x, y).length > 0));
+  /* The induction of the official proof on ids = v1..vn: for k = 2 a common source of v1 and v2;
+     for k = 3..n a common source u of v (the step before's) and vk. choose(sources, k) picks u
+     (default: the first). The last u is a root. */
+  function happyInduction(ids, edges, choose = s => s[0]) {
+    const steps = [];
+    let v = null;
+    for (let k = 2; k <= ids.length; k++) {
+      const a = k === 2 ? ids[0] : v, sources = commonSources(ids, edges, a, ids[k - 1]);
+      v = choose(sources, k);
+      steps.push({ k, a, b: ids[k - 1], sources, u: v });
+    }
+    return { steps, root: v };
+  }
+
   return {
+    dfsRootChildCounts, bfsTwoLeafTrees, sparseExample, restrictedPath, roundUp8, roundLastGraph, roundLastByCopies, roundLastByEdges,
+    commonSources, isHappy, happyInduction,
+    completeBipartite, eulerWalkCheck, upgradeGraph, upgradeByCopies, upgradeByValues, upgradeBrute,
     allListOrders, allBfsTrees, sameTree, leafGap, leavesOf, pruferCode, deBruijnSequence,
+    pruferDecode, topoOrders, directedTreeStatus, mysteryRun,
     topoOrder, dagShortestPaths, dijkstraRun, bellmanFordRun, bellmanFordBestOrder, shiftWeights, allShortestPaths,
     almostValidGraph, almostValidDistances, oneNegativeEdge,
     bellmanFordDetect, bellmanFordTreeOrder, floydWarshall, gasStationsGraph, gasStationsDistances, pizzaGraph, pizzaDistances,

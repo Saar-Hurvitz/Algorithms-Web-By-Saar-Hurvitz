@@ -177,12 +177,13 @@
 
     function buildGraph(p) {
       R.graph.innerHTML = '';
-      /* p.labels: shown names (s⁰ for the id s0); p.weights: { 'u>v': w } drawn on the edges; p.bends: { 'u>v': curve } */
+      /* p.labels: shown names (s⁰ for the id s0); p.weights: { 'u>v': w } drawn on the edges; p.bends: { 'u>v': curve };
+         p.loops: { v: angle } where the self-loop v→v is drawn */
       const nodes = p.nodes.map(([id, x, y]) => ({ id, x, y, label: p.labels && p.labels[id] != null ? p.labels[id] : id }));
       const edges = [];
       const order = Object.fromEntries(p.nodes.map(([id], i) => [id, i]));
       p.nodes.forEach(([id]) => (p.adj[id] || []).forEach(w => {
-        if (!p.undirected || order[id] < order[w]) edges.push({ id: `${id}>${w}`, from: id, to: w, label: p.weights ? p.weights[`${id}>${w}`] : undefined, bend: p.bends ? p.bends[`${id}>${w}`] : undefined });
+        if (!p.undirected || order[id] < order[w]) edges.push({ id: `${id}>${w}`, from: id, to: w, label: p.weights ? p.weights[`${id}>${w}`] : undefined, bend: p.bends ? p.bends[`${id}>${w}`] : undefined, loopAngle: id === w && p.loops ? p.loops[id] : undefined });
       }));
       GraphView.autoBend(edges);
       gv = GraphView.create(R.graph, {

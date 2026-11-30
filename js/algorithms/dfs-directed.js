@@ -116,7 +116,8 @@ window.Algorithms = window.Algorithms || {};
     presets: { r5: preset('4R5') }, defaultPreset: 'r5',
     panels: { arrays: false, holder: false }, noBadges: true,
     modes: [{ id: 'stack', label: '' }],
-    build: () => buildDirected(Algorithms.dfsDirected.presets.r5),
+    /* An exam page may add presets (with their own title); the weekly page has only 4R5 */
+    build: presetId => buildDirected(Algorithms.dfsDirected.presets[presetId] || Algorithms.dfsDirected.presets.r5),
   };
 
   /* ---------- 4R34: find a root, or report that there is none ---------- */

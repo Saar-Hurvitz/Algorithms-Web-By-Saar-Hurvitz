@@ -160,6 +160,154 @@ window.Exercises = (function () {
     /* B1: the solution's 4-cycle. The names S, a, b, c are added. */
     '2004E8': { title: 'A cycle of length 4 (the exam\'s example)', directed: false, start: 'S', nodes: nodes('S,250,40 a,120,145 c,380,145 b,250,250'), edges: pairs(['S-a', 'a-b', 'b-c', 'c-S']) },
   });
+  /* Past exam: midterm 2005 (Exams/MidTermExams/mid05sol.pdf), key = 2005E + question
+     (A1–A5 = 1–5, B1–B4 = 6–9). The exam draws only A5's graph (page 2); A4's and B4's
+     4-cycles and B3's second graph are the solution's own examples; the rest are added
+     examples that satisfy each question's premise, and the page tags them as added. */
+  Object.assign(G, {
+    /* A1: bipartite graphs with an Euler cycle; V1 on the left, V2 on the right */
+    '2005E1a': { title: 'The cycle C₆ (added)', directed: false,
+      nodes: nodes('1,140,50 2,140,145 3,140,240 4,360,50 5,360,145 6,360,240'), edges: pairs(['1-4', '4-2', '2-5', '5-3', '3-6', '6-1']) },
+    '2005E1b': { title: 'The complete bipartite graph K₂,₄ (added)', directed: false,
+      nodes: nodes('1,140,90 2,140,200 3,360,35 4,360,108 5,360,182 6,360,255'), edges: pairs(['1-3', '1-4', '1-5', '1-6', '2-3', '2-4', '2-5', '2-6']) },
+    /* A2: the shortest path s→a→b→c→v has n − 1 = 4 edges. Edges listed in Bellman-Ford's order:
+       first along the path (v final in sweep 1), then reversed (v final only in sweep 4) */
+    '2005E2a': { title: 'Edges listed along the path (added)', directed: true, start: 's', nodes: nodes('s,45,200 a,150,70 b,260,200 c,360,70 v,460,200'),
+      edges: pairs(['s>a', 'a>b', 'b>c', 'c>v', 'a>v']), weights: [1, 1, 1, 1, 9], bends: { 'a>v': -30 } },
+    '2005E2b': { title: 'The same graph, edges listed in reverse (added)', directed: true, start: 's', nodes: nodes('s,45,200 a,150,70 b,260,200 c,360,70 v,460,200'),
+      edges: pairs(['a>v', 'c>v', 'b>c', 'a>b', 's>a']), weights: [9, 1, 1, 1, 1], bends: { 'a>v': -30 } },
+    /* A3: δ(7,8) goes down at δ⁶ and never changes after it. Vertices listed 1..8 (Floyd-Warshall's numbering) */
+    '2005E3a': { title: 'Example: the shortest path passes through 1, …, 6 (added)', directed: true, i: '7', j: '8',
+      nodes: nodes('1,110,60 2,190,60 3,270,60 4,350,60 5,430,60 6,430,200 7,40,200 8,250,260'),
+      edges: pairs(['7>1', '1>2', '2>3', '3>4', '4>5', '5>6', '6>8', '7>8']), weights: [1, 1, 1, 1, 1, 1, 1, 10] },
+    '2005E3b': { title: 'Example: the shortest path passes only through 6 (added)', directed: true, i: '7', j: '8',
+      nodes: nodes('1,110,40 2,190,40 3,270,40 4,350,40 5,430,40 6,250,150 7,60,240 8,440,240'),
+      edges: pairs(['7>6', '6>8', '7>8']), weights: [1, 1, 10] },
+    /* A4: the solution's cycle s-v-u-a-s */
+    '2005E4': { title: 'The cycle s-v-u-a-s (the solution\'s example)', directed: false, start: 's', nodes: nodes('s,250,40 v,110,145 a,390,145 u,250,250'),
+      edges: pairs(['s-v', 'v-u', 'u-a', 'a-s']) },
+    /* A5: the exam's drawing (page 2) */
+    '2005E5': { title: 'The exam\'s graph (page 2)', directed: true, nodes: nodes('x,60,70 y,180,120 z,320,150 w,450,150'), edges: pairs(['y>x', 'y>z', 'z>w']) },
+    /* B1: the solution's directed tree a→b→c→d→e, d→f */
+    '2005E6': { title: 'The solution\'s tree (page 3)', directed: true, nodes: nodes('a,50,90 b,150,90 c,250,90 d,350,90 e,450,90 f,350,220'),
+      edges: pairs(['a>b', 'b>c', 'c>d', 'd>e', 'd>f']) },
+    /* B3: d(s,u) = d(s,v) = 80, and no other vertex at distance 80 */
+    '2005E8a': { title: 'u and v at distance 80 (added)', directed: true, start: 's', nodes: nodes('s,45,145 a,180,55 b,180,235 u,330,55 v,330,235 c,455,145'),
+      edges: pairs(['s>a', 's>b', 'a>u', 'b>v', 'a>v', 'u>c', 'b>c']), weights: [30, 60, 50, 20, 70, 15, 40] },
+    '2005E8b': { title: 'The solution\'s counterexample (page 3)', directed: true, start: 's', nodes: nodes('s,70,145 u,330,40 v,330,250 z,430,145'),
+      edges: pairs(['s>z', 's>u', 's>v']), weights: [123, 80, 80] },
+    /* B4: the solution's cycle s-a-b-c-s (the names are the solution's) */
+    '2005E9': { title: 'The cycle s-a-b-c-s (the solution\'s example)', directed: false, start: 's', nodes: nodes('s,250,40 a,110,145 c,390,145 b,250,250'),
+      edges: pairs(['s-a', 'a-b', 'b-c', 'c-s']), lists: { s: ['a', 'c'], a: ['s', 'b'], b: ['a', 'c'], c: ['b', 's'] } },
+  });
+  /* Past exam: midterm 2025 (Exams/MidTermExams/mid25sol.pdf), key = 2025E + question (1.1 → 11).
+     The exam draws the graph of question 2 (pages 3 and 4: 2025E2, weighted 2025E23), 2.4's graph
+     (page 5) and question 3's example (page 6); 2.6's graph is the official answer's lists; the
+     rest are added examples that satisfy each question's premise, and the page tags them as added. */
+  Object.assign(G, {
+    /* 1.1: deg(v) = 2 and v has one child in the DFS(v) tree. Lists in the order DFS reads them. */
+    '2025E11': { title: 'deg(v) = 2, two cycles (added)', directed: false, start: 'v', nodes: nodes('v,250,35 a,110,125 b,390,125 c,250,205 d,330,265 e,460,250'),
+      edges: pairs(['v-a', 'v-b', 'a-c', 'c-b', 'b-d', 'd-e', 'e-b']),
+      lists: { v: ['a', 'b'], a: ['v', 'c'], c: ['a', 'b'], b: ['v', 'c', 'd', 'e'], d: ['b', 'e'], e: ['d', 'b'] } },
+    /* 1.3: G(2,4), its edges computed from the rule of 2L28; the lists are in lexicographic order */
+    '2025E13': Object.assign({ title: 'G₂,₄: the words of length 4 (edges computed, 2L28)', directed: true, sigma: 2, n: 4,
+      nodes: nodes('000,75,145 001,160,55 100,160,235 010,250,105 101,250,185 011,340,55 110,340,235 111,425,145'),
+      loops: { '000': Math.PI, 111: 0 } }, deBruijnRecord(2, 4)),
+    /* 1.4: v.π = u, then w, then u again. The edges are listed in Bellman-Ford's order. */
+    '2025E14': { title: 'v.π goes u, w, u (added)', directed: true, start: 's', nodes: nodes('s,45,145 a,165,40 u,320,55 w,250,250 v,455,145'),
+      edges: pairs(['s>u', 'u>v', 's>w', 'w>v', 's>a', 'a>u']), weights: [10, 1, 5, 5, 1, 1] },
+    /* Question 2: the exam's drawing (page 3) */
+    '2025E2': { title: 'The exam\'s graph G (page 3)', directed: true, nodes: nodes('S,65,140 A,185,60 B,325,60 E,435,130 C,185,230 D,325,230'),
+      edges: pairs(['S>A', 'S>C', 'A>B', 'B>E', 'E>D', 'C>D', 'D>A', 'D>B']) },
+    /* 2.2: the official answer's drawing (page 4): the forest of DFS(D) */
+    '2025E22': { title: 'The official answer: the forest of DFS(D) (page 4)', directed: true, nodes: nodes('S,65,140 A,185,60 B,325,60 E,435,130 C,185,230 D,325,230'),
+      edges: pairs(['S>C', 'D>A', 'A>B', 'B>E']) },
+    /* 2.3: the same graph with the weights of page 4 */
+    '2025E23': { title: 'The exam\'s weighted graph (page 4)', directed: true, start: 'S', nodes: nodes('S,65,140 A,185,60 B,325,60 E,435,130 C,185,230 D,325,230'),
+      edges: pairs(['S>A', 'S>C', 'A>B', 'B>E', 'E>D', 'C>D', 'D>A', 'D>B']), weights: [16, 8, 3, 6, 6, 2, 1, 9] },
+    /* 2.4: the exam's drawing (page 5), with the official answer w(1,3) = 100, w(5,4) = 1 in the blanks.
+       Vertices listed 1..5 (Floyd-Warshall's numbering). */
+    '2025E24': { title: 'The exam\'s graph (page 5), with the official w(1,3) = 100 and w(5,4) = 1', directed: true,
+      nodes: nodes('1,224,30 2,80,144 3,212,267 4,416,208 5,416,68'),
+      edges: pairs(['2>1', '1>5', '2>5', '2>4', '1>3', '5>4', '4>3', '3>2']), weights: [-2, 1, 3, 2, 100, 1, 6, -1], blanks: ['1>3', '5>4'],
+      blankSource: 'The official answer is', blankRef: 'the official solution' },
+    /* 2.5: a tournament on 5 vertices with the source v1 and the Hamiltonian path v1→v2→v3→v4→v5.
+       Weight 1 on the path, W = 6 > n elsewhere (the solution's weights). Edges in Bellman-Ford's order:
+       the solution's (the path from right to left, then the rest), and along the path. */
+    '2025E25a': { title: 'The solution\'s order: the path from right to left (added tournament)', directed: true, start: 'v1',
+      nodes: nodes('v1,60,145 v2,180,40 v3,340,40 v4,450,150 v5,260,260'),
+      edges: pairs(['v4>v5', 'v3>v4', 'v2>v3', 'v1>v2', 'v1>v3', 'v1>v4', 'v1>v5', 'v2>v4', 'v5>v2', 'v3>v5']), weights: [1, 1, 1, 1, 6, 6, 6, 6, 6, 6],
+      labels: { v1: 'v₁', v2: 'v₂', v3: 'v₃', v4: 'v₄', v5: 'v₅' } },
+    '2025E25b': { title: 'The path from left to right (added tournament)', directed: true, start: 'v1',
+      nodes: nodes('v1,60,145 v2,180,40 v3,340,40 v4,450,150 v5,260,260'),
+      edges: pairs(['v1>v2', 'v2>v3', 'v3>v4', 'v4>v5', 'v1>v3', 'v1>v4', 'v1>v5', 'v2>v4', 'v5>v2', 'v3>v5']), weights: [1, 1, 1, 1, 6, 6, 6, 6, 6, 6],
+      labels: { v1: 'v₁', v2: 'v₂', v3: 'v₃', v4: 'v₄', v5: 'v₅' } },
+    /* 2.6: the BFS tree the question gives, and the official answer's lists (the edge b–c added) */
+    '2025E26': { title: 'The official answer: the BFS tree and the edge (b,c)', directed: false, start: 's', nodes: nodes('s,250,35 a,110,130 b,250,150 c,390,130 d,110,255'),
+      edges: pairs(['s-a', 's-b', 's-c', 'a-d', 'b-c']), tree: pairs(['s-a', 's-b', 's-c', 'a-d']) },
+    /* Question 3: the exam's example (page 6). F = {(s,a), (a,t)}, drawn dashed. */
+    '2025E3': { title: 'The exam\'s example (page 6), F dashed', directed: true, start: 's', target: 't', nodes: nodes('s,50,235 a,180,70 b,340,70 t,450,235'),
+      edges: pairs(['s>a', 'a>b', 's>b', 'b>t', 'a>t']), weights: [2, 1, 4, 4, 6], F: pairs(['s>a', 'a>t']), dashed: ['s>a', 'a>t'] },
+  });
+  /* 2025E3′: G′ of question 3, built by GraphLogic.upgradeGraph as the official solution defines it.
+     Copy 1 on top, copy 2 below; the F edges go down from copy 1 to copy 2. */
+  (function () {
+    const g = G['2025E3'], gp = L.upgradeGraph(g.nodes.map(n => n[0]), g.edges.map(([a, b], i) => [a, b, g.weights[i]]), g.F);
+    const pos = { s1: [40, 115], a1: [140, 30], b1: [290, 30], t1: [390, 115], s2: [110, 300], a2: [210, 215], b2: [360, 215], t2: [460, 300] };
+    G['2025E3′'] = { title: 'G′: copy 1 on top, copy 2 below (built from the solution\'s step 1)', directed: true, start: 's1', height: 330,
+      nodes: gp.ids.map(v => [v, ...pos[v]]), edges: gp.wedges.map(([a, b]) => [a, b]), weights: gp.wedges.map(e => e[2]),
+      labels: Object.fromEntries(gp.ids.map(v => [v, v[0] + (v[1] === '1' ? '₁' : '₂')])), bends: { 'a1>t2': -90 } };
+  })();
+  /* Past exam: midterm 19.1.24 (Exams/MidTermExams/mid23sol.pdf), key = 2023E + question (1.1 → 11).
+     The exam draws the official answers of 1.1 and 1.2 (pages 1, 2), the graph of question 2
+     (page 3), the official forest of 2.2 (page 4) and question 3's example (page 5). 1.3, 2.4 and
+     question 4 draw nothing: their graphs are added examples, and the page tags them as added. */
+  const sub23 = ids => Object.fromEntries(ids.map(v => [v, v.replace(/\d+$/, d => [...d].map(c => '₀₁₂₃₄₅₆₇₈₉'[c]).join(''))]));
+  /* 2.4: a DAG on 1..14, numbered in topological order and drawn on a line. The arcs a path from 7
+     to 13 can use (out of 7, or into 13 from after 7) go above the line, the rest below; the longer
+     the arc, the higher. */
+  const line23 = (title, list) => {
+    const edges = list.map(([e]) => e.split('>')), x = v => 26 + (v - 1) * 48;
+    return { title, directed: true, width: 680, height: 300, nodes: Array.from({ length: 14 }, (_, i) => [String(i + 1), x(i + 1), 160]),
+      edges, weights: list.map(([, w]) => w),
+      bends: Object.fromEntries(edges.filter(([a, b]) => b - a > 1).map(([a, b]) => [`${a}>${b}`, (a === '7' || (b === '13' && +a > 7) ? -16 : 11) * (b - a)])) };
+  };
+  const dag23 = [['1>2', 3], ['2>7', 2], ['3>7', 4], ['4>6', 1], ['6>8', 1], ['5>13', 2], ['7>8', 2], ['7>9', 1], ['7>10', 2], ['7>13', 10], ['8>13', 3], ['9>13', 6], ['10>13', 1], ['11>13', 2], ['12>14', 1], ['13>14', 1]];
+  Object.assign(G, {
+    /* 1.1: the official answer (page 1) */
+    '2023E11': { title: 'The official answer to 1.1 (page 1)', directed: true, nodes: nodes('e,70,70 a,240,70 b,430,135 d,115,245 c,335,245'),
+      edges: pairs(['e>a', 'a>d', 'd>e', 'a>c', 'c>b', 'b>a']) },
+    /* 1.2: the official answer (page 2) */
+    '2023E12': { title: 'The official answer to 1.2 (page 2)', directed: false, start: 'a', nodes: nodes('a,225,45 b,70,135 c,450,165 d,230,225 e,90,255'),
+      edges: pairs(['a-b', 'a-e', 'a-d', 'a-c', 'b-e', 'e-d']) },
+    /* 1.3: satisfies (a)–(c): connected, deg(b) = 2, and BFS(b) with these lists gives a tree with two leaves */
+    '2023E13': { title: '1.3: a graph with (a), (b) and (c) (added)', directed: false, start: 'b', nodes: nodes('b,250,40 a,110,130 d,390,130 c,150,255 e,350,255'),
+      edges: pairs(['b-a', 'b-d', 'a-c', 'd-e', 'c-e']), lists: { b: ['a', 'd'], a: ['b', 'c'], d: ['b', 'e'], c: ['a', 'e'], e: ['d', 'c'] } },
+    /* Question 2: the exam's drawing (page 3) */
+    '2023E2': { title: 'The exam\'s graph G (page 3)', directed: true, start: 'S', nodes: nodes('S,60,145 A,200,55 B,200,235 C,400,55 D,400,235'),
+      edges: pairs(['S>A', 'S>B', 'A>C', 'A>B', 'D>A', 'B>D', 'D>C']), weights: [4, 8, 8, 2, 5, 2, 2] },
+    /* 2.2: the official answer's drawing (page 4): the forest of DFS(D) */
+    '2023E22': { title: 'The official answer: the forest of DFS(D) (page 4)', directed: true, nodes: nodes('S,60,145 A,200,55 B,200,235 C,400,55 D,400,235'),
+      edges: pairs(['A>C', 'A>B', 'D>A']) },
+    /* 2.4: three added DAGs; the second drops (7,13), the third drops (8,13) */
+    '2023E24a': line23('With the edge (7,13) and the path 7-8-13 (added)', dag23),
+    '2023E24b': line23('Without the edge (7,13) (added)', dag23.filter(([e]) => e !== '7>13')),
+    '2023E24c': line23('Without the edge (8,13) (added)', dag23.filter(([e]) => e !== '8>13')),
+    /* Question 3: the exam's example (page 5) */
+    '2023E3': { title: 'The exam\'s example (page 5)', directed: true, start: 's', nodes: nodes('s,60,145 a,250,50 b,250,240 t,440,145'),
+      edges: pairs(['s>a', 'a>t', 's>b', 'b>t']), weights: [9, 15, 2, 18] },
+    /* Question 4: a happy graph v1..v6 (added); its only root is v6 */
+    '2023E4': { title: 'A happy graph (added)', directed: true, nodes: nodes('v1,130,265 v2,70,190 v3,250,200 v4,150,110 v5,380,110 v6,265,35'),
+      edges: pairs(['v2>v1', 'v4>v2', 'v4>v3', 'v6>v4', 'v6>v5', 'v5>v3']), labels: sub23(['v1', 'v2', 'v3', 'v4', 'v5', 'v6']) },
+  });
+  /* 2023E3′: G′ of question 3, built by GraphLogic.roundLastGraph as the official solution defines it.
+     Copy V0 on top, copy V1 below; every edge into V1 is rounded up to a multiple of 8. */
+  (function () {
+    const g = G['2023E3'], gp = L.roundLastGraph(g.nodes.map(n => n[0]), g.edges.map(([a, b], i) => [a, b, g.weights[i]]));
+    const pos = { s0: [40, 95], a0: [190, 30], b0: [190, 160], t0: [340, 95], s1: [110, 300], a1: [260, 235], b1: [330, 310], t1: [460, 250] };
+    G['2023E3′'] = { title: 'G′: V0 on top, V1 below (built from the solution\'s step 1)', directed: true, start: 's0', height: 340,
+      nodes: gp.ids.map(v => [v, ...pos[v]]), edges: gp.wedges.map(([a, b]) => [a, b]), weights: gp.wedges.map(e => e[2]), labels: sub23(gp.ids) };
+  })();
   /* 4L11 draws the same graph and the same lists as 3L31 */
   G['4L11'] = Object.assign({}, G['3L31'], { title: 'The lecture graph (slide 11)', start: '1' });
   /* 5R15: G′ of Exercise 3 is built from G by GraphLogic.almostValidGraph (5R16), laid out as the slide draws it */
@@ -1246,12 +1394,16 @@ window.Exercises = (function () {
     const timers = steps.map((fn, i) => setTimeout(fn, reduced() ? 0 : i * gap));
     return () => timers.forEach(clearTimeout);
   };
-  const drawIn = g => {
+  /* Grow an edge's line in. It grows from the edge's stored `from` end, or from its `to` end with fromEnd */
+  const drawIn = (g, fromEnd) => {
     const s = g && g.querySelector('line:not(.hit), path.curve');
     if (!s || reduced() || !s.getTotalLength) return;
     const len = s.getTotalLength();
-    s.animate([{ strokeDasharray: `${len}`, strokeDashoffset: len }, { strokeDasharray: `${len}`, strokeDashoffset: 0 }], { duration: 420, easing: 'ease-out' });
+    s.animate([{ strokeDasharray: `${len}`, strokeDashoffset: fromEnd ? -len : len }, { strokeDasharray: `${len}`, strokeDashoffset: 0 }], { duration: 420, easing: 'ease-out' });
   };
+  /* Grow edge i of graph g in from the vertex v the run reaches it from (the parent in a BFS or
+     DFS tree), whichever way round the edge is stored: an undirected edge u–w is stored as one pair */
+  const drawFrom = (gv, g, i, v) => drawIn(gv.edgeEl(`e${i}`), g.edges[i][0] !== v);
   const neighborsOf = g => {
     const adj = Object.fromEntries(idsOf(g).map(v => [v, []]));
     g.edges.forEach(([a, b]) => { adj[a].push(b); if (!g.directed) adj[b].push(a); });
@@ -1402,7 +1554,7 @@ window.Exercises = (function () {
       flyFrom(t, gv.nodeEl(v).getBoundingClientRect());
     };
     const push = (v, viaEdge) => {
-      if (viaEdge != null) { found.push({ a: top(), b: v }); tree.push(viaEdge); drawIn(gv.edgeEl(`e${viaEdge}`)); }
+      if (viaEdge != null) { found.push({ a: top(), b: v }); tree.push(viaEdge); drawFrom(gv, g, viaEdge, top()); }
       marked.add(v); stack.push(v);
       paint(); pop(gv.nodeEl(v)); token(v);
     };
@@ -1854,7 +2006,7 @@ window.Exercises = (function () {
     const play = (then) => {
       reset();
       const steps = [
-        ...treeIdx.map(i => () => { gv.setEdgeState(`e${i}`, 'out'); pop(gv.edgeEl(`e${i}`)); drawIn(gv.edgeEl(`e${i}`)); }),
+        ...treeIdx.map((i, k) => () => { gv.setEdgeState(`e${i}`, 'out'); pop(gv.edgeEl(`e${i}`)); drawFrom(gv, g, i, run.tree[k][0]); }),
         ...backIdx.map(i => () => { gv.setEdgeState(`e${i}`, 'blocked'); pop(gv.edgeEl(`e${i}`)); }),
       ];
       if (then) steps.push(() => backIdx.forEach(i => gv.setEdgeState(`e${i}`, 'removed')));
@@ -1923,7 +2075,7 @@ window.Exercises = (function () {
       const run = L.dfsRun(g.lists, s);
       stop = seq(run.tree.map(([x, y]) => () => {
         const i = eIndex(g, x, y);
-        gv.setEdgeState(`e${i}`, 'out'); drawIn(gv.edgeEl(`e${i}`)); pop(gv.edgeEl(`e${i}`));
+        gv.setEdgeState(`e${i}`, 'out'); drawFrom(gv, g, i, x); pop(gv.edgeEl(`e${i}`));
       }), 360);
       say(msg, `In this run s has ${run.tree.filter(e => e.includes(s)).length} children. Over all ${trees.length} possible runs of DFS(4), deg(s) is ${[...new Set(degs)].sort().join(' or ')}: always more than 1.`, 'ok');
     });
@@ -2012,7 +2164,7 @@ window.Exercises = (function () {
       }
       const k = eIndex(g, active, v);
       tree.push(k); marked.add(v); Q.push(v);
-      paint(); pop(n); drawIn(gv.edgeEl(`e${k}`));
+      paint(); pop(n); drawFrom(gv, g, k, active);
       vertexToken(qBox, v, n);
       const left = open(active);
       say(msg, `${v} is not marked: add (${active},${v}) to ${key === '4R51' ? 'T' : 'E′'}, mark ${v} and Enqueue(Q, ${v}). ${left.length ? `${active} still has ${left.length} unmarked ${left.length === 1 ? 'neighbor' : 'neighbors'}.` : `${active} has no unmarked neighbor left: press Dequeue.`}`);
@@ -2308,7 +2460,8 @@ window.Exercises = (function () {
       </div>
       <div class="ex-msg" aria-live="polite"></div></div>`;
     const c = host.querySelector('[data-c]'), box = host.querySelector('.ex-graph'), msg = host.querySelector('.ex-msg'), rowsBox = host.querySelector('[data-rows]'), hint = host.querySelector('[data-hint]');
-    const modeOf = { '5L11': 'dag', '5L24': 'dijkstra' };
+    /* data-graphs: the graphs offered (default 5L11, 5L24); a graph that is not 5L11 runs Dijkstra */
+    const keys = (host.dataset.graphs || '5L11,5L24').split(','), modeOf = { '5L11': 'dag', '5L24': 'dijkstra' };
     let g, ids, gv, d, pi, done, relaxes, busy, stop = () => {}, timer, mode;
     const cell = (v, k) => rowsBox.querySelector(`tr[data-v="${v}"] td:nth-child(${k})`);
     const paint = () => {
@@ -2318,7 +2471,7 @@ window.Exercises = (function () {
     };
     function load(key) {
       stop(); clearTimeout(timer); busy = false;
-      g = G[key]; ids = idsOf(g); mode = modeOf[key];
+      g = G[key]; ids = idsOf(g); mode = modeOf[key] || 'dijkstra';
       gv = gvWeighted(box, g, { badges: true });
       rowsBox.innerHTML = ids.map(v => `<tr data-v="${v}"><td>${v}</td><td></td><td></td></tr>`).join('');
       d = Object.fromEntries(ids.map(v => [v, v === g.start ? 0 : Infinity]));
@@ -2380,8 +2533,8 @@ window.Exercises = (function () {
       });
       stop = seq(steps, 650);
     });
-    c.append(presetSelect(['5L11', '5L24'], load), makeBtn('Restart', null, () => load(host.querySelector('select').value)));
-    load('5L11');
+    c.append(presetSelect(keys, load), makeBtn('Restart', null, () => load(host.querySelector('select').value)));
+    load(keys[0]);
   }
 
   /* ------------------------------------------------------------------------
@@ -2584,7 +2737,9 @@ window.Exercises = (function () {
         verdict: g => { const t = bfsTreesOf(g); return !(t.size === 1 && L.undirectedCycle(idsOf(g), g.edges)); },
         show: g => {
           const n = bfsTreesOf(g).size, cyc = L.undirectedCycle(idsOf(g), g.edges);
-          return { paths: [["a", "s", "b"], cyc || []], text: `Every order of the neighbor lists gives the same BFS tree, s – a and s – b (${n} ${n === 1 ? 'tree' : 'trees'} in all, computed; shown first): a and b are both found from s. Yet the graph has the cycle ${cyc ? cyc.join(' – ') : '(none)'} (shown second). So the claim is false. (The vertex names a, b are added.)` };
+          /* the BFS tree s → a, s → b grows from s; the cycle is drawn as a path around it */
+          const tree = [['s', 'a'], ['s', 'b']], around = (cyc || []).slice(1).map((v, k) => [cyc[k], v]);
+          return { paths: [[], []], sets: [tree, around].map(t => t.map(([x, y]) => eIndex(g, x, y))), trees: [tree, around], text: `Every order of the neighbor lists gives the same BFS tree, s – a and s – b (${n} ${n === 1 ? 'tree' : 'trees'} in all, computed; shown first): a and b are both found from s. Yet the graph has the cycle ${cyc ? cyc.join(' – ') : '(none)'} (shown second). So the claim is false. (The vertex names a, b are added.)` };
         },
       },
       '6R48': {
@@ -2594,7 +2749,7 @@ window.Exercises = (function () {
           const r = dfsBfsLeaves(g), u = r.bad[0];
           const kids = r.bfs.tree.filter(([a]) => a === u).map(([, b]) => b);
           const idx = t => t.map(([a, b]) => eIndex(g, a, b));
-          return { paths: [[], []], sets: [idx(r.dfs.tree), idx(r.bfs.tree)], text: `With the neighbors in alphabetical order (added; the slide gives no lists), DFS(S) visits ${r.dfs.order.join(', ')}, and ${u} is a leaf of its tree (shown first). BFS(S) visits ${r.bfs.order.join(', ')}, and ${u} is the parent of ${kids.join(', ')} in its tree (shown second). So the claim is false.` };
+          return { paths: [[], []], sets: [idx(r.dfs.tree), idx(r.bfs.tree)], trees: [r.dfs.tree, r.bfs.tree], text: `With the neighbors in alphabetical order (added; the slide gives no lists), DFS(S) visits ${r.dfs.order.join(', ')}, and ${u} is a leaf of its tree (shown first). BFS(S) visits ${r.bfs.order.join(', ')}, and ${u} is the parent of ${kids.join(', ')} in its tree (shown second). So the claim is false.` };
         },
       },
     };
@@ -2608,7 +2763,7 @@ window.Exercises = (function () {
         const kids = r.bfs.filter(([a]) => a === r.u).map(([, b]) => b);
         const idx = t => t.map(([a, b]) => eIndex(g, a, b));
         const first = t => t.filter(([a]) => a === g.start).map(([, b]) => b);
-        return { paths: [[], []], sets: [idx(r.dfs), idx(r.bfs)], text: `DFS(S) can enter ${first(r.dfs)[0]} first and go around the cycle, so ${r.u} is a leaf of its tree (shown first). BFS(S) can take ${first(r.bfs).join(' before ')}, and then ${r.u} is the parent of ${kids.join(', ')} (shown second). So the claim is false. Note: the two runs read S's neighbors in different orders. With the same lists in both runs, the 4-cycle has ${same ? 'a' : 'no'} counterexample (computed over every order).` };
+        return { paths: [[], []], sets: [idx(r.dfs), idx(r.bfs)], trees: [r.dfs, r.bfs], text: `DFS(S) can enter ${first(r.dfs)[0]} first and go around the cycle, so ${r.u} is a leaf of its tree (shown first). BFS(S) can take ${first(r.bfs).join(' before ')}, and then ${r.u} is the parent of ${kids.join(', ')} (shown second). So the claim is false. Note: the two runs read S's neighbors in different orders. With the same lists in both runs, the 4-cycle has ${same ? 'a' : 'no'} counterexample (computed over every order).` };
       },
     };
     let key, g, gv, stop = () => {};
@@ -2624,7 +2779,9 @@ window.Exercises = (function () {
       const states = ['out', 'blocked'];
       const timers = r.paths.map((p, j) => setTimeout(() => {
         g.edges.forEach((_, i) => { if (gv.edgeEl(`e${i}`).dataset.state === states[j]) gv.setEdgeState(`e${i}`, ''); });
-        (r.sets ? r.sets[j] : edgesAlong(g, p)).forEach(i => { gv.setEdgeState(`e${i}`, states[j]); drawIn(gv.edgeEl(`e${i}`)); });
+        /* each edge grows from the vertex the run comes from: the parent in a tree, the earlier vertex on a path */
+        const from = r.trees ? r.trees[j].map(([a]) => a) : p;
+        (r.sets ? r.sets[j] : edgesAlong(g, p)).forEach((i, k) => { gv.setEdgeState(`e${i}`, states[j]); drawFrom(gv, g, i, from[k]); });
       }, reduced() ? 0 : j * 900));
       stop = () => timers.forEach(clearTimeout);
       if (said === truth) say(msg, `Right. ${r.text}`, 'ok');
@@ -2957,6 +3114,20 @@ window.Exercises = (function () {
             verdict: f => f.seq[5] === f.seq[f.seq.length - 1],
             why: f => `True: δ⁵(i,j) is the length of a shortest path whose internal vertices are in {1,…,5}, and it equals δⁿ(i,j), the length of a shortest path. Here δ⁵(i,j) = δ⁸(i,j) = ${fmtD(f.seq[5])}.` },
         ] },
+      '2005E3': { first: 6,
+        premise: 'G has arbitrary weights (no negative cycles). During Floyd-Warshall, for some pair i, j, the value of δ(i,j) goes down in the 6th iteration and does not change from the calculation of δ⁶(i,j) until the end of the run.',
+        intro: 'Each option is shown on an example with n = 8 that satisfies the premise (added: i is vertex 7, j is vertex 8). δ(i,j) goes down at δ⁶ and stays the same up to δ⁸. Is each option true or false?',
+        claims: [
+          { key: '2005E3a', text: '1. There is a shortest path between i and j with at most 6 edges.',
+            verdict: f => f.paths.some(p => p.length - 1 <= 6),
+            why: f => `False: here the only shortest path is ${f.paths.map(p => p.map(v => nm(f.g, v)).join('–')).join(', ')}, with ${f.paths[0].length - 1} edges. It passes through all of 1, …, 6, and i and j are on it too.` },
+          { key: '2005E3a', text: '2. There is a shortest path between i and j that passes through vertex 6.',
+            verdict: f => f.paths.some(p => f.inner(p).includes(6)),
+            why: f => `True: δ⁶(i,j) = ${fmtD(f.seq[6])} < δ⁵(i,j) = ${fmtD(f.seq[5])}, so the shortest path among those with internal vertices in {1,…,6} must use 6 (otherwise δ⁵ would already have it). It never changes after δ⁶, so δ⁶(i,j) = δ⁸(i,j) is the length of a shortest path: that path passes through 6.` },
+          { key: '2005E3b', text: '3. There is a shortest path between i and j that passes through all the vertices {1,2,3,4,5,6}.',
+            verdict: f => f.paths.some(p => [1, 2, 3, 4, 5, 6].every(x => f.inner(p).includes(x))),
+            why: f => `False: here δ(i,j) also goes down at δ⁶ (${fmtD(f.seq[5])} → ${fmtD(f.seq[6])}), but the only shortest path is ${f.paths.map(p => p.map(v => nm(f.g, v)).join('–')).join(', ')}. Vertices 1, …, 5 may be internal vertices, but nothing forces them to be.` },
+        ] },
     };
     const S = sets[host.dataset.set || '6R'], premise = S.premise, claims = S.claims;
     host.innerHTML = `<div class="ex"><p class="ex-title">Try it: true or false?</p>
@@ -3054,10 +3225,22 @@ window.Exercises = (function () {
   }
 
   /* ------------------------------------------------------------------------
-     Exercise 5 of Recitation 6: complete the missing weights (6R49, 6R50)
+     Exercise 5 of Recitation 6: complete the missing weights (6R49, 6R50).
+     data-graph: another graph of the same shape (the 2025 midterm, 2.4, has other weights).
+     The ranges that work are computed by trying whole numbers.
      ------------------------------------------------------------------------ */
   function fwWeights(host) {
-    const g = G['6R49'], ids = idsOf(g), blanks = g.blanks.map(b => g.edges.findIndex(([a, c]) => `${a}>${c}` === b));
+    const g = G[host.dataset.graph || '6R49'], ids = idsOf(g), blanks = g.blanks.map(b => g.edges.findIndex(([a, c]) => `${a}>${c}` === b));
+    const wOf = k => g.weights[g.edges.findIndex(([a, c]) => `${a}>${c}` === k)], minus = x => String(x).replace('-', '−');
+    const ref = g.blankRef || '6R50', example = g.blankSource || 'The slide\'s example is', ex = blanks.map(i => minus(g.weights[i]));
+    const works = (a, b) => {
+      const w = g.weights.slice(); w[blanks[0]] = a; w[blanks[1]] = b;
+      const r = L.floydWarshall(ids, wedgesOf(g, w)), i = ids.indexOf('2'), j = ids.indexOf('3'), d = k => r.steps[k][i][j];
+      return d(5) < d(4) && d(4) < d(1) && ids.every((v, x) => r.d[x][x] >= 0);
+    };
+    const good = [];
+    for (let a = -20; a <= 200; a++) for (let b = -20; b <= 20; b++) if (works(a, b)) good.push([a, b]);
+    const aMin = Math.min(...good.map(x => x[0])), bMin = Math.min(...good.map(x => x[1])), bMax = Math.max(...good.map(x => x[1]));
     host.innerHTML = `<div class="ex"><p class="ex-title">Try it: complete the missing edge weights</p>
       <p class="ex-hint">Choose w(1,3) and w(5,4) so that the graph has no negative cycles and, when Floyd-Warshall runs on it, δ⁵(2,3) < δ⁴(2,3) < δ¹(2,3).</p>
       <div class="ex-controls" data-c></div>
@@ -3070,7 +3253,7 @@ window.Exercises = (function () {
     const draw = w => { gv = gvWeighted(box, Object.assign({}, g, { weights: g.weights.map((x, i) => (blanks.includes(i) ? (w ? w[blanks.indexOf(i)] : '?') : x)) })); };
     function check() {
       const a = readNum(in13.querySelector('input').value), b = readNum(in54.querySelector('input').value);
-      if (a === null || b === null || a === Infinity || b === Infinity) { shake(c); say(msg, 'Type a whole number in both boxes, for example 14 and −4.', 'fail'); return; }
+      if (a === null || b === null || a === Infinity || b === Infinity) { shake(c); say(msg, `Type a whole number in both boxes, for example ${ex[0]} and ${ex[1]}.`, 'fail'); return; }
       const w = g.weights.slice(); w[blanks[0]] = a; w[blanks[1]] = b;
       const r = L.floydWarshall(ids, wedgesOf(g, w)), i = ids.indexOf('2'), j = ids.indexOf('3');
       const d = k => r.steps[k][i][j];
@@ -3086,11 +3269,11 @@ window.Exercises = (function () {
       ];
       checks.innerHTML = rows.map(([ok, t]) => `<li class="${ok ? 'ok' : 'bad'}">${ok ? '✓' : '✗'} ${t}</li>`).join('');
       [...checks.children].forEach((li, x) => setTimeout(() => pop(li), reduced() ? 0 : 500 + x * 150));
-      if (rows.every(x => x[0])) { say(msg, `Right: with w(1,3) = ${a} and w(5,4) = ${b}, all three conditions hold. The slide's example is w(1,3) = 14, w(5,4) = −4; any w(1,3) > 13 with −5 ≤ w(5,4) < 4 works (computed from 6R50's conditions).`, 'ok'); return; }
+      if (rows.every(x => x[0])) { say(msg, `Right: with w(1,3) = ${a} and w(5,4) = ${b}, all three conditions hold. ${example} w(1,3) = ${ex[0]}, w(5,4) = ${ex[1]}; any w(1,3) > ${minus(aMin - 1)} with ${minus(bMin)} ≤ w(5,4) < ${minus(bMax + 1)} works (computed from ${ref}'s conditions).`, 'ok'); return; }
       const why = [];
-      if (!rows[0][0]) why.push('δ⁴(2,3) must beat δ¹(2,3) = −3 + w(1,3), the path 2–1–3; δ⁴ adds the path 2–4–3 of weight 2 + 8 = 10 (6R50)');
-      if (!rows[1][0]) why.push('δ⁵(2,3) must beat δ⁴(2,3): vertex 5 adds the path 2–1–5–4–3 of weight −2 + w(5,4) + 8 (6R50)');
-      if (!rows[2][0]) why.push('a negative cycle breaks the rule: check 1-5-4-3-2-1, 5-4-3-2-5 and 1-3-2-1 (6R50)');
+      if (!rows[0][0]) why.push(`δ⁴(2,3) must beat δ¹(2,3) = ${minus(wOf('2>1'))} + w(1,3), the path 2–1–3; δ⁴ adds the path 2–4–3 of weight ${wOf('2>4')} + ${wOf('4>3')} = ${wOf('2>4') + wOf('4>3')} (${ref})`);
+      if (!rows[1][0]) why.push(`δ⁵(2,3) must beat δ⁴(2,3): vertex 5 adds the path 2–1–5–4–3 of weight ${minus(wOf('2>1') + wOf('1>5'))} + w(5,4) + ${wOf('4>3')} (${ref})`);
+      if (!rows[2][0]) why.push(`a negative cycle breaks the rule: check 1-5-4-3-2-1, 5-4-3-2-5 and 1-3-2-1 (${ref})`);
       shake(checks);
       say(msg, `Not yet: ${why.join('; and ')}.`, 'fail');
     }
@@ -3139,10 +3322,14 @@ window.Exercises = (function () {
   /* A drawing of a graph from an exam question, with no controls. data-graph = the key;
      data-tree: draw only the graph's `tree` edges (a spanning tree drawn beside its graph) */
   function graphFigure(host) {
-    const g = G[host.dataset.graph], tree = host.dataset.tree != null;
-    host.innerHTML = `<figure class="exam-fig"><div class="ex-graph"></div><figcaption>${tree ? 'The spanning tree' : g.title}</figcaption></figure>`;
-    const gv = gvWeighted(host.querySelector('.ex-graph'), tree ? Object.assign({}, g, { edges: g.tree, title: `${g.title}: the spanning tree` }) : g);
+    const g = G[host.dataset.graph], tree = host.dataset.tree != null, blanks = host.dataset.blanks != null;
+    /* data-blanks: the weights in g.blanks are drawn as "?" (the question leaves them out) */
+    const shown = blanks ? Object.assign({}, g, { title: g.title.replace(/, with .*$/, ''), weights: g.weights.map((w, i) => (g.blanks.includes(g.edges[i].join('>')) ? '?' : w)) }) : g;
+    host.innerHTML = `<figure class="exam-fig"><div class="ex-graph"></div><figcaption>${tree ? 'The spanning tree' : shown.title}</figcaption></figure>`;
+    const gv = gvWeighted(host.querySelector('.ex-graph'), tree ? Object.assign({}, g, { edges: g.tree, title: `${g.title}: the spanning tree` }) : shown, g.height ? { height: g.height } : {});
     if (tree) g.tree.forEach((_, i) => gv.setEdgeState(`e${i}`, 'out'));
+    /* g.dashed: edges the exam draws dashed */
+    (g.dashed || []).forEach(k => { const i = g.edges.findIndex(e => e.join('>') === k); gv.edgeEl(`e${i}`).dataset.extra = '1'; });
   }
 
   /* A2 (2004): DFS(s) on the triangle marks v, then u from v; BFS(s) labels both 1 */
@@ -3153,7 +3340,7 @@ window.Exercises = (function () {
     const c = host.querySelector('[data-c]'), box = host.querySelector('.ex-graph'), msg = host.querySelector('.ex-msg');
     let gv, stop = () => {};
     const reset = () => { stop(); gv = gvWeighted(box, g, { badges: true }); };
-    const showTree = (tree, state) => tree.map(([a, b]) => () => { const i = eIndex(g, a, b); gv.setEdgeState(`e${i}`, state); drawIn(gv.edgeEl(`e${i}`)); });
+    const showTree = (tree, state) => tree.map(([a, b]) => () => { const i = eIndex(g, a, b); gv.setEdgeState(`e${i}`, state); drawFrom(gv, g, i, a); });
     c.append(makeBtn('Run DFS(s)', null, () => {
       reset();
       const r = L.dfsRun(g.lists, 's');
@@ -3222,7 +3409,7 @@ window.Exercises = (function () {
     let cand = gvWeighted(host.querySelector('[data-cand]'), g), stop = () => {};
     const show = tree => {
       g.edges.forEach((_, i) => cand.setEdgeState(`e${i}`, 'gone'));
-      tree.forEach(([a, b]) => { const i = eIndex(g, a, b); cand.setEdgeState(`e${i}`, 'blocked'); drawIn(cand.edgeEl(`e${i}`)); });
+      tree.forEach(([a, b]) => { const i = eIndex(g, a, b); cand.setEdgeState(`e${i}`, 'blocked'); drawFrom(cand, g, i, a); });
     };
     const run = (name, trees, why) => {
       stop();
@@ -3325,6 +3512,646 @@ window.Exercises = (function () {
     }, 'Which trees'));
     say(msg, `All ${trees.length} = 5³ spanning trees, one per word of length 3 over {1, …, 5}. Filter the ones where vertex 1 is a leaf.`);
   }
+  /* A1 (2005): a bipartite graph with an Euler cycle. Each edge adds 1 to the degree sum of each side */
+  function bipartiteSums(host) {
+    const keys = ['2005E1a', '2005E1b'];
+    host.innerHTML = `<div class="ex"><p class="ex-title">Try it: the degree sums of the two sides</p>
+      <p class="ex-hint">Two bipartite graphs with an Euler cycle (added examples). The sides V1 and V2 are computed (2-coloring); V1 is drawn on the left.</p>
+      <div class="ex-controls" data-c></div><div class="ex-graph"></div>
+      <div class="seq-chips" data-sums></div>
+      <div class="ex-msg" aria-live="polite"></div></div>`;
+    const c = host.querySelector('[data-c]'), box = host.querySelector('.ex-graph'), sums = host.querySelector('[data-sums]'), msg = host.querySelector('.ex-msg');
+    let g, gv, info, stop = () => {};
+    const facts = key => {
+      const gg = G[key], ids = idsOf(gg), b = L.bipartition(ids, gg.edges), first = b.color[ids[0]];
+      const V1 = ids.filter(v => b.color[v] === first), V2 = ids.filter(v => b.color[v] !== first);
+      return { ok: b.ok, V1, V2, deg: L.degrees(ids, gg.edges), euler: L.eulerStatus(ids, gg.edges, false).kind };
+    };
+    const chips = (s1, s2) => {
+      sums.innerHTML = [['|V1|', info.V1.length], ['|V2|', info.V2.length], ['Σ deg in V1', s1], ['Σ deg in V2', s2]]
+        .map(([k, v], i) => `<span class="seq-chip${i > 1 ? ' first' : ''}"><small>${k}</small>${v}</span>`).join('');
+    };
+    function load(x) {
+      stop();
+      g = G[keys[x]]; info = facts(keys[x]);
+      gv = gvWeighted(box, g, { badges: true });
+      info.V1.forEach(v => gv.setNodeState(v, 'g2'));
+      info.V2.forEach(v => gv.setNodeState(v, 'g4'));
+      idsOf(g).forEach(v => gv.setBadge(v, `deg ${info.deg[v]}`));
+      const s1 = info.V1.reduce((s, v) => s + info.deg[v], 0), s2 = info.V2.reduce((s, v) => s + info.deg[v], 0);
+      chips(s1, s2);
+      const even = n => n % 2 === 0;
+      say(msg, `${g.title.replace(' (added)', '')}: every degree is even and the graph is connected, so it has an Euler ${info.euler === 'cycle' ? 'cycle' : 'path only'}. |V1| = ${info.V1.length} and |V2| = ${info.V2.length}: ${even(info.V1.length) && even(info.V2.length) ? 'both even' : 'not both even, so option 1 fails'}, and ${info.V1.length === info.V2.length ? 'equal' : 'not equal, so option 2 fails'}. Σ deg in V1 = ${s1} = Σ deg in V2 = ${s2}. Press "Add the edges one by one" to see why.`);
+    }
+    function play() {
+      stop();
+      g.edges.forEach((_, i) => gv.setEdgeState(`e${i}`, 'gone'));
+      let s1 = 0, s2 = 0;
+      chips(0, 0);
+      const steps = g.edges.map(([a, b], i) => () => {
+        const left = info.V1.includes(a) ? a : b, right = left === a ? b : a;
+        s1++; s2++;
+        gv.setEdgeState(`e${i}`, 'out'); drawIn(gv.edgeEl(`e${i}`));
+        chips(s1, s2); [...sums.children].slice(2).forEach(pop);
+        say(msg, `Edge ${left}–${right} (${i + 1} of ${g.edges.length}): one end, ${left}, is in V1 and the other, ${right}, is in V2, so each side's degree sum grows by 1: ${s1} and ${s2}.${i === g.edges.length - 1 ? ' Every edge of a bipartite graph has one end on each side, so the two sums are always equal (both are |E|), with or without an Euler cycle.' : ''}`, i === g.edges.length - 1 ? 'ok' : null);
+      });
+      stop = seq(steps, 650);
+    }
+    c.append(segOf(keys.map(k => G[k].title.replace(' (added)', '')), load, 'Graph'), makeBtn('Add the edges one by one', null, play));
+    load(0);
+  }
+
+  /* B1 (2005): a directed tree on {a,…,f}; pick each vertex's parent and count its topological sorts */
+  function topoTree(host) {
+    const base = G['2005E6'], ids = idsOf(base);
+    const official = Object.fromEntries(base.edges.map(([a, b]) => [b, a]));
+    host.innerHTML = `<div class="ex"><p class="ex-title">Try it: a directed tree with exactly two topological sorts</p>
+      <p class="ex-hint">Pick the parent of each vertex (the edge goes from the parent to the vertex). The page checks that it is a directed tree (3L24: a root, and the underlying graph is a tree) and lists every topological sort, computed. It starts on the solution's tree.</p>
+      <div class="ex-controls" data-c></div><div class="ex-graph"></div>
+      <div class="seq-chips" data-orders></div>
+      <div class="ex-msg" aria-live="polite"></div></div>`;
+    const c = host.querySelector('[data-c]'), box = host.querySelector('.ex-graph'), out = host.querySelector('[data-orders]'), msg = host.querySelector('.ex-msg');
+    const picks = document.createElement('div');
+    picks.className = 'ex-controls';
+    picks.innerHTML = ids.map(v => `<label class="algo-field">parent of ${v} <select data-v="${v}"><option value="">none</option>${ids.filter(x => x !== v).map(x => `<option value="${x}">${x}</option>`).join('')}</select></label>`).join('');
+    const sel = v => picks.querySelector(`select[data-v="${v}"]`);
+    let stop = () => {};
+    function layout(edges, root) {
+      if (!root) return ids.map((v, i) => [v, 250 + 190 * Math.sin(2 * Math.PI * i / ids.length), 145 - 110 * Math.cos(2 * Math.PI * i / ids.length)]);
+      const depth = treeDepth(edges, root), rows = {};
+      ids.forEach(v => { (rows[depth[v]] = rows[depth[v]] || []).push(v); });
+      const levels = Object.keys(rows).length;
+      return ids.map(v => { const row = rows[depth[v]], k = row.indexOf(v); return [v, 40 + (420 * depth[v]) / Math.max(1, levels - 1), 145 + (k - (row.length - 1) / 2) * 80]; });
+    }
+    function update(changed) {
+      stop();
+      const edges = ids.filter(v => sel(v).value).map(v => [sel(v).value, v]);
+      const st = L.directedTreeStatus(ids, edges);
+      const g = { title: 'Your directed graph', directed: true, nodes: layout(edges, st.tree ? st.roots[0] : null), edges };
+      const gv = gvWeighted(box, g);
+      if (changed) { const i = edges.findIndex(([, b]) => b === changed); if (i >= 0) drawIn(gv.edgeEl(`e${i}`)); pop(gv.nodeEl(changed)); }
+      if (!st.tree) {
+        out.innerHTML = '';
+        /* A tree on 6 vertices has exactly 5 edges (3L13): with 5 edges, a part cut off means a cycle elsewhere */
+        const why = edges.length !== ids.length - 1 ? `it has ${edges.length} edges on 6 vertices, and a tree needs exactly 5 (one vertex with no parent)`
+          : st.underlying.cycle || !st.underlying.connected ? `the underlying graph has a cycle${st.underlying.connected ? '' : `, so it falls apart into ${st.underlying.components.length} parts`} (for example, two vertices that are each other's parent)`
+          : 'no vertex reaches every other vertex, so there is no root';
+        say(msg, `Not a directed tree: ${why}. Give exactly one vertex no parent, and every other vertex a parent, with no cycle.`, 'fail');
+        return;
+      }
+      const orders = L.topoOrders(ids, edges);
+      out.innerHTML = orders.slice(0, 24).map((o, k) => `<span class="seq-chip"><small>sort ${k + 1}</small>${o}</span>`).join('') + (orders.length > 24 ? `<span class="seq-chip"><small>…</small>+${orders.length - 24}</span>` : '');
+      stop = seq([...out.children].map(ch => () => pop(ch)), 60);
+      say(msg, orders.length === 2
+        ? `A directed tree rooted at ${st.roots[0]}, with exactly 2 topological sorts: ${orders.join(' and ')}. Every vertex but two is forced into one place; only the order of the two that hang last can swap.`
+        : `A directed tree rooted at ${st.roots[0]}, with ${orders.length} topological ${orders.length === 1 ? 'sort' : 'sorts'}, not 2. ${orders.length === 1 ? 'A path has only one: let two vertices share a parent.' : 'Too many free choices: make the tree more like a path.'}`, orders.length === 2 ? 'ok' : 'fail');
+    }
+    const reset = () => { ids.forEach(v => { sel(v).value = official[v] || ''; }); update(null); };
+    picks.addEventListener('change', ev => { const s = ev.target.closest('select'); if (s) update(s.dataset.v); });
+    c.append(picks, makeBtn('Back to the solution\'s tree', null, reset));
+    reset();
+  }
+
+  /* B2 (2005): the tree of the word 4234 on {1,…,6}, decoded step by step (Prüfer, added: not taught) */
+  function cayleyDecode(host) {
+    const ids = ['1', '2', '3', '4', '5', '6'], word = '4234', run = L.pruferDecode(ids, word);
+    host.innerHTML = `<div class="ex"><p class="ex-title">Try it: build the tree of the word ${word}</p>
+      <p class="ex-hint">The decoding (added: the course does not teach it): for each letter of the word, from left to right, join that letter to the smallest vertex that is not used yet and does not appear in the rest of the word (this letter included). That vertex is now used. When the word is used up, join the two vertices left. Click the vertex that comes next.</p>
+      <div class="ex-controls" data-c></div>
+      <div class="seq-chips" data-word></div>
+      <div class="ex-graph"></div>
+      <div class="ex-msg" aria-live="polite"></div></div>`;
+    const c = host.querySelector('[data-c]'), box = host.querySelector('.ex-graph'), wordBox = host.querySelector('[data-word]'), msg = host.querySelector('.ex-msg');
+    const pos = Object.fromEntries(ids.map((v, i) => [v, [250 + 190 * Math.sin(2 * Math.PI * i / 6), 145 - 110 * Math.cos(2 * Math.PI * i / 6)]]));
+    const g = { title: `The tree of the word ${word}`, directed: false, nodes: ids.map(v => [v, ...pos[v]]), edges: run.edges };
+    let k, gv;
+    const used = () => run.steps.slice(0, k).map(s => s.leaf);
+    function draw() {
+      wordBox.innerHTML = [...word].map((x, i) => `<span class="seq-chip${i === k ? ' first' : ''}" style="${i < k ? 'opacity:.4' : ''}"><small>letter ${i + 1}</small>${x}</span>`).join('');
+      run.edges.forEach((_, i) => gv.setEdgeState(`e${i}`, i < k ? 'out' : 'removed'));
+      ids.forEach(v => gv.setNodeState(v, used().includes(v) ? 'c2' : ''));
+    }
+    function start() {
+      k = 0; gv = gvWeighted(box, g); draw();
+      gv.svg.addEventListener('click', ev => { const n = ev.target.closest('.node'); if (n) pick(n.dataset.id); });
+      say(msg, `Letter 1 is ${word[0]}. Which vertex is joined to it? Click it.`);
+    }
+    function advance(note) {
+      const s = run.steps[k];
+      k++;
+      draw(); drawIn(gv.edgeEl(`e${k - 1}`)); pop(gv.nodeEl(s.leaf));
+      if (k === run.steps.length - 1) {
+        const last = run.steps[k];
+        k++;
+        setTimeout(() => { draw(); drawIn(gv.edgeEl(`e${k - 1}`)); }, reduced() ? 0 : 500);
+        const back = L.pruferCode(ids, run.edges);
+        say(msg, `${note} The word is used up, so join the two vertices left, ${last.leaf} and ${last.to}. The tree: ${run.edges.map(e => e.join('–')).join(', ')}. Check: removing the smallest leaf and writing its neighbor, 4 times, gives back ${back}.`, back === word ? 'ok' : 'fail');
+      } else say(msg, `${note} Letter ${k + 1} is ${word[k]}: which vertex is joined to it?`, 'ok');
+    }
+    function pick(v) {
+      if (k >= run.steps.length) { say(msg, 'The tree is done. Press "Start over" to build it again.'); return; }
+      const s = run.steps[k], rest = word.slice(k);
+      if (v === s.leaf) { advance(`Right: ${v} is the smallest vertex that is not used and is not in ${rest}, so join ${v} to ${s.to}.`); return; }
+      shake(gv.nodeEl(v));
+      const why = used().includes(v) ? `${v} is already used` : rest.includes(v) ? `${v} still appears in the rest of the word, ${rest}` : `${v} is allowed, but ${s.leaf} is smaller`;
+      say(msg, `Not ${v}: ${why}.`, 'fail');
+    }
+    c.append(makeBtn('Do this step for me', null, () => { if (k < run.steps.length) { const s = run.steps[k]; advance(`${s.leaf} is the smallest vertex that is not used and is not in ${word.slice(k)}, so join ${s.leaf} to ${s.to}.`); } }),
+      makeBtn('Start over', null, start));
+    start();
+  }
+  /* 1.2 (2025): BFS from either side of a complete bipartite graph; count the leaves */
+  function bipLeaves(host) {
+    const sizes = [[2, 3], [2, 4], [3, 4]];
+    host.innerHTML = `<div class="ex"><p class="ex-title">Try it: the leaves of BFS(v₁) and BFS(v₂)</p>
+      <p class="ex-hint">The complete bipartite graph K(a,b): V1 = u1…ua on the left, V2 = w1…wb on the right (names added). Every vertex lists the other side in order; v₁ = u1 and v₂ = w1. A leaf has no children in the BFS tree (out-degree 0).</p>
+      <div class="ex-controls" data-c></div><div class="ex-graph"></div><div class="seq-chips" data-chips></div>
+      <div class="ex-msg" aria-live="polite"></div></div>`;
+    const c = host.querySelector('[data-c]'), box = host.querySelector('.ex-graph'), chips = host.querySelector('[data-chips]'), msg = host.querySelector('.ex-msg');
+    let k, g, gv, count, stop = () => {};
+    const column = (list, x) => list.map((v, i) => [v, x, Math.round(145 + (i - (list.length - 1) / 2) * Math.min(62, 250 / Math.max(1, list.length - 1)))]);
+    const paint = () => {
+      chips.innerHTML = [['L₁ (from v₁ = u1)', count[1]], ['L₂ (from v₂ = w1)', count[2]], ['|V1| + |V2| − 2', k.ids.length - 2]]
+        .map(([t, v]) => `<span class="seq-chip"><small>${t}</small>${v == null ? '?' : v}</span>`).join('');
+    };
+    function load(x) {
+      stop();
+      k = L.completeBipartite(...sizes[x]); count = { 1: null, 2: null };
+      g = { title: `K(${sizes[x].join(',')})`, directed: false, nodes: [...column(k.V1, 130), ...column(k.V2, 370)], edges: k.edges };
+      gv = gvWeighted(box, g, { badges: true });
+      paint();
+      say(msg, `K(${sizes[x].join(',')}): |V1| = ${k.V1.length}, |V2| = ${k.V2.length}, ${k.edges.length} edges. Run BFS from v₁ and from v₂ and compare the leaves.`);
+    }
+    function run(side) {
+      stop();
+      gv = gvWeighted(box, g, { badges: true });
+      const root = side === 1 ? k.V1[0] : k.V2[0], r = L.bfsRun(k.lists, root), leaves = L.leavesOf(k.ids, r.tree);
+      const first = r.order[1], parentOf = Object.fromEntries(r.tree.map(([p, ch]) => [ch, p]));
+      gv.setNodeState(root, 'cur'); pop(gv.nodeEl(root));
+      const steps = r.tree.map(([p, ch]) => () => {
+        const i = eIndex(g, p, ch);
+        gv.setEdgeState(`e${i}`, 'out'); drawFrom(gv, g, i, p); gv.setNodeState(ch, 'c1'); pop(gv.nodeEl(ch));
+        say(msg, `${p} marks ${ch}: the edge (${p},${ch}) goes into the tree.`);
+      });
+      steps.push(() => {
+        g.edges.forEach(([a, b], i) => { if (parentOf[b] !== a && parentOf[a] !== b) gv.setEdgeState(`e${i}`, 'gone'); });
+        leaves.forEach(v => { gv.setNodeState(v, 'c2'); gv.setBadge(v, 'leaf'); pop(gv.nodeEl(v)); });
+        count[side] = leaves.length; paint(); pop(chips.children[side - 1]);
+        const same = count[1] != null && count[2] != null;
+        say(msg, `BFS(${root}): ${root} marks the whole other side; the first of them out of the queue, ${first}, marks what is left on ${root}'s side. No one else has an unmarked neighbor, so every vertex but ${root} and ${first} is a leaf: L${side === 1 ? '₁' : '₂'} = ${leaves.length} = |V1| + |V2| − 2.${same ? ` Both runs: L₁ = ${count[1]} = L₂ = ${count[2]}.` : ` Now run BFS(v${side === 1 ? '₂' : '₁'}).`}`, same && count[1] === count[2] ? 'ok' : null);
+      });
+      stop = seq(steps, 450);
+    }
+    c.append(segOf(sizes.map(([a, b]) => `K(${a},${b})`), load, 'Graph'), makeBtn('Run BFS(v₁)', null, () => run(1)), makeBtn('Run BFS(v₂)', null, () => run(2)));
+    load(0);
+  }
+
+  /* 2.1 (2025): reverse one edge so that G has an Euler path, or exactly three topological sorts */
+  function flipEdge(host) {
+    const g0 = G['2025E2'], ids = idsOf(g0);
+    host.innerHTML = `<div class="ex"><p class="ex-title">Try it: reverse one edge</p><p class="ex-hint" data-hint></p>
+      <div class="ex-controls" data-c></div>
+      <div class="dfs-stage"><div class="ex-graph"></div><div><p class="strip-name" data-side-name></p><div class="seq-chips" data-side></div><div class="ex-controls" data-tools></div></div></div>
+      <div class="ex-msg" aria-live="polite"></div></div>`;
+    const c = host.querySelector('[data-c]'), box = host.querySelector('.ex-graph'), msg = host.querySelector('.ex-msg'), hint = host.querySelector('[data-hint]');
+    const side = host.querySelector('[data-side]'), sideName = host.querySelector('[data-side-name]'), tools = host.querySelector('[data-tools]');
+    let goal = 0, flipped = -1, gv, stop = () => {};
+    const E = () => g0.edges.map((e, i) => (i === flipped ? [e[1], e[0]] : e));
+    const name = i => `(${g0.edges[i][0]},${g0.edges[i][1]})`;
+    const field = numInput('Your path:', 12), input = field.querySelector('input');
+    input.setAttribute('inputmode', 'text');
+    function draw() {
+      stop();
+      gv = gvWeighted(box, Object.assign({}, g0, { edges: E() }), { badges: true });
+      if (flipped >= 0) { gv.setEdgeState(`e${flipped}`, 'active'); drawIn(gv.edgeEl(`e${flipped}`)); }
+      const { inD, outD } = L.inOutDegrees(ids, E());
+      ids.forEach(v => gv.setBadge(v, goal === 0 ? `out−in ${outD[v] - inD[v] > 0 ? '+' : ''}${outD[v] - inD[v]}` : `in ${inD[v]}`));
+    }
+    function judge(note) {
+      const e = E();
+      if (goal === 0) {
+        const st = L.eulerStatus(ids, e, true), { inD, outD } = st;
+        sideName.textContent = 'out-degree − in-degree';
+        side.innerHTML = ids.map(v => `<span class="seq-chip${inD[v] !== outD[v] ? ' first' : ''}"><small>${v}</small>${outD[v] - inD[v]}</span>`).join('');
+        tools.hidden = st.kind === 'none';
+        if (st.kind === 'cycle') { say(msg, `${note} Every vertex has in-degree = out-degree and the graph is connected: there is an Euler cycle, which is also an Euler path. Type one, left to right, or press "Show one".`, 'ok'); return; }
+        if (st.kind === 'path') { say(msg, `${note} Now every vertex has in-degree = out-degree except ${st.a} (one more edge out) and ${st.b} (one more edge in), and the graph is connected: there is an Euler path from ${st.a} to ${st.b}. Type one, left to right, or press "Show one".`, 'ok'); return; }
+        say(msg, `${note} ${st.bad.length} vertices have in-degree ≠ out-degree (${st.bad.map(v => `${v}: ${outD[v] - inD[v] > 0 ? '+' : ''}${outD[v] - inD[v]}`).join(', ')}). An Euler path allows only two: its start, with one more edge out, and its end, with one more edge in.`, flipped < 0 ? null : 'fail');
+        return;
+      }
+      const orders = L.topoOrders(ids, e), cyc = orders.length ? null : L.findCycle(ids, e);
+      sideName.textContent = orders.length ? `${orders.length} topological ${orders.length === 1 ? 'sort' : 'sorts'}` : 'Topological sorts';
+      side.innerHTML = orders.length <= 6 ? orders.map(o => `<span class="seq-chip">${o}</span>`).join('') : `<span class="seq-chip">${orders.length}</span>`;
+      [...side.children].forEach((ch, x) => setTimeout(() => pop(ch), reduced() ? 0 : x * 120));
+      if (cyc) cyc.slice(1).forEach((v, x) => { const i = e.findIndex(([a, b]) => a === cyc[x] && b === v); gv.setEdgeState(`e${i}`, 'blocked'); });
+      say(msg, cyc ? `${note} G still has the directed cycle ${cyc.join(' → ')} (red), so it has no topological sort at all.`
+        : orders.length === 3 ? `${note} G has no cycle now, and exactly 3 topological sorts: ${orders.join(', ')}.`
+          : `${note} G has no cycle now, but ${orders.length} topological ${orders.length === 1 ? 'sort' : 'sorts'}, not 3.`, cyc || orders.length !== 3 ? (flipped < 0 ? null : 'fail') : 'ok');
+    }
+    function setGoal(x) {
+      goal = x; flipped = -1; input.value = '';
+      hint.textContent = goal === 0 ? 'Click an edge to reverse it (click it again to undo). The badges give out-degree − in-degree.' : 'Click an edge to reverse it (click it again to undo). The badges give the in-degrees.';
+      tools.hidden = true; draw();
+      judge('G as drawn, no edge reversed.');
+    }
+    box.addEventListener('click', ev => {
+      const eg = ev.target.closest('.edge');
+      if (!eg) { if (ev.target.closest('.node')) say(msg, 'Click an edge, not a vertex: you choose the edge to reverse.', 'fail'); return; }
+      const i = +eg.dataset.id.slice(1), was = flipped;
+      flipped = flipped === i ? -1 : i; input.value = '';
+      draw(); pop(gv.edgeEl(`e${i}`));
+      judge(flipped < 0 ? `${name(i)} is back to its direction.` : `Reversed ${name(i)}: it is now (${g0.edges[i][1]},${g0.edges[i][0]})${was >= 0 && was !== i ? `, and ${name(was)} is back to its direction` : ''}.`);
+    });
+    function check() {
+      const walk = input.value.toUpperCase().replace(/[^A-Z]/g, '').split(''), e = E(), r = L.eulerWalkCheck(e, walk, true);
+      draw();
+      if (r.ok) { const used = []; walk.slice(1).forEach((v, k) => used.push(e.findIndex(([a, b], j) => a === walk[k] && b === v && !used.includes(j)))); stop = playEdges(gv, used); say(msg, `Right: ${walk.join('')} uses each of the ${e.length} edges exactly once (lit up in order).`, 'ok'); return; }
+      shake(field);
+      say(msg, r.why === 'short' ? 'Type the vertices of the path, for example A S C ….'
+        : r.why === 'noEdge' ? `There is no edge from ${walk[r.at - 1]} to ${walk[r.at]} in the graph (step ${r.at}).`
+          : r.why === 'twice' ? `The edge (${walk[r.at - 1]},${walk[r.at]}) was already used (step ${r.at}): an Euler path uses each edge once.`
+            : `The path is fine so far, but it misses ${r.left.map(([a, b]) => `(${a},${b})`).join(', ')}.`, 'fail');
+    }
+    input.addEventListener('keydown', ev => { if (ev.key === 'Enter') check(); });
+    tools.append(field, makeBtn('Check', 'primary', check), makeBtn('Show one', null, () => {
+      draw(); const t = L.eulerTour(ids, E(), true);
+      stop = playEdges(gv, t.edges);
+      say(msg, `One Euler path: ${t.vertices.join('')}, lit up edge by edge. It starts at the vertex with one more edge out and ends at the one with one more edge in.`);
+    }));
+    c.append(segOf(['Euler path', 'Three topological sorts'], setGoal, 'Goal'), makeBtn('Restart', null, () => setGoal(goal)));
+    setGoal(0);
+  }
+
+  /* 2.6 (2025): add edges to the BFS tree so that the graph has an Euler path, with as few edges as possible */
+  function eulerBfsBuild(host) {
+    const base = G['2025E26'], V = idsOf(base), tree = base.tree, treeKey = new Set(tree.map(e => e.slice().sort().join('-')));
+    const extraPairs = V.flatMap((a, i) => V.slice(i + 1).map(b => [a, b])).filter(e => !treeKey.has(e.slice().sort().join('-')));
+    host.innerHTML = `<div class="ex"><p class="ex-title">Try it: complete the graph</p>
+      <p class="ex-hint">The BFS tree of the question is drawn thick. Click two vertices to add an edge between them (or remove one you added). The lists are kept in alphabetical order, s first in each list, as in the official answer.</p>
+      <div class="ex-controls" data-c></div>
+      <div class="dfs-stage"><div class="ex-graph"></div><div><p class="strip-name">Adjacency lists</p><div class="exam-code" data-lists></div><ul class="fw-checks" data-checks></ul></div></div>
+      <div class="ex-msg" aria-live="polite"></div></div>`;
+    const c = host.querySelector('[data-c]'), box = host.querySelector('.ex-graph'), msg = host.querySelector('.ex-msg'), listsBox = host.querySelector('[data-lists]'), checks = host.querySelector('[data-checks]');
+    let added = [], pick = null, gv, g, stop = () => {};
+    const listsOf = es => Object.fromEntries(V.map(v => [v, es.filter(e => e.includes(v)).map(e => (e[0] === v ? e[1] : e[0])).sort((x, y) => (x === 's' ? -1 : y === 's' ? 1 : x < y ? -1 : 1))]));
+    const judge = es => {
+      const lists = listsOf(es), bfs = L.bfsRun(lists, 's').tree, st = L.eulerStatus(V, es, false);
+      return { lists, bfs, st, treeOk: L.sameTree(bfs, tree), euler: st.kind !== 'none' };
+    };
+    /* the fewest edges, over every set of extra edges (computed) */
+    let fewest = Infinity;
+    for (let m = 0; m < 1 << extraPairs.length; m++) {
+      const es = [...tree, ...extraPairs.filter((_, i) => m >> i & 1)], j = judge(es);
+      if (j.treeOk && j.euler) fewest = Math.min(fewest, es.length);
+    }
+    function draw(note, kind) {
+      stop();
+      const es = [...tree, ...added];
+      g = { title: 'Your graph', directed: false, nodes: base.nodes, edges: es };
+      gv = gvWeighted(box, g, { badges: true });
+      const j = judge(es), deg = L.degrees(V, es);
+      tree.forEach((_, i) => gv.setEdgeState(`e${i}`, 'out'));
+      V.forEach(v => { gv.setBadge(v, `deg ${deg[v]}`); if (deg[v] % 2) gv.setNodeState(v, 'g4'); });
+      if (pick) gv.setNodeState(pick, 'cur');
+      /* a BFS edge that is not in the question's tree */
+      j.bfs.forEach(([a, b]) => { if (!treeKey.has([a, b].sort().join('-'))) gv.setEdgeState(`e${eIndex(g, a, b)}`, 'blocked'); });
+      listsBox.textContent = V.map(v => `${v} → ${j.lists[v].join(' → ')}`).join('\n');
+      const odd = V.filter(v => deg[v] % 2);
+      const rows = [
+        [j.treeOk, j.treeOk ? 'BFS(s) gives the tree of the question' : `BFS(s) gives a different tree: ${j.bfs.map(([a, b]) => `(${a},${b})`).join(', ')} (the red edge is new)`],
+        [j.euler, j.euler ? `an Euler path: the odd vertices are ${odd.length ? odd.join(' and ') : 'none'}` : `no Euler path: ${odd.length} odd vertices (${odd.join(', ')}); a path allows 0 or 2`],
+        [es.length === fewest, `${es.length} edges; the fewest that works is ${fewest} (computed)`],
+      ];
+      checks.innerHTML = rows.map(([ok, t]) => `<li class="${ok ? 'ok' : 'bad'}">${ok ? '✓' : '✗'} ${t}</li>`).join('');
+      say(msg, note, kind);
+      return { j, rows, odd };
+    }
+    box.addEventListener('click', ev => {
+      const n = ev.target.closest('.node');
+      if (!n) return;
+      const v = n.dataset.id;
+      if (!pick) { pick = v; draw(`${v} is picked. Click a second vertex to add or remove the edge.`); pop(gv.nodeEl(v)); return; }
+      if (pick === v) { pick = null; draw('Unpicked.'); return; }
+      const a = pick, key = [a, v].sort().join('-'); pick = null;
+      if (treeKey.has(key)) { draw(`(${a},${v}) is an edge of the BFS tree the question gives: it stays.`, 'fail'); shake(gv.nodeEl(v)); return; }
+      const at = added.findIndex(e => e.slice().sort().join('-') === key);
+      if (at >= 0) added.splice(at, 1); else added.push([a, v].sort((x, y) => (x === 's' ? -1 : y === 's' ? 1 : x < y ? -1 : 1)));
+      const r = draw('');
+      if (at < 0) { const i = eIndex(g, a, v); drawFrom(gv, g, i, a); pop(gv.edgeEl(`e${i}`)); }
+      const all = r.rows.every(x => x[0]);
+      say(msg, `${at >= 0 ? 'Removed' : 'Added'} (${a},${v}). ${all ? `All three hold: an Euler path, the BFS tree of the question, and the fewest edges, ${fewest}.`
+        : !r.j.treeOk ? `BFS(s) now marks a vertex from the wrong parent or in the wrong layer, so the tree changes.`
+          : !r.j.euler ? `${r.odd.length} vertices have an odd degree (highlighted), so there is no Euler path.` : `It works, but with more edges than needed.`}`, all ? 'ok' : 'fail');
+    });
+    c.append(makeBtn('Trace an Euler path', null, () => {
+      const t = L.eulerTour(V, g.edges, false);
+      if (!t) { shake(box); say(msg, 'There is no Euler path yet: more than two vertices have an odd degree.', 'fail'); return; }
+      draw(''); stop = playEdges(gv, t.edges, 'active');
+      say(msg, `An Euler path: ${t.vertices.join('-')}, lit up edge by edge.`, 'ok');
+    }), makeBtn('Show the official answer', null, () => { added = [['b', 'c']]; pick = null; draw('The official answer adds (b,c). (b,d) or (c,d) work as well (the solution\'s note).', 'ok'); }),
+    makeBtn('Restart', null, () => { added = []; pick = null; draw('Only the BFS tree. Its odd vertices are highlighted.'); }));
+    draw('Only the BFS tree. Its odd vertices are highlighted.');
+  }
+
+  /* 3 (2025): choose the edge of F to upgrade; the fastest path, and val(e) of the other algorithm */
+  function upgradePick(host) {
+    const g = G['2025E3'], ids = idsOf(g), all = wedgesOf(g), F = g.F;
+    const vals = L.upgradeByValues(ids, all, F, g.start, g.target), brute = L.upgradeBrute(ids, all, F, g.start, g.target);
+    const best = Math.min(...brute.map(x => x.d));
+    host.innerHTML = `<div class="ex"><p class="ex-title">Try it: which edge of F to upgrade?</p>
+      <p class="ex-hint">F = {${F.map(e => `(${e.join(',')})`).join(', ')}}, dashed. Pick an edge to halve its weight, or none. The table is the other algorithm: val(v,u) = d(s,v) + w(v,u)/2 + d′(t,u), with d′ in the reversed graph.</p>
+      <div class="ex-controls" data-c></div>
+      <div class="dfs-stage"><div class="ex-graph"></div><div><p class="strip-name">The other algorithm (d(s,t) = ${vals.dst})</p>
+        <table class="relax-table"><thead><tr><th>(v,u) ∈ F</th><th>d(s,v)</th><th>w/2</th><th>d′(t,u)</th><th>val</th></tr></thead><tbody>${
+          vals.vals.map(x => `<tr data-e="${x.edge.join('')}"><td>(${x.edge.join(',')})</td><td>${x.dsv}</td><td>${x.w / 2}</td><td>${x.dtu}</td><td>${x.val}</td></tr>`).join('')}</tbody></table></div></div>
+      <div class="ex-msg" aria-live="polite"></div></div>`;
+    const c = host.querySelector('[data-c]'), box = host.querySelector('.ex-graph'), msg = host.querySelector('.ex-msg');
+    let gv, stop = () => {};
+    function pick(x) {
+      stop();
+      const e = x ? F[x - 1] : null, k = e ? g.edges.findIndex(([a, b]) => a === e[0] && b === e[1]) : -1;
+      const w = g.weights.map((v, i) => (i === k ? v / 2 : v));
+      gv = gvWeighted(box, Object.assign({}, g, { weights: w.map((v, i) => (i === k ? `${g.weights[i]}/2 = ${v}` : v)) }), { badges: true });
+      (g.dashed || []).forEach(d => { gv.edgeEl(`e${g.edges.findIndex(ed => ed.join('>') === d)}`).dataset.extra = '1'; });
+      const r = L.dijkstraRun(ids, wedgesOf(g, w), g.start), path = L.pathByPi(r.pi, g.start, g.target);
+      ids.forEach(v => gv.setBadge(v, fmtD(r.d[v])));
+      if (k >= 0) pop(gv.edgeEl(`e${k}`));
+      stop = seq(path.slice(1).map((v, i) => () => { const j = eIndex(g, path[i], v); gv.setEdgeState(`e${j}`, 'out'); drawFrom(gv, g, j, path[i]); gv.setNodeState(v, 'c1'); }), 350);
+      gv.setNodeState(g.start, 'c1');
+      host.querySelectorAll('tr[data-e]').forEach(tr => { tr.classList.toggle('hot', !!e && tr.dataset.e === e.join('')); if (e && tr.dataset.e === e.join('')) pop(tr); });
+      const d = r.d[g.target], isBest = d === best;
+      say(msg, `${e ? `Upgrade (${e.join(',')}): its weight ${g.weights[k]} becomes ${w[k]}.` : 'No upgrade.'} The fastest path is ${shortWalk(path)}, of length ${d}${e ? (vals.vals[x - 1].val === d ? ` = val(${e.join(',')}) in the table` : `; val(${e.join(',')}) in the table is ${vals.vals[x - 1].val}, since the fastest path does not use (${e.join(',')})`) : ` = d(s,t)`}. ${isBest ? `That is the best of the ${F.length + 1} choices (computed): the algorithm outputs ${e ? `(${e.join(',')})` : 'no edge'}.` : `Not the best: the best is ${best}.`}`, isBest ? 'ok' : null);
+    }
+    c.append(segOf(['No upgrade', ...F.map(e => `Upgrade (${e.join(',')})`)], pick, 'Upgrade'));
+    pick(0);
+  }
+
+  /* ---- Past exam: midterm 19.1.24 (mid23) ---- */
+  const condRows = (list, rows) => { list.innerHTML = rows.map(([ok, t]) => `<li class="${ok ? 'ok' : 'bad'}">${ok ? '✓' : '✗'} ${t}</li>`).join(''); };
+
+  /* 1.1–1.3 (2023/24): build a graph on {a,…,e}; every condition of the question is recomputed after each click */
+  function graphConditions(host) {
+    const q = host.dataset.q, cfg = {
+      11: { directed: true, official: '2023E11', title: 'build a simple directed graph in which every vertex is a root, with no Hamiltonian cycle' },
+      12: { directed: false, official: '2023E12', title: 'build a graph with 6 edges, out-degree(a) = 2 in every DFS(a), and an Euler path that is not a cycle' },
+      13: { directed: false, example: '2023E13', title: 'try to build a graph with all four conditions' },
+    }[q];
+    const base = G[cfg.official || cfg.example], V = idsOf(base);
+    host.innerHTML = `<div class="ex"><p class="ex-title">Try it: ${cfg.title}</p>
+      <p class="ex-hint">Click two vertices to add an edge between them${cfg.directed ? ' (from the first to the second)' : ''}, or to remove it. The conditions of the question are checked after every click.</p>
+      <div class="ex-controls" data-c></div>
+      <div class="dfs-stage"><div class="ex-graph"></div><div><p class="strip-name">The conditions</p><ul class="cond-list" data-checks></ul></div></div>
+      <div class="ex-msg" aria-live="polite"></div></div>`;
+    const c = host.querySelector('[data-c]'), box = host.querySelector('.ex-graph'), msg = host.querySelector('.ex-msg'), checks = host.querySelector('[data-checks]');
+    let es = [], pick = null, gv, g, stop = () => {};
+    const same = (e, a, b) => (cfg.directed ? e[0] === a && e[1] === b : e.includes(a) && e.includes(b));
+    const show = e => (cfg.directed ? `${e[0]}→${e[1]}` : `${e[0]}–${e[1]}`);
+    function judge() {
+      if (q === '11') {
+        const roots = L.rootsOf(V, es), ham = L.hamiltonianCycle(V, es, true);
+        return { ham: null, rows: [[true, 'simple and directed: no self-loops, no parallel edges'],
+          [roots.length === V.length, roots.length === V.length ? 'every vertex is a root' : `${roots.length ? `only ${roots.join(', ')} ${roots.length === 1 ? 'is a root' : 'are roots'}` : 'no vertex is a root'}`],
+          [!ham, ham ? `a Hamiltonian cycle: ${ham.join(' → ')}` : 'no Hamiltonian cycle (exhaustive search)']] };
+      }
+      if (q === '12') {
+        const counts = es.some(e => e.includes('a')) ? L.dfsRootChildCounts(V, es, 'a') : [0], st = L.eulerStatus(V, es, false);
+        return { ham: null, rows: [[true, 'simple and undirected'], [es.length === 6, `${es.length} edges (the question asks for 6)`],
+          [counts[0] === 2, `out-degree(a) = ${counts[0]} in every run of DFS(a)`],
+          [st.kind === 'path' && es.length > 0, !es.length ? 'no Euler path: no edges yet' : st.kind === 'path' ? `an Euler path that is not a cycle: the odd vertices are ${st.odd.join(' and ')}` : st.kind === 'cycle' ? 'an Euler cycle: every degree is even' : `no Euler path: ${st.connected ? `${st.odd.length} odd vertices` : 'the edges are not connected'}`]] };
+      }
+      const connected = L.components(V, es, false).length === 1, deg = L.degrees(V, es), two = connected ? L.bfsTwoLeafTrees(V, es, 'b') : [], ham = L.hamiltonianPath(V, es);
+      return { ham, two, abc: connected && deg.b === 2 && two.length > 0, rows: [[connected, connected ? 'simple, connected and undirected' : 'not connected'], [deg.b === 2, `degree(b) = ${deg.b}`],
+        [two.length > 0, two.length ? `a run of BFS(b) gives a tree with two leaves: ${two[0].map(show).join(', ')}` : connected ? 'no run of BFS(b) gives a tree with two leaves' : 'BFS(b) does not reach every vertex'],
+        [!ham, ham ? `there is a Hamiltonian path: ${ham.join(' – ')}` : 'no Hamiltonian path']] };
+    }
+    function draw() {
+      stop(); stop = () => {};
+      g = { title: 'Your graph', directed: cfg.directed, nodes: base.nodes, edges: es };
+      gv = gvWeighted(box, g, { badges: !cfg.directed });
+      if (!cfg.directed) { const deg = L.degrees(V, es); V.forEach(v => gv.setBadge(v, `deg ${deg[v]}`)); }
+      if (pick) gv.setNodeState(pick, 'cur');
+      const j = judge();
+      condRows(checks, j.rows);
+      return j;
+    }
+    /* After a change: say what changed and what still fails; in 1.3, light up the Hamiltonian path that (a)–(c) force */
+    function report(change) {
+      const j = draw(), bad = j.rows.filter(([ok]) => !ok);
+      if (q === '13' && j.abc) {
+        /* the official argument: the two-leaf BFS(b) tree is itself a path through every vertex */
+        const t = j.two[0], deg = L.degrees(V, t), p = [V.find(v => deg[v] === 1)];
+        while (p.length < V.length) p.push(V.find(v => !p.includes(v) && t.some(e => e.includes(v) && e.includes(p[p.length - 1]))));
+        stop = playEdges(gv, p.slice(1).map((v, i) => eIndex(g, p[i], v)), 'active');
+        say(msg, `${change} (a), (b) and (c) hold. The BFS(b) tree with two leaves is the path ${p.join(' – ')} (lit up), through every vertex: a Hamiltonian path, so condition (d) fails. It always does, which is why no such graph exists.`, 'fail');
+        return;
+      }
+      say(msg, `${change} ${bad.length ? `Still failing: ${bad[0][1]}.` : 'All the conditions hold.'}`, bad.length ? null : 'ok');
+    }
+    box.addEventListener('click', ev => {
+      const n = ev.target.closest('.node');
+      if (!n) return;
+      const v = n.dataset.id;
+      if (!pick) { pick = v; draw(); pop(gv.nodeEl(v)); say(msg, `${v} is picked. Click a second vertex.`); return; }
+      if (pick === v) { pick = null; draw(); say(msg, 'Unpicked.'); return; }
+      const a = pick, at = es.findIndex(e => same(e, a, v));
+      pick = null;
+      if (at >= 0) { const e = es[at]; es.splice(at, 1); report(`Removed ${show(e)}.`); return; }
+      es.push([a, v]);
+      report(`Added ${show([a, v])}.`);
+      const i = es.length - 1;
+      drawFrom(gv, g, i, a); pop(gv.edgeEl(`e${i}`));
+    });
+    const loadAll = (edges, note) => {
+      pick = null; es = edges.map(e => e.slice());
+      report(note);
+      if (!(q === '13' && judge().abc)) stop = seq(es.map((e, i) => () => drawFrom(gv, g, i, e[0])), 120);
+    };
+    if (cfg.official) c.append(makeBtn('Show the official answer', null, () => loadAll(base.edges, 'The official answer.')));
+    else c.append(makeBtn('Load an example (added)', null, () => loadAll(base.edges, 'An example that satisfies (a), (b) and (c).')));
+    c.append(makeBtn('Clear', null, () => { pick = null; es = []; draw(); say(msg, 'No edges.'); }));
+    draw();
+    say(msg, 'No edges yet. Click two vertices.');
+  }
+
+  /* 2.3 (2023/24): an example graph that satisfies the question, and what each data structure costs for BFS */
+  function sparseBfs(host) {
+    const sizes = [1002, 2001, 3000];
+    host.innerHTML = `<div class="ex"><p class="ex-title">Try it: adjacency lists or an adjacency matrix, for BFS?</p>
+      <p class="ex-hint">An example graph (added): five hubs of degree |V|/3; every other vertex sits on a ring, is joined to the 3 next ones on it, and to at most 2 hubs. Pick |V|, then pick the data structure. The bars use a logarithmic scale.</p>
+      <div class="ex-controls" data-c></div><div class="bar-rows" data-bars></div><div class="ex-controls" data-pick></div>
+      <div class="ex-msg" aria-live="polite"></div></div>`;
+    const c = host.querySelector('[data-c]'), bars = host.querySelector('[data-bars]'), pickBox = host.querySelector('[data-pick]'), msg = host.querySelector('.ex-msg');
+    let cur;
+    function load(x) {
+      const n = sizes[x], s = L.sparseExample(n), deg = L.degrees(s.ids, s.edges), E = s.edges.length;
+      const lists = Object.fromEntries(s.ids.map(v => [v, []]));
+      s.edges.forEach(([a, b]) => { lists[a].push(b); lists[b].push(a); });
+      /* BFS with lists reads each dequeued vertex's list; with a matrix, its whole row of n cells */
+      const r = L.bfsRun(lists, s.ids[0]), listWork = r.order.length + r.order.reduce((t, v) => t + lists[v].length, 0), matWork = r.order.length * n;
+      const maxOther = Math.max(...s.ids.filter(v => !s.hubs.includes(v)).map(v => deg[v]));
+      cur = { n, E, listWork, matWork };
+      const rows = [['|E| (the example)', E], ['5|V|/3 + 10(|V|−5) (the official bound)', 5 * n / 3 + 10 * (n - 5)], ['adjacency lists: |V| + 2|E| cells', n + 2 * E],
+        ['adjacency matrix: |V|² cells', n * n, 'matrix'], ['BFS with lists: steps (run)', listWork], ['BFS with a matrix: steps (run)', matWork, 'matrix']];
+      const top = Math.log10(n * n);
+      bars.innerHTML = rows.map(([t, v, cls]) => `<span>${t}</span><div class="bar ${cls || ''}" style="width:${(100 * Math.log10(v) / top).toFixed(1)}%"></div><span>${v.toLocaleString('en')}</span>`).join('');
+      bars.querySelectorAll('.bar').forEach((b, i) => anim(b, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 450, delay: i * 60, easing: 'ease-out', fill: 'backwards' }));
+      pickBox.querySelectorAll('button').forEach(b => b.classList.remove('right', 'wrong'));
+      say(msg, `|V| = ${n.toLocaleString('en')}: the hubs have degree ${n / 3}, every other vertex at most ${maxOther}. |E| = ${E.toLocaleString('en')}, about ${(E / n).toFixed(1)}·|V|: linear in |V|, while |V|² = ${(n * n).toLocaleString('en')}.`);
+    }
+    c.append(segOf(sizes.map(n => `|V| = ${n.toLocaleString('en')}`), load, '|V|'));
+    const choose = (b, lists) => {
+      pickBox.querySelectorAll('button').forEach(x => x.classList.remove('right', 'wrong'));
+      b.classList.add(lists ? 'right' : 'wrong');
+      const times = Math.round(cur.matWork / cur.listWork);
+      if (lists) { pop(b); say(msg, `Right: the graph is sparse. BFS with lists takes ${cur.listWork.toLocaleString('en')} steps here (|V| + 2|E|), ${times} times fewer than the ${cur.matWork.toLocaleString('en')} of a matrix.`, 'ok'); }
+      else { shake(b); say(msg, `Not here: a matrix has |V|² = ${(cur.n * cur.n).toLocaleString('en')} cells, and BFS reads a whole row for every vertex: ${cur.matWork.toLocaleString('en')} steps, against ${cur.listWork.toLocaleString('en')} with lists.`, 'fail'); }
+    };
+    pickBox.append(makeBtn('Adjacency lists', null, b => choose(b, true)), makeBtn('Adjacency matrix', null, b => choose(b, false)));
+    load(0);
+  }
+
+  /* 2.4 (2023/24): Floyd-Warshall on a topologically numbered DAG; δᵏ(7,13) as k grows */
+  function fwFirstDrop(host) {
+    const keys = ['2023E24a', '2023E24b', '2023E24c'];
+    host.innerHTML = `<div class="ex"><p class="ex-title">Try it: when can δᵏ(7,13) first go down?</p>
+      <p class="ex-hint">Added DAGs on 1..14, numbered in topological order: every edge goes from left to right. "Next k" lets vertex k be an internal vertex. The arcs a path from 7 to 13 can use are drawn above the line.</p>
+      <div class="ex-controls" data-c></div><div class="ex-graph wide"></div><div class="dk-chips" data-row></div>
+      <div class="ex-msg" aria-live="polite"></div></div>`;
+    const c = host.querySelector('[data-c]'), box = host.querySelector('.ex-graph'), rowBox = host.querySelector('[data-row]'), msg = host.querySelector('.ex-msg');
+    let g, ids, w, row, k, gv, curKey, stop = () => {}, run = () => {};
+    const showPath = () => {
+      stop();
+      g.edges.forEach((_, i) => gv.setEdgeState(`e${i}`, ''));
+      const p = L.restrictedPath(ids, w, '7', '13', k).path;
+      if (p) stop = seq(p.slice(1).map((v, i) => () => { const j = eIndex(g, p[i], v); gv.setEdgeState(`e${j}`, 'out'); drawFrom(gv, g, j, p[i]); }), 260);
+      return p;
+    };
+    const chip = x => rowBox.children[x];
+    function load(key) {
+      run(); run = () => {};
+      curKey = key; g = G[key]; ids = idsOf(g); w = wedgesOf(g); k = 0;
+      row = L.floydWarshall(ids, w).steps.map(m => m[6][12]);
+      gv = gvWeighted(box, g, { width: g.width, height: g.height, r: 15 });
+      ['7', '13'].forEach(v => gv.setNodeState(v, 'target'));
+      rowBox.innerHTML = row.map((_, x) => `<span class="chip">k=${x}: ${x === 0 ? fmtD(row[0]) : '?'}</span>`).join('');
+      chip(0).classList.add('on');
+      const p = showPath();
+      say(msg, `k = 0: no internal vertex is allowed, so only the edge (7,13) counts: δ⁰(7,13) = ${fmtD(row[0])}${p ? '' : ' (there is no such edge)'}.`);
+    }
+    function next() {
+      if (k === 14) { const first = row.findIndex((x, i) => i > 0 && x < row[i - 1]); say(msg, `Done. The first k with δᵏ(7,13) < δᵏ⁻¹(7,13) was k = ${first}.`, 'ok'); return false; }
+      if (k > 0) gv.setNodeState(String(k), k === 7 || k === 13 ? 'target' : 'ready');
+      chip(k).classList.remove('on');
+      k++;
+      const v = String(k), was = row[k - 1], now = row[k];
+      if (k !== 7 && k !== 13) gv.setNodeState(v, 'cur');
+      pop(gv.nodeEl(v));
+      chip(k).textContent = `k=${k}: ${fmtD(now)}`; chip(k).classList.add('on'); pop(chip(k));
+      const p = showPath();
+      if (now < was) {
+        chip(k).classList.add('drop');
+        say(msg, `k = ${k}: δ goes down from ${fmtD(was)} to ${now}, along ${p.join('-')}, through ${k}.`, 'ok');
+      } else if (k < 7) say(msg, `k = ${k}: ${k} comes before 7 in the topological order, so no path from 7 reaches it. δ stays ${fmtD(now)}.`);
+      else if (k === 7) say(msg, 'k = 7: 7 is where the path starts. As an internal vertex it would close a cycle, and a DAG has none. δ stays ' + fmtD(now) + '.');
+      else if (k === 13) say(msg, `k = 13: 13 is where the path ends. δ stays ${fmtD(now)}.`);
+      else if (k > 13) say(msg, `k = ${k}: ${k} comes after 13 in the topological order, so no path from it reaches 13. δ stays ${fmtD(now)}.`);
+      else say(msg, `k = ${k}: ${k} lies between 7 and 13, but no path through it is cheaper. δ stays ${fmtD(now)}.`);
+      return true;
+    }
+    c.append(presetSelect(keys, load), makeBtn('Next k', 'primary', () => { run(); next(); }),
+      makeBtn('Run to the end', null, () => { run(); run = seq(Array.from({ length: 14 - k + 1 }, () => () => next()), 700); }),
+      makeBtn('Restart', null, () => load(curKey)));
+    load(keys[0]);
+  }
+
+  /* 3 (2023/24): the cheapest path to v when its last edge is rounded up to a multiple of 8 */
+  function roundPaths(host) {
+    const g = G['2023E3'], ids = idsOf(g), w = wedgesOf(g), s = g.start;
+    const cp = L.roundLastByCopies(ids, w, s), be = L.roundLastByEdges(ids, w, s), plain = L.dijkstraRun(ids, w, s);
+    host.innerHTML = `<div class="ex"><p class="ex-title">Try it: the cheapest path to v, its last edge rounded up</p>
+      <p class="ex-hint">Click a vertex v. For every edge (u,v) into v, the table adds d(s,u), the ordinary shortest distance to u, and the rounded weight 8·⌈w(u,v)/8⌉. The least sum is the answer: it equals d(s0,v1), what Dijkstra finds on G′.</p>
+      <div class="dfs-stage"><div class="ex-graph"></div><div><p class="strip-name" data-head>Edges into v</p>
+        <table class="relax-table"><thead><tr><th>(u,v)</th><th>d(s,u)</th><th>8·⌈w/8⌉</th><th>sum</th></tr></thead><tbody data-rows></tbody></table></div></div>
+      <div class="ex-msg" aria-live="polite"></div></div>`;
+    const box = host.querySelector('.ex-graph'), rows = host.querySelector('[data-rows]'), head = host.querySelector('[data-head]'), msg = host.querySelector('.ex-msg');
+    const gv = gvWeighted(box, g, { badges: true });
+    let stop = () => {};
+    box.addEventListener('click', ev => {
+      const n = ev.target.closest('.node');
+      if (!n) return;
+      const v = n.dataset.id;
+      stop(); g.edges.forEach((_, i) => gv.setEdgeState(`e${i}`, '')); ids.forEach(x => gv.setNodeState(x, ''));
+      gv.setNodeState(v, 'cur'); pop(n);
+      if (v === s) { rows.innerHTML = ''; head.textContent = 'Edges into s'; gv.setBadge(s, '0'); say(msg, 's: the algorithm returns 0 (step 3), the cost of the empty path.'); return; }
+      const cands = be.via[v], best = cands.reduce((m, x) => (x.cost < m.cost ? x : m));
+      head.textContent = `Edges into ${v}`;
+      rows.innerHTML = cands.map(x => `<tr data-u="${x.u}"><td>(${x.u},${v})</td><td>${fmtD(plain.d[x.u])}</td><td>8·⌈${x.w}/8⌉ = ${L.roundUp8(x.w)}</td><td>${fmtD(x.cost)}</td></tr>`).join('');
+      const hot = rows.querySelector(`tr[data-u="${best.u}"]`); hot.classList.add('hot'); pop(hot);
+      const path = [...L.pathByPi(plain.pi, s, best.u), v];
+      stop = seq(path.slice(1).map((x, i) => () => { const j = eIndex(g, path[i], x); gv.setEdgeState(`e${j}`, i === path.length - 2 ? 'active' : 'out'); drawFrom(gv, g, j, path[i]); }), 380);
+      gv.setBadge(v, fmtD(be.d[v]));
+      const sp = L.pathByPi(plain.pi, s, v), last = w.find(([a, b]) => a === sp[sp.length - 2] && b === v);
+      const spCost = plain.d[sp[sp.length - 2]] + L.roundUp8(last[2]);
+      say(msg, `${v}: the cheapest is ${path.join('-')}, ${fmtD(plain.d[best.u])} + ${L.roundUp8(best.w)} = ${best.cost}; the last edge is drawn in another color. Dijkstra on G′ gives d(s0,${v}1) = ${cp.d[v]}${cp.d[v] === best.cost ? ', the same' : ''}.${
+        sp.join() !== path.join() ? ` The ordinary shortest path, ${sp.join('-')} (${plain.d[v]}), costs ${spCost} once its last edge is rounded: rounding changes which path is cheapest.` : ''}`, 'ok');
+    });
+    say(msg, 'Click a vertex.');
+  }
+
+  /* 4 (2023/24): the induction of the proof on an added happy graph; the student picks each common source */
+  function happyRoot(host) {
+    const g = G['2023E4'], V = idsOf(g), lab = v => g.labels[v];
+    const out = Object.fromEntries(V.map(v => [v, g.edges.filter(([a]) => a === v).map(([, b]) => b)]));
+    const pathTo = (u, x) => L.pathByPi(L.bfsRun(out, u).parent, u, x);
+    host.innerHTML = `<div class="ex"><p class="ex-title">Try it: the induction, step by step</p>
+      <p class="ex-hint">An added graph, numbered v₁ … v₆ as in the proof. It is happy (computed: ${L.isHappy(V, g.edges) ? 'every two vertices have a common source' : 'NOT happy'}). At each step, click a common source u of the two vertices named below.</p>
+      <div class="ex-controls" data-c></div><div class="ex-graph"></div><p class="strip-name" data-step></p>
+      <div class="ex-msg" aria-live="polite"></div></div>`;
+    const c = host.querySelector('[data-c]'), box = host.querySelector('.ex-graph'), stepBox = host.querySelector('[data-step]'), msg = host.querySelector('.ex-msg');
+    let k, v, gv, stop = () => {};
+    const pair = () => [k === 2 ? V[0] : v, V[k - 1]];
+    const stepText = () => {
+      if (k > V.length) { stepBox.textContent = 'Done: k = n.'; return; }
+      const [a, b] = pair();
+      stepBox.textContent = `Step k = ${k}: click a common source of ${k === 2 ? `${lab(a)} and ${lab(b)}` : `v = ${lab(a)} (the source of ${lab(V[0])}…${lab(V[k - 2])}) and ${lab(b)}`}.`;
+    };
+    function start() {
+      stop(); k = 2; v = null;
+      gv = gvWeighted(box, g, {});
+      [V[0], V[1]].forEach(x => gv.setNodeState(x, 'target'));
+      stepText();
+      say(msg, 'k = 2: the base case.');
+    }
+    function choose(u) {
+      if (k > V.length) return;
+      const [a, b] = pair(), srcs = L.commonSources(V, g.edges, a, b);
+      if (!srcs.includes(u)) {
+        shake(gv.nodeEl(u));
+        say(msg, `${lab(u)} is not a common source of ${lab(a)} and ${lab(b)}: there is no path from ${lab(u)} to ${[a, b].filter(x => !pathTo(u, x)).map(lab).join(' or ')}.`, 'fail');
+        return;
+      }
+      stop();
+      g.edges.forEach((_, i) => gv.setEdgeState(`e${i}`, ''));
+      const p1 = pathTo(u, a), p2 = pathTo(u, b), steps = [];
+      [p1, p2].forEach(p => p.slice(1).forEach((x, i) => steps.push(() => { const j = eIndex(g, p[i], x); gv.setEdgeState(`e${j}`, 'out'); drawFrom(gv, g, j, p[i]); })));
+      stop = seq(steps, 300);
+      v = u; k++;
+      V.forEach((x, i) => gv.setNodeState(x, i < k - 1 ? 'g1' : i === k - 1 ? 'target' : ''));
+      gv.setNodeState(u, 'cur'); pop(gv.nodeEl(u));
+      const via = p => (p.length > 1 ? p.map(lab).join('→') : `${lab(p[0])} itself`);
+      const said = `${lab(u)} reaches ${lab(a)} (${via(p1)}) and ${lab(b)} (${via(p2)}), so it reaches all of ${lab(V[0])}…${lab(V[k - 2])}.`;
+      if (k > V.length) {
+        const reach = V.filter(x => pathTo(u, x));
+        stop = seq([...steps, () => reach.forEach(x => { gv.setNodeState(x, 'g1'); pop(gv.nodeEl(x)); })], 300);
+        say(msg, `${said} Done at k = n: ${lab(u)} reaches every vertex, so it is a root.`, 'ok');
+      } else say(msg, `${said} Next, k = ${k}.`, 'ok');
+      stepText();
+    }
+    box.addEventListener('click', ev => { const n = ev.target.closest('.node'); if (n) choose(n.dataset.id); });
+    c.append(makeBtn('Pick for me', null, () => { if (k <= V.length) choose(L.commonSources(V, g.edges, ...pair())[0]); }), makeBtn('Restart', null, start));
+    start();
+  }
+
   const whichTreeEx1 = host => whichTree(host, 'ex1');
   const whichTreeEx7 = host => whichTree(host, 'ex7');
 
@@ -3333,5 +4160,7 @@ window.Exercises = (function () {
     bfsByHand, labelDistances, weightedPath, relaxTool, evenPaths,
     spByHand, shiftFix, bfOrder, spClaims,
     bfTable, spEdgeCount, fwByHand, fwClaims, taxPath, fwWeights,
-    graphFigure, dfsBfsLabels, eulerHam, treeOrigin, edgeBudget, deBruijnCount, treeCount };
+    graphFigure, dfsBfsLabels, eulerHam, treeOrigin, edgeBudget, deBruijnCount, treeCount,
+    bipartiteSums, topoTree, cayleyDecode, bipLeaves, flipEdge, eulerBfsBuild, upgradePick,
+    graphConditions, sparseBfs, fwFirstDrop, roundPaths, happyRoot };
 })();

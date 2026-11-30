@@ -128,7 +128,8 @@ window.Algorithms = window.Algorithms || {};
     presets: { lecture: preset('4L11') }, defaultPreset: 'lecture',
     panels: { arrays: true }, noBadges: true,
     modes: [{ id: 'queue', label: '' }],
-    build: () => buildQueue(Algorithms.bfs.presets.lecture, {
+    /* An exam page may add presets; the weekly page has only the lecture's */
+    build: presetId => buildQueue(Algorithms.bfs.presets[presetId] || Algorithms.bfs.presets.lecture, {
       code: lectureCode, lines: queueLines, i: 'i', j: 'j', marks: true, lists: true, markName: 'M',
       rootNote: 'the root of the tree', treeName: "E'", arrNames: { D: 'M', A: 'Adjacency lists' },
       sections: [{ id: 'bfs', title: 'Spanning tree using BFS', slide: '4L10', from: 1, to: 10 }],

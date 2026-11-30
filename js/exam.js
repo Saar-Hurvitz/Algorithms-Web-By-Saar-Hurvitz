@@ -8,11 +8,14 @@
    window.EXAM = {
      id, pdf: 'Exams/…/file.pdf', title, deck: '2004E',                      // deck key: digits + one capital letter
      deckInfo: { name, kind, unit, of, count, path, wide },   // unit/of: words for 'slide'/'of' in captions
-     parts: [{ id, kind: 'mc' | 'tf', title, sub, note }],
+     parts: [{ id, kind: 'mc' | 'tf' | 'mixed', title, sub, note }],
      questions: [{
        id, part, title, page: '2004E2',             // the exam page it is on
        stem, options: [...], answer: 1 | true,      // mc: option index; tf: true / false
+       open?: true,                                 // an open question (draw, explain): no answer
+                                                    // to pick, only the "show solution" button
        solution,                                    // the official (blue) text, word for word
+       solutionPage?: '2025E7',                     // the page the solution is on, if not `page`
        notes?, explain?,                            // the site's: ⚠️ callouts and {{added}} text
        viz,                                         // data-lazy-ex / data-lazy-algo mounts
        taught: [entry ids on the weekly pages],
@@ -39,19 +42,20 @@
 
   function html(q) {
     const opts = optionsOf(q), ans = answerIndex(q);
+    const pick = q.open ? '' : `<div class="exam-options ${q.options ? 'mc' : 'tf'}" role="group" aria-label="${T.answers}">
+    ${opts.map((o, i) => `<button type="button" class="exam-opt" data-i="${i}"><span class="exam-mark" aria-hidden="true"></span><span>${o}</span></button>`).join('')}
+  </div>
+  <p class="exam-feedback" aria-live="polite"></p>`;
     const taught = q.taught.map(id => `<a href="#e-${id}">${byId[id] ? byId[id].title : id}</a>`).join(' · ');
     return String.raw`
 <div class="exam-q" dir="rtl">
   <div class="exam-stem">${q.stem} {{${q.page}}}</div>
-  <div class="exam-options ${q.options ? 'mc' : 'tf'}" role="group" aria-label="${T.answers}">
-    ${opts.map((o, i) => `<button type="button" class="exam-opt" data-i="${i}"><span class="exam-mark" aria-hidden="true"></span><span>${o}</span></button>`).join('')}
-  </div>
-  <p class="exam-feedback" aria-live="polite"></p>
+  ${pick}
   <button type="button" class="exam-show" aria-expanded="false">${T.show}</button>
   <div class="exam-solution" hidden>
     <div class="box solution">
-      <span class="box-label">${T.official} {{${q.page}}}</span>
-      <p class="exam-answer">${T.answerIs} <strong>${opts[ans]}</strong></p>
+      <span class="box-label">${T.official} {{${q.solutionPage || q.page}}}</span>
+      ${q.open ? '' : `<p class="exam-answer">${T.answerIs} <strong>${opts[ans]}</strong></p>`}
       <p class="exam-official">${q.solution}</p>
     </div>
     ${q.notes || ''}
@@ -86,6 +90,7 @@
         if (open && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) sol.animate([{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' });
       };
       showBtn.addEventListener('click', () => reveal(sol.hidden));
+      if (q.open) return;
       box.querySelector('.exam-options').addEventListener('click', ev => {
         const b = ev.target.closest('.exam-opt');
         if (!b) return;

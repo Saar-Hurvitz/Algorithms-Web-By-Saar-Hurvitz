@@ -96,7 +96,8 @@ window.Algorithms = window.Algorithms || {};
     presets: { lecture: presets.lecture }, defaultPreset: 'lecture',
     panels: { arrays: false, holder: false, output: false },
     modes: [{ id: 'stack', label: '' }], noBadges: true,
-    build: () => buildDfs(presets.lecture, {
+    /* An exam page may add presets (with their own title); the weekly page has only the lecture's */
+    build: presetId => buildDfs(Algorithms.dfs.presets[presetId] || presets.lecture, {
       v: 'i', u: 'j', code: dfsCode,
       sections: [{ id: 'dfs', title: 'DFS', slide: '3L30', from: 1, to: 4 }],
       lines: { call: 1, mark: 2, loop: 3, test: 4, rec: 4, after: 4 },
@@ -267,5 +268,93 @@ window.Algorithms = window.Algorithms || {};
     panels: { arrays: true },
     modes: [{ id: 'stack', label: '' }], noBadges: true,
     build: () => buildLists(presets.lecture),
+  };
+
+  /* ---------- Past exam 2005, B4 (page 4): Main() and Mystery(v), the exam's own code ----------
+     A DFS that prints '*' for every neighbor that is already Black. Exam pages add the presets
+     (Algorithms.mystery.presets.x…); a preset with `gaps: true` also points out every moment a
+     Red vertex has two Black neighbors that are not adjacent (question 3). */
+  const mysteryCode = [
+    { n: 1, text: 'Main()' },
+    { n: 2, text: '    Color all vertices Red' },
+    { n: 3, text: '    Select an arbitrary vertex u' },
+    { n: 4, text: '    Mystery (u)' },
+    { n: 5, text: 'Mystery(v)' },
+    { n: 6, text: '    Color v Black' },
+    { n: 7, text: '    For each neighbor u of v' },
+    { n: 8, text: "        If u is Black print '*'" },
+    { n: 9, text: '        If u is Red then Mystery(u)' },
+  ];
+  function buildMystery(p) {
+    const t = tracer(p);
+    const { adj, edgeId, st, snap: rawSnap, name } = t;
+    /* Black vertices are drawn dark; a Red vertex pointed out by question 3 is drawn red */
+    const snap = (line, msg, extra = {}) => {
+      const states = Object.fromEntries([...st.marked].map(v => [t.ids[v], 'c2']));
+      (extra.redGap || []).forEach(r => { states[t.ids[r]] = 'c1'; });
+      const { redGap, ...rest } = extra;
+      rawSnap(line, msg, Object.assign({ nodeStates: states }, rest));
+    };
+    const n = t.ids.length, start = t.index[p.start];
+    const m = adj.reduce((s, l) => s + l.length, 0) / 2;
+    let stars = 0, maxDepth = 0;
+    const black = st.marked;
+    const vars = extra => [...extra, `stars printed = ${stars}`, `recursion depth = ${st.stack.length}`];
+    /* Red vertices that now have two Black neighbors that are not adjacent */
+    const gapsNow = () => {
+      const out = [];
+      for (let r = 0; r < n; r++) {
+        if (black.has(r)) continue;
+        const nb = adj[r].filter(x => black.has(x));
+        nb.forEach((x, k) => nb.slice(k + 1).forEach(y => { if (!adj[x].includes(y)) out.push([r, x, y]); }));
+      }
+      return out;
+    };
+    snap(1, 'Run Main().', { vars: [] });
+    snap(2, `Every vertex is Red (not marked): ${t.ids.join(', ')}.`, { vars: [] });
+    snap(3, `Select u = ${name(start)}.`, { vars: [`u = ${name(start)}`] });
+    snap(4, `Call Mystery(${name(start)}). It is the first call on the running stack.`, { vars: [`u = ${name(start)}`] });
+    (function mystery(v) {
+      st.stack.push(v); st.cur = v; maxDepth = Math.max(maxDepth, st.stack.length);
+      snap(5, `Mystery(${name(v)}) is now running.`, { vars: vars([`v = ${name(v)}`]) });
+      black.add(v);
+      const gaps = p.gaps ? gapsNow().filter(([, x, y]) => x === v || y === v) : [];
+      const gapMsg = gaps.length ? ` Now ${gaps.map(([r, x, y]) => `${name(r)} is Red and has two Black neighbors, ${name(x)} and ${name(y)}, and there is no edge ${name(x)}–${name(y)}`).join('; ')}: so the claim of question 3 is false.` : '';
+      snap(6, `Color ${name(v)} Black.${gapMsg}`, { vars: vars([`v = ${name(v)}`]), changed: v, redGap: gaps.map(([r]) => r) });
+      adj[v].forEach(u => {
+        const at = { target: u, activeEdge: edgeId(v, u), vars: vars([`v = ${name(v)}`, `u = ${name(u)}`]) };
+        snap(7, `Next neighbor of ${name(v)}: u = ${name(u)}.`, at);
+        if (black.has(u)) {
+          stars++;
+          st.E.push({ label: `* (${name(v)},${name(u)})`, edge: edgeId(v, u) });
+          snap(8, `${name(u)} is Black, so print '*'. That is star number ${stars}.`, Object.assign(at, { vars: vars([`v = ${name(v)}`, `u = ${name(u)}`]) }));
+          snap(9, `${name(u)} is not Red, so there is no call.`, at);
+        } else {
+          snap(8, `${name(u)} is Red, so nothing is printed.`, at);
+          st.tree.push(edgeId(v, u));
+          snap(9, `${name(u)} is Red, so call Mystery(${name(u)}). It goes on top of the running stack.`, at);
+          mystery(u);
+          st.cur = v;
+          snap(9, `Mystery(${name(u)}) finished. Back in Mystery(${name(v)}).`, { noCount: true, vars: vars([`v = ${name(v)}`]) });
+        }
+      });
+      snap(7, `${name(v)} has no neighbors left, so Mystery(${name(v)}) ends and leaves the running stack.`, { noCount: true, vars: vars([`v = ${name(v)}`]) });
+      st.stack.pop();
+      st.cur = st.stack.length ? st.stack[st.stack.length - 1] : null;
+    })(start);
+    st.cur = null;
+    const want = 2 * m - n + 1;
+    snap(null, `Done: ${stars} stars were printed. |V| = ${n} and |E| = ${m}, so 2|E| − |V| + 1 = ${want}: one star for each of the ${n - 1} tree edges (from the child back to its parent) and two for each of the other ${m - n + 1} ${m - n + 1 === 1 ? 'edge' : 'edges'}. The line "For each neighbor" ran ${2 * m} times, Σ deg(v) = 2|E|, and the running stack was at most ${maxDepth} deep.`,
+      { result: { ok: stars === want, order: [String(stars)] }, vars: [`stars printed = ${stars}`], stars, maxDepth });
+    return {
+      frames: t.frames, code: mysteryCode, ids: t.ids, adj: t.adj, qName: 'Running stack (top is at the top)', tokenLabel: v => `Mystery(${t.ids[v]})`, outName: "Printed '*'",
+      sections: [{ id: 'main', title: 'Main()', slide: '2005E4', from: 1, to: 4 }, { id: 'mystery', title: 'Mystery(v)', slide: '2005E4', from: 5, to: 9 }],
+    };
+  }
+  Algorithms.mystery = {
+    presets: {}, defaultPreset: null,
+    panels: { arrays: false, holder: false, output: true },
+    modes: [{ id: 'stack', label: '' }], noBadges: true,
+    build: presetId => buildMystery(Algorithms.mystery.presets[presetId]),
   };
 })();
