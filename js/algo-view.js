@@ -342,6 +342,9 @@
         gv.setNodeState(id, st);
         gv.setBadge(id, f.badges ? f.badges[v] : outSet.has(v) || !f.D || f.D[v] == null ? '' : f.D[v]);
       });
+      /* f.edgeLabels: { 'u>v': text } shows a changed weight for this frame (week 7) */
+      const pw = cfg.presets[presetId].weights;
+      if (pw) gv.edgeIds().forEach(e => gv.setEdgeLabel(e, f.edgeLabels && f.edgeLabels[e] != null ? f.edgeLabels[e] : pw[e]));
       const goneSet = new Set(f.gone), treeSet = new Set(f.tree || []);
       gv.edgeIds().forEach(e => gv.setEdgeState(e, e === f.activeEdge ? 'active' : f.edgeStates && f.edgeStates[e] != null ? f.edgeStates[e] : goneSet.has(e) ? 'gone' : treeSet.has(e) ? 'out' : ''));
 

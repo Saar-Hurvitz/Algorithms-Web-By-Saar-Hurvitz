@@ -216,16 +216,50 @@ entry:w6-review                       90d8b51014  2026-11-27  Exam mid04, built 
 entry:w6-shift-recap                  bddc31dfde  2026-11-27  Exam mid04, built and checked
 entry:w6-summary                      28552ee78b  2026-11-27  Exam mid04, built and checked
 entry:w6-techniques                   bc6ccbef59  2026-11-27  Exam mid04, built and checked
+entry:w7-activity                     9cace6401e  2026-12-01  Week 7, added with /add-week-no-checklist 7
+entry:w7-activity-alg                 8f3052ad00  2026-12-01  Week 7, added with /add-week-no-checklist 7
+entry:w7-activity-ex                  39a52ed8a2  2026-12-01  Week 7, added with /add-week-no-checklist 7
+entry:w7-activity-proof               7b1270d9f0  2026-12-01  Week 7, added with /add-week-no-checklist 7
+entry:w7-coins                        7fe897dbff  2026-12-01  Week 7, added with /add-week-no-checklist 7
+entry:w7-coins-ex                     50deffa54a  2026-12-01  Week 7, added with /add-week-no-checklist 7
+entry:w7-coins-fail                   444bb51885  2026-12-01  Week 7, added with /add-week-no-checklist 7
+entry:w7-coins-proof                  2f94f1226f  2026-12-01  Week 7, added with /add-week-no-checklist 7
+entry:w7-every                        8024fb576c  2026-12-01  Week 7, added with /add-week-no-checklist 7
+entry:w7-every-some                   394a516157  2026-12-01  Week 7, added with /add-week-no-checklist 7
+entry:w7-every-some-ex                29e6ce3c23  2026-12-01  Week 7, added with /add-week-no-checklist 7
+entry:w7-gcp                          15371a3311  2026-12-01  Week 7, added with /add-week-no-checklist 7
+entry:w7-greedy                       6e248bc68b  2026-12-01  Week 7, added with /add-week-no-checklist 7
+entry:w7-r-ant                        d5250e696c  2026-12-01  Week 7, added with /add-week-no-checklist 7
+entry:w7-r-cover                      4a923c40c6  2026-12-01  Week 7, added with /add-week-no-checklist 7
+entry:w7-r-cover-ex                   f276d355c3  2026-12-01  Week 7, added with /add-week-no-checklist 7
+entry:w7-r-ex5a                       d1dc0df760  2026-12-01  Week 7, added with /add-week-no-checklist 7
+entry:w7-r-ex5b                       dbfa32b113  2026-12-01  Week 7, added with /add-week-no-checklist 7
+entry:w7-r-ex5c                       b08775d5ce  2026-12-01  Week 7, added with /add-week-no-checklist 7
+entry:w7-r-gas                        2fe304633b  2026-12-01  Week 7, added with /add-week-no-checklist 7
+entry:w7-r-jobs                       4b0fc476a7  2026-12-01  Week 7, added with /add-week-no-checklist 7
+entry:w7-r-jobs-ex                    98a932151c  2026-12-01  Week 7, added with /add-week-no-checklist 7
+entry:w7-r-structure                  47b459da08  2026-12-01  Week 7, added with /add-week-no-checklist 7
+entry:w7-review                       7da7aad92c  2026-12-01  Week 7, added with /add-week-no-checklist 7
+entry:w7-some                         1bd19ea019  2026-12-01  Week 7, added with /add-week-no-checklist 7
+entry:w7-structure                    8750378086  2026-12-01  Week 7, added with /add-week-no-checklist 7
+entry:w7-supermarket                  dbcac6e78c  2026-12-01  Week 7, added with /add-week-no-checklist 7
+entry:w7-supermarket-ex               11e43123ab  2026-12-01  Week 7, added with /add-week-no-checklist 7
+entry:w7-tech-recap                   6c949c634f  2026-12-01  Week 7, added with /add-week-no-checklist 7
+exercise:activityPick                 08564d2053  2026-12-01  Week 7, added with /add-week-no-checklist 7
+exercise:antRace                      a87ce03cfd  2026-12-01  Week 7, added with /add-week-no-checklist 7
 exercise:backEdges                    8e5152f3e6  2026-11-30  Weekly DFS/BFS widgets: tree edges grow from the parent (reported by the user)
 exercise:bfOrder                      c738bc3545  2026-11-30  Exam mid22, built, content review with the review pack, and visual review
 exercise:bfTable                      4039c2e030  2026-11-30  Exam mid22, built, content review with the review pack, and visual review
 exercise:bfsByHand                    e29df0ec7b  2026-11-30  Weekly DFS/BFS widgets: tree edges grow from the parent (reported by the user)
+exercise:bfsDfsSame                   3e0a60960b  2026-12-01  Week 7, added with /add-week-no-checklist 7
+exercise:bfsEveryTree                 0222bbe2aa  2026-12-01  Week 7, added with /add-week-no-checklist 7
 exercise:bipLeaves                    b0156aa294  2026-11-30  Exams mid25 and mid04, tree edges grew from the wrong end (reported by the user)
 exercise:bipartiteSums                eacf9a05b7  2026-11-27  Exam mid05, built, content review with the review pack, and visual review
 exercise:buildSpanning                8dbea1be6a  2026-11-25  Week 3, whole-week review with the review pack
 exercise:byHand                       e1de4a3941  2026-11-24  Week 1, first review with the review pack
 exercise:cayleyDecode                 ca9a49f512  2026-11-27  Exam mid05, built, content review with the review pack, and visual review
 exercise:childrenOfV                  7cbbe72d05  2026-11-25  Week 3, whole-week review with the review pack
+exercise:coinChange                   bf5ff63271  2026-12-01  Week 7, added with /add-week-no-checklist 7
 exercise:completeGraph                0be1ecc6e0  2026-11-25  Week 3, whole-week review with the review pack
 exercise:components                   723febf4ba  2026-11-24  Week 1, first review with the review pack
 exercise:countSpanning                25eea21738  2026-11-25  Week 3, whole-week review with the review pack
@@ -250,11 +284,12 @@ exercise:fwByHand                     49d4b5c031  2026-11-25  Week 6, whole-week
 exercise:fwClaims                     7e2bbd357c  2026-11-27  Exam mid05, built, content review with the review pack, and visual review
 exercise:fwFirstDrop                  486e83234b  2026-11-30  Exam mid22, built, content review with the review pack, and visual review
 exercise:fwWeights                    8f2aad1d04  2026-11-30  Exam mid25, built, content review with the review pack, and visual review
-exercise:graphConditions              9a2d20c664  2026-11-30  Exam mid22, built, content review with the review pack, and visual review
+exercise:graphConditions              a220bd5001  2026-12-01  Week 7, added with /add-week-no-checklist 7
 exercise:graphFigure                  4b54328b00  2026-11-30  Exam mid25, built, content review with the review pack, and visual review
 exercise:handshake                    943e6673fe  2026-11-24  Week 1, first review with the review pack
 exercise:happyRoot                    0dd867bcc9  2026-11-30  Exam mid23, built, content review with the review pack, and visual review
 exercise:identifyTrees                aab3e6dd43  2026-11-25  Week 3, whole-week review with the review pack
+exercise:jobOrder                     ec466de9dd  2026-12-01  Week 7, added with /add-week-no-checklist 7
 exercise:labelDistances               2cff131ab1  2026-11-25  Week 4, whole-week review with the review pack
 exercise:minimalTree                  b15812b7c7  2026-11-25  Week 3, whole-week review with the review pack
 exercise:negFromSource                ea2a992c08  2026-11-30  Exam mid22, built, content review with the review pack, and visual review
@@ -269,32 +304,38 @@ exercise:sinkhole                     97547d5a15  2026-11-30  Exam mid22, built,
 exercise:spByHand                     ee5eccfa1c  2026-11-30  Exam mid25, built, content review with the review pack, and visual review
 exercise:spClaims                     99b3d7de45  2026-11-30  Weekly DFS/BFS widgets: tree edges grow from the parent (reported by the user)
 exercise:spEdgeCount                  ec99dfbea9  2026-11-25  Week 6, whole-week review with the review pack
+exercise:spEveryOrSome                8c7b6a05cc  2026-12-01  Week 7, added with /add-week-no-checklist 7
 exercise:sparseBfs                    9d63c6ed60  2026-11-30  Exam mid23, built, content review with the review pack, and visual review
+exercise:supermarketPair              55c85c285e  2026-12-01  Week 7, added with /add-week-no-checklist 7
 exercise:taxPath                      15641c398f  2026-11-25  Week 6, whole-week review with the review pack
 exercise:topoTree                     1ae1374c49  2026-11-27  Exam mid05, built, content review with the review pack, and visual review
 exercise:treeCount                    04b537ba88  2026-11-27  Exam mid04, content review with the review pack
 exercise:treeOrigin                   ba80ece8c1  2026-11-30  Exams mid25 and mid04, tree edges grew from the wrong end (reported by the user)
 exercise:twoColor                     7503b20391  2026-11-24  Week 1, first review with the review pack
 exercise:upgradePick                  8def17b6bc  2026-11-30  Exams mid25 and mid04, tree edges grew from the wrong end (reported by the user)
+exercise:vertexCoverPick              053b8c1469  2026-12-01  Week 7, added with /add-week-no-checklist 7
 exercise:weightedPath                 05c9fcd314  2026-11-25  Week 4, whole-week review with the review pack
 exercise:whichTreeEx1                 7f28bd3d13  2026-11-25  Week 3, whole-week review with the review pack
 exercise:whichTreeEx7                 df48f9db84  2026-11-25  Week 3, whole-week review with the review pack
-file:css/exam.css                     7acc4181bc  2026-11-30  Exam mid22, built, content review with the review pack, and visual review
-file:js/algo-view.js                  ec501da91b  2026-11-30  Exam mid25, built, content review with the review pack, and visual review
+file:css/exam.css                     78b6df1b66  2026-12-01  Week 7, added with /add-week-no-checklist 7
+file:js/algo-view.js                  2c1a739909  2026-12-01  Week 7, added with /add-week-no-checklist 7
 file:js/algorithms/anagram.js         d0e1095382  2026-11-24  Week 1, first review with the review pack
 file:js/algorithms/bfs.js             f70d174dc9  2026-11-27  Exam mid05, built, content review with the review pack, and visual review
 file:js/algorithms/dfs-directed.js    418c57d405  2026-11-30  Exam mid25, built, content review with the review pack, and visual review
 file:js/algorithms/dfs.js             c858cbd6fc  2026-11-27  Exam mid05, built, content review with the review pack, and visual review
 file:js/algorithms/euler.js           61da24ba45  2026-11-24  Week 2, reviewed with the review pack
 file:js/algorithms/fw.js              880468d94d  2026-11-25  Week 6, whole-week review with the review pack
+file:js/algorithms/greedy.js          0468b7deaa  2026-12-01  Week 7, added with /add-week-no-checklist 7
 file:js/algorithms/indegree.js        2d7f1ad26f  2026-11-24  Week 1, first review with the review pack
 file:js/algorithms/relax.js           6401b0a7e9  2026-11-25  Week 4, whole-week review with the review pack
 file:js/algorithms/source-removal.js  2d3360fbfa  2026-11-24  Week 1, first review with the review pack
 file:js/algorithms/sssp.js            a1098c6b0b  2026-11-27  Exam mid04, content review with the review pack
 file:js/algorithms/toposort.js        3186987d04  2026-11-25  Week 1, first review with the review pack
 file:js/algorithms/tournament.js      bbcbd5fbcd  2026-11-24  Week 2, reviewed with the review pack
+file:js/algorithms/week7.js           24f7e5daba  2026-12-01  Week 7, added with /add-week-no-checklist 7
 file:js/exam.js                       226a3f8780  2026-11-30  Exam mid22, built, content review with the review pack, and visual review
-file:js/graph-logic.js                96a9014d21  2026-11-30  Exam mid22, built, content review with the review pack, and visual review
+file:js/graph-logic.js                d536067a91  2026-12-01  Week 7, added with /add-week-no-checklist 7
+file:js/greedy-view.js                fd11f6a68f  2026-12-01  Week 7, added with /add-week-no-checklist 7
 file:js/render.js                     35d91147bd  2026-11-27  Exam mid04, content review with the review pack
 file:past-exams/index.html            6fbcc4ca94  2026-11-30  Exam mid22, built, content review with the review pack, and visual review
 file:past-exams/mid04/index.html      11c9c24591  2026-11-27  Exam mid04, moved to past-exams/
@@ -318,6 +359,7 @@ file:tools/checks/week3.js            6c645626c7  2026-11-25  Week 3, whole-week
 file:tools/checks/week4.js            e8c09e1a97  2026-11-25  Week 4, whole-week review with the review pack
 file:tools/checks/week5.js            4d7094a8b6  2026-11-25  Week 5, whole-week review with the review pack
 file:tools/checks/week6.js            f882ba4503  2026-11-25  Week 6, whole-week review with the review pack
+file:tools/checks/week7.js            51fd345eb0  2026-12-01  Week 7, added with /add-week-no-checklist 7
 graph:2004E1a                         9229b80b55  2026-11-27  Exam mid04, moved to past-exams/
 graph:2004E1b                         289bd80137  2026-11-27  Exam mid04, moved to past-exams/
 graph:2004E2                          53a3800a03  2026-11-27  Exam mid04, moved to past-exams/
@@ -444,6 +486,25 @@ graph:6R48                            32883d9d24  2026-11-27  Exam mid04, built 
 graph:6R49                            d153263aab  2026-11-27  Exam mid04, built and checked
 graph:6R8                             8f20d2a584  2026-11-27  Exam mid04, built and checked
 graph:6R8neg                          3b386beea1  2026-11-27  Exam mid04, built and checked
+graph:7L12a                           219d8905cc  2026-12-01  Week 7, added with /add-week-no-checklist 7
+graph:7L12add                         7402cd849c  2026-12-01  Week 7, added with /add-week-no-checklist 7
+graph:7L12b                           e8602474c0  2026-12-01  Week 7, added with /add-week-no-checklist 7
+graph:7L16                            2ddab3ae54  2026-12-01  Week 7, added with /add-week-no-checklist 7
+graph:7L19                            63a9656ac9  2026-12-01  Week 7, added with /add-week-no-checklist 7
+graph:7L27                            3f113fe62c  2026-12-01  Week 7, added with /add-week-no-checklist 7
+graph:7L31                            004068a02c  2026-12-01  Week 7, added with /add-week-no-checklist 7
+graph:7L33                            fdb1d0beef  2026-12-01  Week 7, added with /add-week-no-checklist 7
+graph:7L33b                           c6b7340a21  2026-12-01  Week 7, added with /add-week-no-checklist 7
+graph:7R10                            10e8b2f438  2026-12-01  Week 7, added with /add-week-no-checklist 7
+graph:7R15add                         d63a754564  2026-12-01  Week 7, added with /add-week-no-checklist 7
+graph:7R18add                         47b4f42bad  2026-12-01  Week 7, added with /add-week-no-checklist 7
+graph:7R21add                         12c8adab55  2026-12-01  Week 7, added with /add-week-no-checklist 7
+graph:7R25                            3e9afd9691  2026-12-01  Week 7, added with /add-week-no-checklist 7
+graph:7R27                            d7ddac0a8e  2026-12-01  Week 7, added with /add-week-no-checklist 7
+graph:7R29                            a9f16742df  2026-12-01  Week 7, added with /add-week-no-checklist 7
+graph:7R6                             5675061e6d  2026-12-01  Week 7, added with /add-week-no-checklist 7
+graph:7R9a                            41949a11c5  2026-12-01  Week 7, added with /add-week-no-checklist 7
+graph:7R9b                            cece351101  2026-12-01  Week 7, added with /add-week-no-checklist 7
 graph:L45                             5a070abd7e  2026-11-25  Week 1, first review with the review pack
 graph:L47                             aeed5f7c6a  2026-11-25  Week 1, first review with the review pack
 graph:L51                             b5d13acac5  2026-11-25  Week 1, first review with the review pack
@@ -455,19 +516,26 @@ graph:R19                             9130614201  2026-11-25  Week 1, first revi
 graph:R20                             eb1aad5862  2026-11-25  Week 1, first review with the review pack
 graph:R33                             caa050262e  2026-11-25  Week 1, first review with the review pack
 graph:R8                              db39c3631e  2026-11-25  Week 1, first review with the review pack
+logic:activityBest                    59ffb4bc3c  2026-12-01  Week 7, added with /add-week-no-checklist 7
+logic:activityGreedy                  b6e880d7a2  2026-12-01  Week 7, added with /add-week-no-checklist 7
 logic:allBfsTrees                     4197a113bf  2026-11-27  Exam mid04, content review with the review pack
 logic:allDfsTrees                     194c1e9f90  2026-11-25  Week 3, whole-week review with the review pack
 logic:allListOrders                   702753844b  2026-11-27  Exam mid04, content review with the review pack
+logic:allPairings                     7eee34db11  2026-12-01  Week 7, added with /add-week-no-checklist 7
 logic:allShortestPaths                987c20c83e  2026-11-25  Week 5, whole-week review with the review pack
+logic:allShortestPathsST              54094efbf4  2026-12-01  Week 7, added with /add-week-no-checklist 7
 logic:almostValidDistances            424890ff1c  2026-11-25  Week 5, whole-week review with the review pack
 logic:almostValidGraph                2fd393b8ac  2026-11-25  Week 5, whole-week review with the review pack
+logic:antHill                         970e5fb34b  2026-12-01  Week 7, added with /add-week-no-checklist 7
 logic:bellmanFordBestOrder            edee715a53  2026-11-25  Week 5, whole-week review with the review pack
 logic:bellmanFordDetect               c6dbf80a7d  2026-11-25  Week 6, whole-week review with the review pack
 logic:bellmanFordRun                  15a120d427  2026-11-25  Week 5, whole-week review with the review pack
 logic:bellmanFordTreeOrder            b92003ab0e  2026-11-25  Week 6, whole-week review with the review pack
 logic:bfsLayers                       3a92503f78  2026-11-25  Week 4, whole-week review with the review pack
 logic:bfsTwoLeafTrees                 1ca0729062  2026-11-30  Exam mid23, built, content review with the review pack, and visual review
+logic:cashier                         2fd308bd56  2026-12-01  Week 7, added with /add-week-no-checklist 7
 logic:commonSources                   f46b1ab8ac  2026-11-30  Exam mid23, built, content review with the review pack, and visual review
+logic:completionTimes                 f543051372  2026-12-01  Week 7, added with /add-week-no-checklist 7
 logic:dagShortestPaths                144f5a3a4b  2026-11-25  Week 5, whole-week review with the review pack
 logic:deBruijnGraph                   4ff78c8070  2026-11-24  Week 2, reviewed with the review pack
 logic:deBruijnSequence                3ec3621396  2026-11-27  Exam mid04, content review with the review pack
@@ -477,12 +545,19 @@ logic:dfsRun                          f877d899a0  2026-11-25  Week 3, whole-week
 logic:dfsTreesCompatible              1b0cda78f0  2026-11-25  Week 3, whole-week review with the review pack
 logic:dijkstraRun                     de10eb2c01  2026-11-25  Week 5, whole-week review with the review pack
 logic:directedTreeStatus              3153cbc890  2026-11-27  Exam mid05, built, content review with the review pack, and visual review
+logic:edgeDecreaseTest                8aace565d9  2026-12-01  Week 7, added with /add-week-no-checklist 7
+logic:edgeOnEveryTest                 1b46781eec  2026-12-01  Week 7, added with /add-week-no-checklist 7
+logic:edgeOnPathsBrute                003d477b92  2026-12-01  Week 7, added with /add-week-no-checklist 7
+logic:edgeOnSomeTest                  621325c52b  2026-12-01  Week 7, added with /add-week-no-checklist 7
 logic:eulerStatus                     74fc412346  2026-11-24  Week 2, reviewed with the review pack
 logic:eulerTour                       a663b85c5f  2026-11-24  Week 2, reviewed with the review pack
 logic:evenDistances                   6ca6db9e8b  2026-11-25  Week 4, whole-week review with the review pack
 logic:evenGraph                       4e0525e472  2026-11-25  Week 4, whole-week review with the review pack
+logic:fewestCoins                     e4d26034f7  2026-12-01  Week 7, added with /add-week-no-checklist 7
 logic:findRootAlgorithm               b649061443  2026-11-25  Week 4, whole-week review with the review pack
 logic:floydWarshall                   9b8aab13ac  2026-11-25  Week 6, whole-week review with the review pack
+logic:gasFewest                       0636b49a26  2026-12-01  Week 7, added with /add-week-no-checklist 7
+logic:gasGreedy                       333dc68f99  2026-12-01  Week 7, added with /add-week-no-checklist 7
 logic:gasStationsDistances            b56a98bbcc  2026-11-25  Week 6, whole-week review with the review pack
 logic:gasStationsGraph                3d51401efd  2026-11-25  Week 6, whole-week review with the review pack
 logic:hamiltonianCycle                7878435e51  2026-11-24  Week 2, reviewed with the review pack
@@ -491,6 +566,7 @@ logic:happyInduction                  528b5abdc5  2026-11-30  Exam mid23, built,
 logic:isDeBruijn                      5adb2ab8e7  2026-11-24  Week 2, reviewed with the review pack
 logic:isHappy                         b2f4559d0c  2026-11-30  Exam mid23, built, content review with the review pack, and visual review
 logic:leafGap                         ce549f0e44  2026-11-27  Exam mid04, content review with the review pack
+logic:minVertexCover                  029844b67c  2026-12-01  Week 7, added with /add-week-no-checklist 7
 logic:mysteryRun                      f47a07ff14  2026-11-27  Exam mid05, built, content review with the review pack, and visual review
 logic:oneNegativeEdge                 dbea43ccd9  2026-11-25  Week 5, whole-week review with the review pack
 logic:pathByPi                        5e8df5dade  2026-11-25  Week 4, whole-week review with the review pack
@@ -508,6 +584,7 @@ logic:shiftWeights                    bc260dc0b2  2026-11-25  Week 5, whole-week
 logic:shortestPaths                   ca5bda779d  2026-11-25  Week 4, whole-week review with the review pack
 logic:spanningTrees                   795aac0a49  2026-11-25  Week 3, whole-week review with the review pack
 logic:sparseExample                   60fe205fd2  2026-11-30  Exam mid23, built, content review with the review pack, and visual review
+logic:supermarketGreedy               b78ea8a83e  2026-12-01  Week 7, added with /add-week-no-checklist 7
 logic:taxBrute                        b7ca8ab910  2026-11-25  Week 6, whole-week review with the review pack
 logic:taxDistances                    cff1f87bea  2026-11-25  Week 6, whole-week review with the review pack
 logic:taxGraph                        ac7e669911  2026-11-25  Week 6, whole-week review with the review pack
@@ -516,6 +593,8 @@ logic:taxedCost                       352a4f62dd  2026-11-25  Week 6, whole-week
 logic:topoOrder                       8a8fa05608  2026-11-25  Week 5, whole-week review with the review pack
 logic:topoOrders                      cb5af1678b  2026-11-27  Exam mid05, built, content review with the review pack, and visual review
 logic:treeStatus                      85f5d2ddd8  2026-11-25  Week 3, whole-week review with the review pack
+logic:treeVertexCover                 9a48f077bc  2026-12-01  Week 7, added with /add-week-no-checklist 7
+term:activity-selection               79cd25fc41  2026-12-01  Week 7, added with /add-week-no-checklist 7
 term:acyclic                          a3c0baf363  2026-11-25  Week 1, first review with the review pack
 term:adjacency-list                   02847e74e9  2026-11-25  Week 1, first review with the review pack
 term:adjacency-matrix                 626907516d  2026-11-25  Week 1, first review with the review pack
@@ -530,6 +609,7 @@ term:bfs                              481e816ad9  2026-11-25  Week 4, whole-week
 term:bfs-tree                         1763c18e80  2026-11-25  Week 4, whole-week review with the review pack
 term:big-o                            5425d77350  2026-11-25  Week 1, first review with the review pack
 term:bipartite                        f69a855929  2026-11-25  Week 1, first review with the review pack
+term:cashiers-algorithm               9fe977ff83  2026-12-01  Week 7, added with /add-week-no-checklist 7
 term:clique                           c2e908b7c4  2026-11-25  Week 1, first review with the review pack
 term:complete-bipartite               f8c0c310ff  2026-11-25  Week 1, first review with the review pack
 term:complexity-function              8e528d45ec  2026-11-25  Week 1, first review with the review pack
@@ -555,11 +635,14 @@ term:edge                             3488fcf62f  2026-11-25  Week 1, first revi
 term:end-vertex                       9bcfec2e66  2026-11-24  Week 2, reviewed with the review pack
 term:euler-cycle                      b7c4b6cdd7  2026-11-24  Week 2, reviewed with the review pack
 term:euler-path                       08393aa2a3  2026-11-24  Week 2, reviewed with the review pack
+term:exchange-argument                2c22132915  2026-12-01  Week 7, added with /add-week-no-checklist 7
 term:exhaustive-search                95a081ae3b  2026-11-24  Week 2, reviewed with the review pack
 term:fibonacci-heap                   31b6df0ba0  2026-11-25  Week 5, whole-week review with the review pack
 term:floyd-warshall                   94eadab24c  2026-11-27  Exam mid04, built and checked
 term:graph                            c531cc529f  2026-11-25  Week 1, first review with the review pack
 term:graph-replication                1b609a15e0  2026-11-27  Exam mid04, built and checked
+term:greedy-algorithm                 29da11b25a  2026-12-01  Week 7, added with /add-week-no-checklist 7
+term:greedy-choice-property           afd2ea8478  2026-12-01  Week 7, added with /add-week-no-checklist 7
 term:hamiltonian-cycle                5f6751df98  2026-11-24  Week 2, reviewed with the review pack
 term:hamiltonian-path                 eb3b445381  2026-11-24  Week 2, reviewed with the review pack
 term:handshaking                      02bd962419  2026-11-25  Week 1, first review with the review pack
@@ -613,6 +696,7 @@ term:tree-edge                        990cbf3b1b  2026-11-25  Week 3, whole-week
 term:underlying-graph                 50d1565405  2026-11-24  Week 2, reviewed with the review pack
 term:undirected-graph                 f2298f9bd9  2026-11-25  Week 1, first review with the review pack
 term:vertex                           cf88373274  2026-11-25  Week 1, first review with the review pack
+term:vertex-cover                     1587bf59b6  2026-12-01  Week 7, added with /add-week-no-checklist 7
 term:worst-case                       59045f4d0f  2026-11-25  Week 1, first review with the review pack
 ```
 <!-- fingerprints:end -->
@@ -620,6 +704,19 @@ term:worst-case                       59045f4d0f  2026-11-25  Week 1, first revi
 ## Settled decisions
 
 Decided in a review, with the reason. A reviewer should not raise these again.
+
+### Week 7
+- **⚠️ 7L24 "not worse than A":** should be "than B" (7R3 says B). Shown unchanged with the note.
+- **⚠️ 7R14 claim {v₁, …, v_{i−1}}:** should be {v₁, …, vᵢ}, as the step and the last line need. Shown unchanged with the note.
+- **⚠️ 7R22 "within u time units" against "of length u·r(v)":** at most against exactly. Shown unchanged with the note.
+- **⚠️ 7R27 names no edge e:** e = (A,B) is computed (in all 5 BFS trees with alphabetical lists, on the 5-cycle A-B-C-D-E-A), tagged added.
+- **⚠️ 7L32 S ← S ∪ {k} keeps repeats** ($2.89 takes three quarters): note, added.
+- **7L19 times** are read off the drawing (one unit = 1/80 of its width); activity 7 starts at 23 so it overlaps 3 as drawn. Greedy picks 1, 2, 4, 8; the slide's purple 1, 2, 6, 9 is another optimum.
+- **Added examples:** 7L12add (w(u,v) = 9, "neither"), the gas example 7R15add, the ant hill 7R18add/7R21add. Exercise 3 and 4 have no example on the slides.
+- **7L16's wavy paths** are single edges of weight 50, 50, 106.
+- **Which leaf Min-Tree-Vertex-Cover picks** is left open by 7R12; the animation takes the deepest (rightmost on ties), so its first pick is the leaf 7R11 marks.
+- **The fewest coins** in the coin exercise and animations are computed by dynamic programming, which week 7 does not teach (tagged added).
+- **The 3 NUM? of the pack** (3.5, 2.5, 29.5 on 7L27; $2.89 on 7L31) are printed on those slides.
 
 ### Week 4
 - **A click on the relaxTool graph while a relax step is animating is ignored.** The step's own message stays on screen; a vertex click otherwise gets "Click an edge, not a vertex".
@@ -718,6 +815,23 @@ Decided in a review, with the reason. A reviewer should not raise these again.
 - **No score table in the exam:** the intro gives each question's points from its header.
 
 ## Reviews
+
+### 2026-12-01: Week 7, added with /add-week-no-checklist 7
+- **Scope:** all 29 entries of week 7 (no checklist yet: coverage judged against the 65 slides), terms TERMS_W7, the 7L/7R graphs in Exercises.graphs, the new view js/greedy-view.js, js/algorithms/week7.js (spEdge, treeVC, Dijkstra preset g7R21), js/algorithms/greedy.js (activity, supermarket, cashier, jobs, gas), the week 7 exercises and the 7R24 branch of graphConditions, the week 7 logic in js/graph-logic.js, edge labels per frame (GraphView.setEdgeLabel, AlgoView `f.edgeLabels`), .cond-list and `tr.hot` moved from css/exam.css to css/style.css, tools/checks/week7.js. Pack: `node tools/review-pack.js 7` (0 NO SOURCE; the 3 NUM? are printed on 7L27 and 7L31). Reviewer P (prose) and Reviewer C (code).
+- **Consultation:** none needed: no finding of kind false, and P2–P4 and C1–C2 were confirmed against the PDF pages (Exercise 3 is 7R15–7R17, Exercise 4 is 7R18–7R23).
+- **Checked and found correct:** coverage of every slide, the ⚠️ notes, the added examples and their arithmetic (P); every code array against its PNG, every graph edge for edge, every eq naming a slide, every exercise and animation message including wrong moves, the logic comments (C). check-answers all passed; make-inventory clean; VisualCheck.run(7): 22 animation runs end, back/forward the same, 390px light and dark, nothing clipped; console clean on the main and midterm pages; a right and a wrong move in all 10 exercises; search finds the new terms; 120 term links resolve (weeks 1–7), hover cards show; the checklist panel shows the week 7 heading with no lines.
+- **Skipped slides:** 7R1 (title). 7L1 (title + reading) is cited in w7-greedy.
+- **Not testable from the page:** smooth motion.
+
+| # | Kind | Finding | Decision |
+|---|---|---|---|
+| P1 | invented | w7-r-structure: "the structure taught in the lecture" cited only 7R3, 7R4 | Fixed: also cites 7L24, 7L25 |
+| P2 | minor | Exercise 3 (gas) cited 7R16–7R18, one slide late | Fixed: 7R15–7R17 |
+| P3 | minor | Exercise 4 (ant hill) cited 7R19–7R21 for definition, question, idea | Fixed: 7R18, 7R19, 7R20 |
+| P4 | minor | The slide strips of the two entries had the same shift | Fixed: 7R15–7R17 and 7R18–7R23 |
+| P5 | minor | w7-review "taught in Week 6" had no citation | Fixed: cites 7L2–7L5 (7L4, 7L5 repeat 6L22, 6L23) |
+| C1 | minor | buildGas section cited 7R17 | Fixed: 7R16 |
+| C2 | minor | check label "7R18 … fewest stops" | Fixed: 7R17 (keys 7R16add/7R19add renamed 7R15add/7R18add) |
 
 ### 2026-11-30: Exam mid22, built, content review with the review pack, and visual review
 - **Scope:** the new page past-exams/mid22/ (13 entries: 3 open in Q1, 2.1–2.4 and 2.5b open, 2.5a כן/לא, Q3 open, 4.1–4.3 choice) against the 7 pages of Exams/MidTermExams/mid22sol.pdf; the 2022E graphs and the new widgets piTie, removeForTopo, eulerAddDirected, negFromSource, sinkhole, deBruijnStrong in js/exercises.js; graphConditions (cases 2211, 2212), bfTable/bfOrder (data-source, data-official) and fwFirstDrop (data-graphs, `pair`; mid23 unchanged); bfsAllRunTrees, bfsLeafCounts, hamiltonianPathFrom, eulerPathFrom, eulerSurplus, stronglyConnected, sinkholeGraph, sinkholeByCopies, sinkholeBrute in js/graph-logic.js; past-exams/index.html; tools/checks/exam-mid22.js. Pack: `node tools/review-pack.js exam mid22` (flags cleared: the 6 NUM? are question numbers). Reviewer P (prose) and Reviewer C (code).

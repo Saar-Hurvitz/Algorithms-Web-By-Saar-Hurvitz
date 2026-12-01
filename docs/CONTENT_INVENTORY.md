@@ -361,3 +361,50 @@ Outside the checklist: the negative-weights discussion of the lecture (5L43–5L
 
 
 No checklist yet; connect it with /connect-checklist 6. Slides 6L1, 6L34–6L36 and 6R1 (titles, "Quiz Time", the quiz and midterm dates) have no content. 6L14–6L16, 6L37, 6L39 and 6L49 repeat 6L17–6L19, 6L38, 6L40 and 6L48 in Hebrew. 6L6–6L8 repeat 5L43–5L45. The table of 6L10 is empty on the slide: its run is computed. The graphs with a negative cycle, and the n = 5 and n = 11 examples of Exercises 1 and 2, are added.
+
+## Week 7: Every or Some Shortest Path, Greedy Algorithms
+
+### Part A: Lecture 7
+
+| # | Entry | Slides | Type | Checklist |
+|---|---|---|---|---|
+| 193 | Review of Lecture 6: negative cycles, all pairs, Floyd-Warshall | 7L2 7L3 7L4 7L5 | recap |  |
+| 194 | Review: techniques for "suggest an algorithm", and solutions based on copies of the graph | 7L6 7L7 7L8 7L9 7L10 | recap |  |
+| 195 | Technique #3: is the edge (u,v) on every shortest path, or on some? | 7L11 7L12 |  |  |
+| 196 | Is (u,v) on every s-t shortest path? Run Bellman-Ford twice | 7L13 | algorithm |  |
+| 197 | Is (u,v) on some s-t shortest path? d(s,u) + w(u,v) + d(v,t) | 7L14 7L15 7L16 | algorithm |  |
+| 198 | Every, some or neither? | 7L12 7L16 | exercise |  |
+| 199 | Greedy algorithms | 7L1 7L17 |  |  |
+| 200 | The activity-selection problem | 7L18 7L19 |  |  |
+| 201 | The greedy-choice property: a₁ is in some optimal solution | 7L20 |  |  |
+| 202 | Activity selection: the greedy algorithm | 7L21 | algorithm |  |
+| 203 | Pick the activities greedily | 7L19 7L21 | exercise |  |
+| 204 | Optimality of the greedy algorithm: induction on k | 7L22 7L23 |  |  |
+| 205 | A general structure of a greedy algorithm and proof | 7L24 7L25 |  |  |
+| 206 | Supermarket sale | 7L26 7L27 7L28 7L29 7L30 | algorithm |  |
+| 207 | Pair the products | 7L27 | exercise |  |
+| 208 | Coin changing: the cashier's algorithm | 7L31 7L32 | algorithm |  |
+| 209 | When greedy fails: postal stamps and {7, 8, 9} | 7L33 |  |  |
+| 210 | Greedy against the fewest coins | 7L31 7L33 | exercise |  |
+| 211 | Greedy is optimal for US coins | 7L34 7L35 7L36 |  |  |
+
+### Part B: Recitation 7
+
+| # | Entry | Slides | Type | Checklist |
+|---|---|---|---|---|
+| 212 | The general structure of a greedy algorithm and proof | 7R2 7R3 7R4 | recap |  |
+| 213 | Exercise 1: job assignment, shortest job first | 7R5 7R6 7R7 7R8 | algorithm |  |
+| 214 | Order the jobs | 7R6 | exercise |  |
+| 215 | Exercise 2: a vertex cover of minimal size in a tree | 7R9 7R10 7R11 7R12 7R13 7R14 7R15 | algorithm |  |
+| 216 | Find a vertex cover | 7R9 7R10 | exercise |  |
+| 217 | Exercise 3: filling gas | 7R15 7R16 7R17 | algorithm |  |
+| 218 | Exercise 4: ant hill | 7R18 7R19 7R20 7R21 7R22 7R23 | algorithm |  |
+| 219 | Exercise 5A: complete the drawing | 7R24 7R25 | exercise |  |
+| 220 | Exercise 5B: an edge in every BFS tree, on an odd cycle | 7R26 7R27 | exercise |  |
+| 221 | Exercise 5C: the same BFS and DFS tree means G is a tree | 7R28 7R29 | exercise |  |
+
+### Week 7 checklist
+
+
+
+No checklist yet; connect it with /connect-checklist 7. Slide 7R1 (title) has no content; 7L1 is the title with the reading. 7L2–7L5 review Lecture 6. 7L6 repeats 7L7 in Hebrew; 7L7, 7L8 and 7L10 repeat 6L38, 6L44 and 6L47, and 7L9 is 6L45 without its example. The times of 7L19 are read off the drawing. The graph of 7L12 with w(u,v) = 9, the gas example of Exercise 3, the ant hill of Exercise 4 and the edge e of Exercise 5B are added.

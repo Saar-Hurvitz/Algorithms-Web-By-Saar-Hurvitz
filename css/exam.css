@@ -98,7 +98,6 @@
 .exam-table { width: auto; margin: .4rem 0; direction: ltr; }
 .exam-table th[dir="rtl"] { text-align: right; font-weight: 400; color: var(--ink); }
 .exam-table td { text-align: center; min-width: 2.4rem; }
-.relax-table tr.hot td { background: var(--pen-wash); font-weight: 700; }
 .ex-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
 .seq-chip.db-0 { background: var(--pen-wash); }
 .seq-chip.db-1 { background: var(--caution-wash); }
@@ -114,11 +113,7 @@
 .mini-tree text { font-size: 12px; text-anchor: middle; fill: var(--ink); font-family: var(--font-ui); }
 .mini-tree circle.one + text { fill: var(--paper); font-weight: 700; }
 
-/* 2023/24 midterm: the conditions of question 1, the bars of 2.3, the δᵏ(7,13) row of 2.4 */
-.cond-list { list-style: none; padding: 0; margin: .3rem 0; font-family: var(--font-ui); font-size: .92rem; }
-.cond-list li { padding: .15rem 0; }
-.cond-list li.ok { color: var(--intuition); }
-.cond-list li.bad { color: var(--crucial); }
+/* 2023/24 midterm: the bars of 2.3 (the conditions list is in style.css), the δᵏ(7,13) row of 2.4 */
 .bar-rows { display: grid; grid-template-columns: minmax(0, max-content) minmax(60px, 1fr) max-content; gap: .3rem .6rem; align-items: center; font-family: var(--font-ui); font-size: .9rem; margin: .6rem 0; }
 .bar-rows .bar { height: .8rem; border-radius: 3px; background: var(--pen); transform-origin: left; }
 .bar-rows .bar.matrix { background: var(--crucial); }

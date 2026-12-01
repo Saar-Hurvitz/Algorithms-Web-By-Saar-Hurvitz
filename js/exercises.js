@@ -433,6 +433,49 @@ window.Exercises = (function () {
       { title: 'Exercise 3: G′ of the slide 36 graph (slides 38–39)', start: 's0', labels: named(tx, sup) });
   })();
 
+  /* Week 7. 7L12, 7L16, 7R9, 7R10, 7R24, 7R27 and 7R29 are drawn on the slides. The slides name
+     only s, u, v, a, b, t (7L12), s, u, v, w, t (7L16), A–E (7R24, 7R27) and s, v, a, b, c, d (7R29):
+     the letters of 7R9 and 7R10 are added. Keys ending in "add" are added examples (their titles say so).
+     7L16 draws s~u, v~t and s~t as wavy paths of weight 50, 50 and 106: here each is one edge. */
+  Object.assign(G, {
+    '7L12a': { title: 'Example 1: (u,v) is on every SP (slide 12)', directed: true, start: 's', target: 't', uv: ['u', 'v'], nodes: nodes('s,40,145 u,150,145 v,260,145 b,370,55 a,370,235 t,470,145'),
+      edges: pairs(['s>u', 'u>v', 'v>b', 'v>a', 'b>t', 'a>t']), weights: [1, 4, 8, 3, 1, 6] },
+    '7L12b': { title: 'Example 2: (u,v) is on some SP (slide 12)', directed: true, start: 's', target: 't', uv: ['u', 'v'], nodes: nodes('s,40,145 u,170,145 v,330,55 a,330,235 t,460,145'),
+      edges: pairs(['s>u', 'u>v', 'u>a', 'v>t', 'a>t']), weights: [4, 8, 3, 1, 6] },
+    '7L12add': { title: 'Added: example 2 with w(u,v) = 9', directed: true, start: 's', target: 't', uv: ['u', 'v'], nodes: nodes('s,40,145 u,170,145 v,330,55 a,330,235 t,460,145'),
+      edges: pairs(['s>u', 'u>v', 'u>a', 'v>t', 'a>t']), weights: [4, 9, 3, 1, 6] },
+    '7L16': { title: 'A zero-weight cycle through (u,v) (slide 16)', directed: true, start: 's', target: 't', uv: ['u', 'v'], nodes: nodes('s,40,60 u,180,60 v,320,60 w,250,165 t,460,60'),
+      edges: pairs(['s>u', 'u>v', 'v>w', 'w>u', 'v>t', 's>t']), weights: [50, 6, -8, 2, 50, 106], bends: { 's>t': 150 } },
+    /* 7L19: times read off the drawing (one unit is 1/80 of its width); f₁ ≤ f₂ ≤ … ≤ f₉ as the slide assumes.
+       `row` = the line the slide draws each activity on, from the top. */
+    '7L19': { title: 'The activities of slide 19', acts: [
+      { id: 1, s: 0, f: 10, row: 3 }, { id: 2, s: 13, f: 18, row: 2 }, { id: 3, s: 3, f: 24, row: 0 }, { id: 4, s: 25, f: 33, row: 2 }, { id: 5, s: 6, f: 40, row: 1 },
+      { id: 6, s: 31, f: 51, row: 0 }, { id: 7, s: 23, f: 56, row: 3 }, { id: 8, s: 48, f: 68, row: 1 }, { id: 9, s: 60, f: 80, row: 2 }], purple: [1, 2, 6, 9] },
+    '7L27': { title: 'p₁ = 7, p₂ = 15, p₃ = 5, p₄ = 10 (slide 27)', prices: [7, 15, 5, 10] },
+    '7L31': { title: 'US coins: 1, 5, 10, 25, 100 (slide 31)', coins: [1, 5, 10, 25, 100] },
+    '7L33': { title: 'US postal stamps (slide 33)', coins: [1, 10, 21, 34, 70, 100, 350, 1225, 1500] },
+    '7L33b': { title: 'C = {7, 8, 9} (slide 33)', coins: [7, 8, 9] },
+    '7R6': { title: 'Three jobs: t = 1, 2, 3 (slide 6)', jobs: [{ id: 'a₂', t: 2 }, { id: 'a₃', t: 3 }, { id: 'a₁', t: 1 }] },
+    '7R15add': { title: 'Added: 8 stations, m = 10, destination at 33', d: [3, 7, 9, 14, 17, 22, 25, 29], D: 33, m: 10 },
+    '7R9a': { title: 'Left graph (slide 9)', directed: false, nodes: nodes('b,330,35 a,180,110 c,330,140 d,60,170 e,180,250 f,330,250'),
+      edges: pairs(['a-b', 'a-c', 'a-d', 'a-e', 'a-f', 'd-e']), cover: ['a', 'd', 'c'], min: ['a', 'e'] },
+    '7R9b': { title: 'Right graph (slide 9)', directed: false, nodes: nodes('a,60,150 b,180,55 c,330,55 d,450,55 e,180,245 f,330,245'),
+      edges: pairs(['a-b', 'a-e', 'b-e', 'b-c', 'c-d', 'c-f', 'e-f']), cover: ['a', 'e', 'c', 'd'], min: ['b', 'c', 'e'] },
+    '7R10': { title: 'The tree of slide 10', directed: false, nodes: nodes('r,250,35 a,140,105 b,360,105 c,70,190 d,210,190 g,430,190 e,150,265 f,270,265'),
+      edges: pairs(['r-a', 'r-b', 'a-c', 'a-d', 'd-e', 'd-f', 'b-g']) },
+    '7R25': { title: 'The answer to 5A (slide 25)', directed: false, nodes: nodes('A,60,150 B,208,30 C,371,75 D,374,202 E,216,264'), edges: pairs(['A-B', 'B-C', 'C-D', 'A-E']) },
+    '7R27': { title: 'The graph of 5B (slide 27)', directed: false, nodes: nodes('A,60,150 B,208,30 C,371,75 D,374,202 E,216,264'), edges: pairs(['A-B', 'B-C', 'C-D', 'A-D', 'A-E', 'E-D']), e: ['A', 'B'] },
+    '7R29': { title: 'The graph of 5C (slide 29)', directed: false, start: 's', nodes: nodes('s,60,30 v,210,106 d,381,121 a,122,199 c,420,214 b,292,264'), edges: pairs(['s-v', 'v-d', 'd-c', 'c-b', 'b-a', 'a-v']) },
+    '7R18add': { title: 'Added: an ant hill G, t = the seed', directed: true, start: 't', nodes: nodes('d,80,55 c,200,145 a,330,55 t,460,145 e,80,235 b,330,235'),
+      edges: pairs(['a>t', 'b>t', 'a>b', 'c>a', 'c>b', 'd>c', 'e>d', 'e>b']), weights: [6, 4, 1, 2, 5, 3, 2, 12], ants: { a: 1, c: 3, e: 2 } },
+  });
+  /* 7R21: G′ reverses every edge of the ant hill, same weights (built by GraphLogic) */
+  (function () {
+    const g = G['7R18add'];
+    const rev = L.reverseGraph(g.edges.map(([a, b], i) => [a, b, g.weights[i]]));
+    G['7R21add'] = { title: 'Added: G′, every edge reversed (slide 21)', directed: true, start: 't', nodes: g.nodes, edges: rev.map(([a, b]) => [a, b]), weights: rev.map(e => e[2]), ants: g.ants };
+  })();
+
   /* Exercises 1 and 7: the tree DFS produced, and the candidates the slide offers.
      Each tree is drawn with the slide's layout. Which candidates are possible is computed. */
   const treeQuestions = {
@@ -3954,6 +3997,8 @@ window.Exercises = (function () {
       /* 2022/23 (mid22) */
       2211: { directed: false, official: '2022E11', title: 'build a graph where every BFS(b) tree has three leaves, with an Euler path from b and no Hamiltonian path from b' },
       2212: { directed: false, official: '2022E12', title: 'build a graph with 5 edges, out-degree(a) = 2 in every DFS(a) and out-degree(b) = 2 in every DFS(b)' },
+      /* Recitation 7, exercise 5A */
+      '7R24': { directed: false, official: '7R25', title: 'complete the drawing: out_deg(D) = 1 in every DFS(D), an Euler path that is not a cycle, label(D) = 3 in every BFS(A)' },
     }[q];
     const base = G[cfg.official || cfg.example], V = idsOf(base);
     host.innerHTML = `<div class="ex"><p class="ex-title">Try it: ${cfg.title}</p>
@@ -3973,6 +4018,14 @@ window.Exercises = (function () {
           [connected && counts.length === 1 && counts[0] === 3, !connected ? 'BFS(b) does not reach every vertex' : counts.length === 1 ? `every BFS(b) tree has ${counts[0]} ${counts[0] === 1 ? 'leaf' : 'leaves'} (all runs)` : `BFS(b) trees have ${counts.join(' or ')} leaves, depending on the run`],
           [eu, eu ? (odd.length ? `an Euler path from b: the odd vertices are ${odd.join(' and ')}` : 'an Euler path from b: every degree is even (an Euler cycle)') : !es.length ? 'no Euler path: no edges yet' : `no Euler path from b: ${!es.some(e => e.includes('b')) ? 'b has no edges' : L.eulerStatus(V, es, false).kind === 'none' ? (L.connectedExceptIsolated(V, es) ? `${odd.length} odd vertices` : 'the edges are not connected') : `the odd vertices are ${odd.join(' and ')}, not b`}`],
           [!ham, ham ? `a Hamiltonian path from b: ${ham.join(' – ')}` : 'no Hamiltonian path from b (exhaustive search)']] };
+      }
+      if (q === '7R24') {
+        const connected = L.components(V, es, false).length === 1, kids = es.some(e => e.includes('D')) ? L.dfsRootChildCounts(V, es, 'D') : [0];
+        const st = L.eulerStatus(V, es, false), lab = L.bfsLayers(V, es, 'A').label.D;
+        return { ham: null, rows: [[connected, connected ? 'undirected and connected: DFS and BFS reach every vertex' : 'not connected: a run would not span every vertex'],
+          [kids.length === 1 && kids[0] === 1, kids.length === 1 ? `out_deg(D) = ${kids[0]} in every run of DFS(D)` : `out_deg(D) is ${kids.join(' or ')}, depending on the run of DFS(D)`],
+          [st.kind === 'path' && es.length > 0, !es.length ? 'no Euler path: no edges yet' : st.kind === 'path' ? `an Euler path that is not a cycle: the odd vertices are ${st.odd.join(' and ')}` : st.kind === 'cycle' ? 'an Euler cycle: every degree is even' : `no Euler path: ${st.connected ? `${st.odd.length} odd vertices` : 'the edges are not connected'}`],
+          [lab === 3, lab == null ? 'BFS(A) does not reach D: no label(D)' : `label(D) = ${lab} in every BFS(A) (labels are distances, the same in every run)`]] };
       }
       if (q === '2212') {
         const kids = r => (es.some(e => e.includes(r)) ? L.dfsRootChildCounts(V, es, r) : [0]), ca = kids('a'), cb = kids('b');
@@ -4526,6 +4579,392 @@ window.Exercises = (function () {
     load(keys[0]);
   }
 
+  /* ======================================================================
+     Week 7
+     ====================================================================== */
+  const subN = n => String(n).split('').map(c => '₀₁₂₃₄₅₆₇₈₉'[c]).join('');
+  const wedgesOfKey = k => wedgesOf(G[k]);
+
+  /* 7L12/7L16: is (u,v) on every shortest path, on some, or on none? */
+  function spEveryOrSome(host) {
+    const keys = ['7L12a', '7L12b', '7L12add', '7L16'];
+    host.innerHTML = `<div class="ex"><p class="ex-title">Try it: every, some or neither?</p>
+      <p class="ex-hint">The edge (u,v) is drawn in red. Answer both questions; the tests of 7L13 and 7L15 then run on the graph, and every shortest path from s to t lights up.</p>
+      <div class="ex-controls" data-c></div><div class="ex-controls" data-q></div><div class="ex-graph"></div><div class="ex-msg" aria-live="polite"></div></div>`;
+    const c = host.querySelector('[data-c]'), qbox = host.querySelector('[data-q]'), box = host.querySelector('.ex-graph'), msg = host.querySelector('.ex-msg');
+    let key = keys[0], gv, stop = () => {}, answers = {};
+    function draw() {
+      stop(); answers = {};
+      const g = G[key];
+      gv = gvWeighted(box, g, { badges: true });
+      gv.setEdgeState(`e${eIndex(g, ...g.uv)}`, 'blocked');
+      gv.setNodeState(g.start, 'c1'); gv.setNodeState(g.target, 'c2');
+      qbox.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', 'false'));
+      say(msg, `${g.title}. Is (u,v) on every shortest path from s to t? On some?`);
+    }
+    function answer(q, yes, btn) {
+      const g = G[key], ids = idsOf(g), all = wedgesOfKey(key), [u, v] = g.uv;
+      const truth = L.edgeOnPathsBrute(ids, all, g.start, g.target, u, v)[q];
+      const e = L.edgeOnEveryTest(ids, all, g.start, g.target, u, v), s = L.edgeOnSomeTest(ids, all, g.start, g.target, u, v);
+      btn.parentElement.querySelectorAll(`button[data-q="${q}"]`).forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      stop();
+      gv.setEdgeState(`e${eIndex(g, u, v)}`, 'blocked');
+      g.edges.forEach((_, i) => { if (i !== eIndex(g, u, v)) gv.setEdgeState(`e${i}`, ''); });
+      const paths = L.allShortestPathsST(ids, all, g.start, g.target);
+      const sp = L.shortestPaths(ids, all, g.start);
+      ids.forEach(x => gv.setBadge(x, fmtD(sp.d[x])));
+      stop = seq(paths.map(p => () => playEdges(gv, edgesAlong(g, p), 'out')), 700);
+      const why = q === 'every'
+        ? `7L13: d(s,t) = ${e.d}; with w(u,v) raised by 1, d′(s,t) = ${e.d2}, ${e.every ? `which is larger: every shortest path uses (u,v)` : `the same: a shortest path avoids (u,v)`}.`
+        : `7L15: d(s,u) + w(u,v) + d(v,t) = ${s.dsu} + ${s.w} + ${s.dvt} = ${s.through}, ${s.some ? '=' : '>'} d(s,t) = ${s.dst}.`;
+      const list = `The shortest paths, lit up: ${paths.map(p => p.join('→')).join(' and ')}.`;
+      answers[q] = yes === truth;
+      if (yes === truth) { pop(btn); say(msg, `Right: ${q === 'every' ? (truth ? 'on every' : 'not on every') : (truth ? 'on some' : 'on none')} shortest path. ${why} ${list}`, 'ok'); }
+      else { shake(btn); say(msg, `Not quite: (u,v) is ${q === 'every' ? (truth ? '' : 'not ') + 'on every' : (truth ? 'on some' : 'on no')} shortest path. ${why} ${list}`, 'fail'); }
+    }
+    qbox.innerHTML = `<span class="ex-q">On every SP?</span> <button type="button" class="ex-btn" data-q="every" data-yes="1" aria-pressed="false">Yes</button><button type="button" class="ex-btn" data-q="every" data-yes="0" aria-pressed="false">No</button>
+      <span class="ex-q">On some SP?</span> <button type="button" class="ex-btn" data-q="some" data-yes="1" aria-pressed="false">Yes</button><button type="button" class="ex-btn" data-q="some" data-yes="0" aria-pressed="false">No</button>`;
+    qbox.addEventListener('click', ev => { const b = ev.target.closest('button[data-q]'); if (b) answer(b.dataset.q, b.dataset.yes === '1', b); });
+    c.append(presetSelect(keys, k => { key = k; draw(); }));
+    draw();
+  }
+
+  /* A row-per-item timeline used by the week 7 exercises (same look as GreedyView) */
+  const stage7 = (box, height) => { box.className = 'gv7-stage'; box.style.height = `${height}px`; box.innerHTML = ''; return box; };
+  const item7 = (stage, cls, x, y, w, text, sub, tag = 'div') => {
+    const d = document.createElement(tag);
+    if (tag === 'button') d.type = 'button';
+    d.className = `gv7-item ${cls}`;
+    d.style.left = `${x / 10}%`; d.style.top = `${y}px`; if (w != null) d.style.width = `${w / 10}%`;
+    d.innerHTML = `<span class="t"></span><span class="s"></span>`;
+    d.querySelector('.t').textContent = text; d.querySelector('.s').textContent = sub || '';
+    stage.appendChild(d);
+    return d;
+  };
+
+  /* 7L19/7L21: pick the activities in the order the greedy algorithm picks them */
+  function activityPick(host) {
+    const g = G['7L19'], acts = g.acts, T = Math.max(...acts.map(a => a.f)), X = t => 40 + t * (920 / T);
+    const run = L.activityGreedy(acts), best = L.activityBest(acts);
+    host.innerHTML = `<div class="ex"><p class="ex-title">Try it: you are the greedy algorithm</p>
+      <p class="ex-hint">The activities of 7L19, sorted by finish time (one per line). Click the activities greedy selects, in the order it selects them.</p>
+      <div class="ex-controls" data-c></div><div data-stage></div><div class="ex-msg" aria-live="polite"></div></div>`;
+    const c = host.querySelector('[data-c]'), box = host.querySelector('[data-stage]'), msg = host.querySelector('.ex-msg');
+    let chosen = [], els = {}, mark;
+    function draw() {
+      chosen = []; els = {};
+      const st = stage7(box, 290);
+      const ax = document.createElement('div'); ax.className = 'gv7-axis'; ax.style.top = '262px';
+      ax.innerHTML = Array.from({ length: T / 10 + 1 }, (_, i) => `<span class="gv7-tick" style="left:${X(i * 10) / 10}%">${i * 10}</span>`).join('');
+      st.appendChild(ax);
+      run.sorted.forEach((id, k) => {
+        const a = acts.find(x => x.id === id);
+        const b = item7(st, 'gv7-bar', X(a.s), 14 + k * 27, X(a.f) - X(a.s), `a${subN(id)}`, `[${a.s}, ${a.f}]`, 'button');
+        b.style.height = '8px'; b.dataset.id = id; b.setAttribute('aria-label', `Activity ${id}, from ${a.s} to ${a.f}`);
+        els[id] = b;
+      });
+      mark = document.createElement('div'); mark.className = 'gv7-mark'; mark.hidden = true; mark.style.top = '0px'; mark.style.height = '262px';
+      mark.innerHTML = '<span class="t"></span>';
+      st.appendChild(mark);
+      say(msg, 'Which activity does greedy select first?');
+    }
+    box.addEventListener('click', ev => {
+      const b = ev.target.closest('button[data-id]');
+      if (!b) return;
+      const id = +b.dataset.id, a = acts.find(x => x.id === id), want = run.chosen[chosen.length];
+      if (want == null) { say(msg, `Greedy is done: it selected ${run.chosen.map(x => `a${subN(x)}`).join(', ')}. Press Restart to try again.`, 'ok'); return; }
+      const last = chosen.length ? acts.find(x => x.id === chosen[chosen.length - 1]).f : -Infinity;
+      if (id === want) {
+        chosen.push(id); b.dataset.state = 'pick'; pop(b);
+        /* everything greedy skipped on the way is greyed out */
+        run.steps.slice(0, run.steps.findIndex(s => s.id === id)).forEach(s => { if (!s.take) els[s.id].dataset.state = 'rej'; });
+        mark.hidden = false; mark.style.left = `${X(a.f) / 10}%`; mark.querySelector('.t').textContent = `finish ${a.f}`;
+        const done = chosen.length === run.chosen.length;
+        if (done) run.steps.forEach(s => { if (!s.take) els[s.id].dataset.state = 'rej'; });
+        say(msg, `Right: a${subN(id)} ${chosen.length === 1 ? 'finishes first' : `is the first activity in the sorted list that starts (at ${a.s}) after ${last}`}. ${done
+          ? `Done: ${chosen.length} activities, and no set without conflicts is larger (${best.size}, trying every subset).` : `The next one must start after ${a.f}.`}`, 'ok');
+        return;
+      }
+      shake(b);
+      if (chosen.includes(id)) { say(msg, `a${subN(id)} is already selected.`, 'fail'); return; }
+      const w = acts.find(x => x.id === want);
+      if (a.s < last) say(msg, `a${subN(id)} starts at ${a.s}, before the last selected activity finishes (${last}): it conflicts.`, 'fail');
+      else if (run.sorted.indexOf(id) < run.sorted.indexOf(want)) say(msg, `a${subN(id)} was passed over already: greedy goes down the sorted list once.`, 'fail');
+      else say(msg, `a${subN(id)} would fit, but a${subN(want)} finishes earlier (at ${w.f}, against ${a.f})${chosen.length ? ` and also starts after ${last}` : ''}: greedy takes the earliest finish.`, 'fail');
+    });
+    c.append(makeBtn('Restart', null, draw));
+    draw();
+  }
+
+  /* 7L27: pair the four products yourself */
+  function supermarketPair(host) {
+    const prices = G['7L27'].prices, all = L.allPairings(prices), best = Math.min(...all.map(p => p.total));
+    host.innerHTML = `<div class="ex"><p class="ex-title">Try it: pair the products</p>
+      <p class="ex-hint">Click two products to pay for them together: the cheaper one costs half. Can you reach the cheapest total?</p>
+      <div class="ex-controls" data-c></div><div data-stage></div><ul class="cond-list" data-all></ul><div class="ex-msg" aria-live="polite"></div></div>`;
+    const c = host.querySelector('[data-c]'), box = host.querySelector('[data-stage]'), msg = host.querySelector('.ex-msg'), list = host.querySelector('[data-all]');
+    let pairs = [], pick = null, els = [];
+    const place = () => {
+      prices.forEach((p, i) => {
+        const k = pairs.findIndex(q => q.includes(i));
+        const el = els[i];
+        if (k >= 0) { el.style.left = `${(60 + k * 470 + pairs[k].indexOf(i) * 130) / 10}%`; el.style.top = '130px'; el.dataset.state = pairs[k].indexOf(i) ? 'done' : 'pick'; }
+        else { el.style.left = `${(60 + i * 230) / 10}%`; el.style.top = '30px'; el.dataset.state = pick === i ? 'cur' : ''; }
+      });
+      box.querySelectorAll('.gv7-shade').forEach(s => s.remove());
+      pairs.forEach((q, k) => {
+        const [x, y] = q.map(i => prices[i]);
+        const s = item7(box, 'gv7-shade', 40 + k * 470, 112, 420, `pay ${Math.max(x, y)} + ${Math.min(x, y)}/2 = ${L.pairCost(x, y)}`, '');
+        s.style.height = '86px';
+      });
+    };
+    function reset() {
+      pairs = []; pick = null; stage7(box, 220);
+      els = prices.map((p, i) => { const b = item7(box, 'gv7-token', 0, 0, null, String(p), `p${subN(i + 1)}`, 'button'); b.dataset.i = i; return b; });
+      place();
+      list.innerHTML = '';
+      say(msg, 'Click a product, then the one to pair it with.');
+    }
+    box.addEventListener('click', ev => {
+      const b = ev.target.closest('button[data-i]');
+      if (!b) return;
+      const i = +b.dataset.i;
+      if (pairs.some(q => q.includes(i))) { shake(b); say(msg, `${prices[i]} is already paired. Press Restart to change the pairs.`, 'fail'); return; }
+      if (pick == null) { pick = i; place(); pop(b); say(msg, `${prices[i]} is picked. Click the product to pair it with.`); return; }
+      if (pick === i) { pick = null; place(); say(msg, 'Unpicked.'); return; }
+      const q = [pick, i]; pairs.push(q); pick = null; place();
+      const [x, y] = q.map(k => prices[k]);
+      if (pairs.length * 2 === prices.length) {
+        const total = pairs.reduce((s, r) => s + L.pairCost(prices[r[0]], prices[r[1]]), 0);
+        list.innerHTML = all.map(p => `<li class="${p.total === best ? 'ok' : 'bad'}">${p.total === best ? '✓' : '✗'} ${p.pairs.map(r => `(${r.join(', ')})`).join(', ')}: ${p.total}</li>`).join('');
+        say(msg, `(${x}, ${y}) costs ${L.pairCost(x, y)}. Total: ${total}. ${total === best ? `That is the cheapest of the ${all.length} pairings (listed): the two most expensive together, as greedy does.` : `The cheapest of the ${all.length} pairings (listed) costs ${best}: pair the two most expensive together, so that the second most expensive is the one at half price.`}`, total === best ? 'ok' : 'fail');
+      } else say(msg, `(${x}, ${y}) costs ${Math.max(x, y)} + ${Math.min(x, y)}/2 = ${L.pairCost(x, y)}. Now pair the rest.`);
+    });
+    c.append(makeBtn('Restart', null, reset), makeBtn('Show greedy\'s pairs', null, () => {
+      reset();
+      const order = prices.map((_, i) => i).sort((a, b) => prices[b] - prices[a]);
+      pairs = [[order[0], order[1]], [order[2], order[3]]]; place();
+      const gr = L.supermarketGreedy(prices);
+      say(msg, `Greedy sorts ${gr.sorted.join(', ')} and pairs neighbors: ${gr.pairs.map(p => `(${p.join(', ')})`).join(', ')}, total ${gr.total}.`, 'ok');
+    }));
+    reset();
+  }
+
+  /* 7L31-7L33: you are the cashier: take the largest coin that fits, and compare with the fewest coins */
+  function coinChange(host) {
+    const sets = { us: G['7L31'], postal: G['7L33'], c789: G['7L33b'] };
+    const presets = [['us', 34, '34¢, US coins (7L31)'], ['us', 289, '$2.89, US coins (7L31)'], ['postal', 140, '140¢, postal stamps (7L33)'], ['c789', 15, '15 with C = {7, 8, 9} (7L33)']];
+    host.innerHTML = `<div class="ex"><p class="ex-title">Try it: you are the cashier</p>
+      <p class="ex-hint">Click the coin the cashier's algorithm takes next (the largest one not higher than what is left). At the end, greedy is compared with the fewest coins possible.</p>
+      <div class="ex-controls" data-c></div><div data-stage></div><div class="ex-msg" aria-live="polite"></div></div>`;
+    const c = host.querySelector('[data-c]'), box = host.querySelector('[data-stage]'), msg = host.querySelector('.ex-msg');
+    let set, x0, x, taken, coins, unit;
+    const fmt = v => `${v}${unit}`;
+    function reset(k) {
+      const [s, amount] = presets[k];
+      set = sets[s]; coins = set.coins.slice().sort((a, b) => a - b); x0 = x = amount; taken = []; unit = s === 'c789' ? '' : '¢';
+      const st = stage7(box, 250), n = coins.length;
+      coins.forEach((cv, i) => { const b = item7(st, 'gv7-token', 50 + i * (900 / n), 18, null, fmt(cv), `c${subN(i + 1)}`, 'button'); b.dataset.c = cv; });
+      const bar = item7(st, 'gv7-shade', 50, 92, 900, `left to pay: ${fmt(x)}`, ''); bar.style.height = '30px'; bar.dataset.bar = '1';
+      say(msg, `Pay ${fmt(x0)}. Which coin first?`);
+    }
+    box.addEventListener('click', ev => {
+      const b = ev.target.closest('button[data-c]');
+      if (!b || x === 0) return;
+      const cv = +b.dataset.c, want = coins.filter(v => v <= x).pop();
+      if (want == null) return;
+      if (cv !== want) {
+        shake(b);
+        say(msg, cv > x ? `${fmt(cv)} is more than the ${fmt(x)} left.` : `${fmt(cv)} fits, but the cashier takes the largest coin that fits: ${fmt(want)}.`, 'fail');
+        return;
+      }
+      x -= cv; taken.push(cv);
+      const t = item7(box, 'gv7-token', 50 + ((taken.length - 1) % 10) * 90, 150 + Math.floor((taken.length - 1) / 10) * 50, null, fmt(cv), '');
+      t.dataset.state = 'pick';
+      flyFrom(t, b.getBoundingClientRect());
+      const bar = box.querySelector('[data-bar]');
+      bar.style.width = `${Math.max(4, 900 * x / x0) / 10}%`; bar.querySelector('.t').textContent = `left to pay: ${fmt(x)}`;
+      box.querySelectorAll('button[data-c]').forEach(e => { e.dataset.state = +e.dataset.c > x ? 'rej' : ''; });
+      const best = L.fewestCoins(coins, x0);
+      if (x === 0) {
+        const ok = taken.length === best.length;
+        say(msg, `Paid with ${taken.length} coins: ${taken.map(fmt).join(', ')}. ${ok ? `The fewest possible is also ${best.length} (computed): greedy is optimal here.` : `But ${best.length} would do: ${best.map(fmt).join(', ')} (computed). Greedy is not optimal for these denominations (7L33).`}`, ok ? 'ok' : 'fail');
+      } else if (coins[0] > x) {
+        say(msg, `Took ${fmt(cv)}. Now ${fmt(x)} is left and c₁ = ${fmt(coins[0])} > ${fmt(x)}: "no solution". ${best ? `Yet ${fmt(x0)} = ${best.map(fmt).join(' + ')} (computed): greedy may not even find a feasible solution (7L33).` : ''}`, 'fail');
+        x = 0;
+      } else say(msg, `Took ${fmt(cv)}: ${fmt(x)} left.`, 'ok');
+    });
+    const sel = document.createElement('label');
+    sel.className = 'algo-field';
+    sel.innerHTML = `Amount <select>${presets.map((p, i) => `<option value="${i}">${p[2]}</option>`).join('')}</select>`;
+    sel.querySelector('select').addEventListener('change', e => reset(+e.target.value));
+    c.append(sel, makeBtn('Restart', null, () => reset(+sel.querySelector('select').value)));
+    reset(0);
+  }
+
+  /* 7R6: choose the order of the jobs */
+  function jobOrder(host) {
+    const jobs = G['7R6'].jobs, total = jobs.reduce((s, j) => s + j.t, 0), X = t => 60 + t * (880 / total);
+    const orders = L.allOrders(jobs).map(o => ({ ids: o.map(j => j.id), ...L.completionTimes(o) })), best = Math.min(...orders.map(o => o.total));
+    host.innerHTML = `<div class="ex"><p class="ex-title">Try it: schedule the jobs</p>
+      <p class="ex-hint">Click the jobs in the order the processor runs them. Each one starts when the previous one completes.</p>
+      <div class="ex-controls" data-c></div><div class="ex-controls" data-pool></div><div data-stage></div><ul class="cond-list" data-all></ul><div class="ex-msg" aria-live="polite"></div></div>`;
+    const c = host.querySelector('[data-c]'), pool = host.querySelector('[data-pool]'), box = host.querySelector('[data-stage]'), msg = host.querySelector('.ex-msg'), list = host.querySelector('[data-all]');
+    let order = [];
+    function reset() {
+      order = [];
+      pool.innerHTML = jobs.map(j => `<button type="button" class="ex-btn" data-j="${j.id}">${j.id} (t = ${j.t})</button>`).join('');
+      const st = stage7(box, 150), ax = document.createElement('div');
+      ax.className = 'gv7-axis'; ax.style.top = '120px';
+      ax.innerHTML = Array.from({ length: total + 1 }, (_, i) => `<span class="gv7-tick" style="left:${X(i) / 10}%">${i}</span>`).join('');
+      st.appendChild(ax);
+      list.innerHTML = '';
+      say(msg, 'Which job runs first?');
+    }
+    pool.addEventListener('click', ev => {
+      const b = ev.target.closest('button[data-j]');
+      if (!b || b.disabled) return;
+      const j = jobs.find(x => x.id === b.dataset.j), start = order.reduce((s, x) => s + x.t, 0);
+      order.push(j); b.disabled = true;
+      const blk = item7(box, 'gv7-block', X(start), 30, X(start + j.t) - X(start), j.id, `C = ${start + j.t}`);
+      blk.style.height = '56px'; blk.dataset.state = 'pick';
+      flyFrom(blk, b.getBoundingClientRect());
+      const ct = L.completionTimes(order);
+      if (order.length < jobs.length) { say(msg, `${j.id} runs from ${start} to ${start + j.t}: C = ${start + j.t}. Sum so far: ${ct.C.join(' + ')} = ${ct.total}.`); return; }
+      const ok = ct.total === best;
+      list.innerHTML = orders.slice().sort((a, b2) => a.total - b2.total).map(o => `<li class="${o.total === best ? 'ok' : 'bad'}">${o.total === best ? '✓' : '·'} ${o.ids.join(', ')} → ${o.C.join(' + ')} = ${o.total}${o.ids.join() === order.map(x => x.id).join() ? ' (yours)' : ''}</li>`).join('');
+      say(msg, `ΣCᵢ = ${ct.C.join(' + ')} = ${ct.total}. ${ok ? 'The smallest of all 6 orders (listed): shortest job first.' : `The smallest of all 6 orders (listed) is ${best}: run the shortest job first, since its time is added into every later completion time.`}`, ok ? 'ok' : 'fail');
+    });
+    c.append(makeBtn('Restart', null, reset));
+    reset();
+  }
+
+  /* 7R9/7R10: choose a vertex cover */
+  function vertexCoverPick(host) {
+    const keys = ['7R9a', '7R9b', '7R10'];
+    host.innerHTML = `<div class="ex"><p class="ex-title">Try it: find a vertex cover of minimal size</p>
+      <p class="ex-hint">Click vertices to put them in S (or take them out). An edge with no end in S is red; a covered edge is thick.</p>
+      <div class="ex-controls" data-c></div><div class="ex-graph"></div><div class="ex-msg" aria-live="polite"></div></div>`;
+    const c = host.querySelector('[data-c]'), box = host.querySelector('.ex-graph'), msg = host.querySelector('.ex-msg');
+    let key = keys[0], S = [], gv;
+    function draw(note, kind) {
+      const g = G[key];
+      gv = gvOf(box, g);
+      const edgeId = i => `${g.edges[i][0]}>${g.edges[i][1]}`;
+      g.edges.forEach(([a, b], i) => gv.setEdgeState(edgeId(i), S.includes(a) || S.includes(b) ? 'out' : 'blocked'));
+      idsOf(g).forEach(v => gv.setNodeState(v, S.includes(v) ? 'c1' : ''));
+      if (note) say(msg, note, kind);
+    }
+    function judge() {
+      const g = G[key], open = g.edges.filter(([a, b]) => !S.includes(a) && !S.includes(b)), min = L.minVertexCover(idsOf(g), g.edges).size;
+      if (open.length) return [`S = {${S.join(', ')}} leaves ${open.length} ${open.length === 1 ? 'edge' : 'edges'} uncovered: ${open.map(e => `(${e.join(',')})`).join(', ')}.`, null];
+      return S.length === min ? [`S = {${S.join(', ')}} is a vertex cover of size ${S.length}, the minimal size (trying every subset).`, 'ok']
+        : [`S = {${S.join(', ')}} is a vertex cover, of size ${S.length}. The minimal size is ${min} (trying every subset).`, 'fail'];
+    }
+    box.addEventListener('click', ev => {
+      const n = ev.target.closest('.node');
+      if (!n) return;
+      const v = n.dataset.id, at = S.indexOf(v);
+      if (at >= 0) S.splice(at, 1); else S.push(v);
+      const [t, kind] = judge();
+      draw(`${at >= 0 ? 'Removed' : 'Added'} ${v}. ${t}`, kind);
+      pop(gv.nodeEl(v));
+    });
+    c.append(presetSelect(keys, k => { key = k; S = []; draw(`${G[k].title}: no vertex in S yet.`); }),
+      makeBtn('Show the slide\'s cover', null, () => {
+        const g = G[key];
+        if (!g.cover) { S = L.treeVertexCover(idsOf(g), g.edges).S; draw(`The cover Min-Tree-Vertex-Cover returns (7R12): {${S.join(', ')}}. ${judge()[0]}`, 'ok'); return; }
+        S = g.cover.slice(); draw(`The top drawing of 7R9: a vertex cover, but not of minimal size. ${judge()[0]}`, judge()[1]);
+      }),
+      makeBtn('Show a minimal one', null, () => {
+        const g = G[key];
+        S = (g.min || L.minVertexCover(idsOf(g), g.edges).covers[0]).slice();
+        draw(`${g.min ? 'The bottom drawing of 7R9. ' : ''}${judge()[0]}`, 'ok');
+      }), makeBtn('Clear', null, () => { S = []; draw('No vertex in S.'); }));
+    draw(`${G[key].title}: no vertex in S yet.`);
+  }
+
+  /* 7R26-7R27: BFS from every vertex: is e = (A,B) in every tree? */
+  function bfsEveryTree(host) {
+    const g = G['7R27'], V = idsOf(g), [ea, eb] = g.e, lists = Object.fromEntries(V.map(v => [v, []]));
+    g.edges.forEach(([a, b]) => { lists[a].push(b); lists[b].push(a); });
+    for (const v in lists) lists[v].sort();
+    host.innerHTML = `<div class="ex"><p class="ex-title">Try it: run BFS from every vertex</p>
+      <p class="ex-hint">The neighbor lists are in alphabetical order (added: the slide gives none). Pick the start vertex; the BFS tree grows edge by edge. Is (${ea},${eb}) in every tree?</p>
+      <div class="ex-controls" data-c></div><div class="ex-graph"></div><div class="ex-msg" aria-live="polite"></div></div>`;
+    const c = host.querySelector('[data-c]'), box = host.querySelector('.ex-graph'), msg = host.querySelector('.ex-msg');
+    let gv, stop = () => {};
+    const done = new Set();
+    function run(k) {
+      stop();
+      const s = V[k];
+      gv = gvOf(box, g, { badges: true });
+      const r = L.bfsRun(lists, s), has = r.tree.some(([a, b]) => [a, b].sort().join() === [ea, eb].sort().join());
+      done.add(s);
+      stop = seq(r.tree.map(([a, b]) => () => { const i = eIndex(g, a, b); gv.setEdgeState(`${g.edges[i][0]}>${g.edges[i][1]}`, [a, b].sort().join() === [ea, eb].sort().join() ? 'blocked' : 'out'); gv.setBadge(b, r.label[b]); pop(gv.nodeEl(b)); }), 380);
+      gv.setNodeState(s, 'c1'); gv.setBadge(s, 0);
+      say(msg, `BFS(${s}): tree edges ${r.tree.map(([a, b]) => `(${a},${b})`).join(', ')}. (${ea},${eb}) is ${has ? '' : 'not '}in it (red). ${done.size === V.length ? `All ${V.length} runs done: (${ea},${eb}) is in every tree. Now press "The odd cycle".` : `${V.length - done.size} start ${V.length - done.size === 1 ? 'vertex' : 'vertices'} to go.`}`, has ? 'ok' : 'fail');
+    }
+    c.append(segOf(V.map(v => `BFS(${v})`), run, 'Start vertex'), makeBtn('The odd cycle', null, () => {
+      stop();
+      gv = gvOf(box, g);
+      const cyc = ['A', 'B', 'C', 'D', 'E', 'A'];
+      stop = seq(cyc.slice(1).map((v, i) => () => { const k = eIndex(g, cyc[i], v); gv.setEdgeState(`${g.edges[k][0]}>${g.edges[k][1]}`, 'active'); }), 300);
+      say(msg, `A–B–C–D–E–A includes e = (${ea},${eb}) and has 5 edges, an odd number. So "in every cycle that includes e there is an even number of edges" is False, as 7R27 says. (The slide does not say which edge e is: (${ea},${eb}) is one that works.)`, 'ok');
+    }));
+    run(0);
+  }
+
+  /* 7R28-7R29: BFS(s) and DFS(s) on a graph with a cycle never give the same tree */
+  function bfsDfsSame(host) {
+    const base = G['7R29'];
+    host.innerHTML = `<div class="ex"><p class="ex-title">Try it: BFS(s) against DFS(s)</p>
+      <p class="ex-hint">Neighbor lists in alphabetical order (added). Run both and compare the trees; then remove an edge of the cycle and run them again.</p>
+      <div class="ex-controls" data-c></div><div class="ex-graph"></div><div class="ex-msg" aria-live="polite"></div></div>`;
+    const c = host.querySelector('[data-c]'), box = host.querySelector('.ex-graph'), msg = host.querySelector('.ex-msg');
+    let g = base, gv, stop = () => {};
+    const listsOf = gg => { const l = Object.fromEntries(idsOf(gg).map(v => [v, []])); gg.edges.forEach(([a, b]) => { l[a].push(b); l[b].push(a); }); for (const v in l) l[v].sort(); return l; };
+    const key = t => t.map(e => e.slice().sort().join('')).sort().join(' ');
+    function show(kind) {
+      stop();
+      gv = gvOf(box, g, { badges: true });
+      const lists = listsOf(g), r = kind === 'bfs' ? L.bfsRun(lists, 's') : L.dfsRun(lists, 's'), other = kind === 'bfs' ? L.dfsRun(lists, 's') : L.bfsRun(lists, 's');
+      const depth = treeDepth(r.tree, 's');
+      gv.setNodeState('s', 'c1');
+      stop = seq(r.tree.map(([a, b]) => () => { const i = eIndex(g, a, b); gv.setEdgeState(`${g.edges[i][0]}>${g.edges[i][1]}`, kind === 'bfs' ? 'out' : 'blocked'); gv.setBadge(b, depth[b]); pop(gv.nodeEl(b)); drawFrom(gv, g, i, a); }), 380);
+      const same = key(r.tree) === key(other.tree), all = L.allBfsTrees(idsOf(g), g.edges, 's').some(b => L.allDfsTrees(idsOf(g), g.edges, 's').some(d => L.sameTree(b, d)));
+      say(msg, `${kind === 'bfs' ? 'BFS' : 'DFS'}(s): ${r.tree.map(([a, b]) => `(${a},${b})`).join(', ')}; the badges are depths. ${same ? `The ${kind === 'bfs' ? 'DFS' : 'BFS'} tree is the same.` : `The ${kind === 'bfs' ? 'DFS' : 'BFS'} tree is different: ${other.tree.map(([a, b]) => `(${a},${b})`).join(', ')}.`} ${g === base
+        ? `${all ? '' : 'Over every neighbor order, no BFS(s) tree equals a DFS(s) tree (computed): '}v is the first cycle vertex reached, and DFS puts one of its cycle neighbors at least two levels below it, while BFS keeps every edge within one level.`
+        : 'Now G is a tree, so both runs give its only spanning tree.'}`, same === (g !== base) ? 'ok' : null);
+    }
+    c.append(makeBtn('Run BFS(s)', null, () => show('bfs')), makeBtn('Run DFS(s)', null, () => show('dfs')),
+      makeBtn('Remove (b,c)', null, () => { g = Object.assign({}, base, { edges: base.edges.filter(([a, b]) => [a, b].sort().join() !== 'b,c') }); stop(); gv = gvOf(box, g); say(msg, 'The edge (b,c) is gone: G is a tree now. Run BFS(s) and DFS(s) again.'); }),
+      makeBtn('Restore G', null, () => { g = base; stop(); gv = gvOf(box, g); say(msg, 'The graph of 7R29, with the cycle v–d–c–b–a–v.'); }));
+    gv = gvOf(box, g);
+    say(msg, 'The graph of 7R29, with the cycle v–d–c–b–a–v. Run BFS(s) and DFS(s).');
+  }
+
+  /* 7R22: which ant reaches the seed first? (the added example) */
+  function antRace(host) {
+    const g = G['7R18add'], r = g.ants, res = L.antHill(idsOf(g), wedgesOf(g), 't', r);
+    const ants = Object.keys(r), frac = v => (Number.isInteger(res.d[v] / r[v]) ? String(res.d[v] / r[v]) : `${res.d[v]}/${r[v]} ≈ ${(res.d[v] / r[v]).toFixed(2)}`);
+    host.innerHTML = `<div class="ex"><p class="ex-title">Try it: which ant arrives first?</p>
+      <p class="ex-hint">Ants start at ${ants.map(v => `${v} (speed r(${v}) = ${r[v]})`).join(', ')}. Pick the ant you think reaches t first; step 3 of 7R21 then runs on the d(t,v) that Dijkstra found in G′.</p>
+      <div class="ex-controls" data-c></div>
+      <table class="relax-table"><thead><tr><th>v ∈ A</th><th>d(t,v) in G′</th><th>r(v)</th><th>d(t,v)/r(v)</th></tr></thead><tbody>${ants.map(v => `<tr data-v="${v}"><td>${v}</td><td>?</td><td>${r[v]}</td><td>?</td></tr>`).join('')}</tbody></table>
+      <div class="ex-msg" aria-live="polite"></div></div>`;
+    const c = host.querySelector('[data-c]'), msg = host.querySelector('.ex-msg');
+    const reveal = () => host.querySelectorAll('tr[data-v]').forEach(tr => { const v = tr.dataset.v; tr.children[1].textContent = res.d[v]; tr.children[3].textContent = frac(v); tr.classList.toggle('hot', v === res.best); });
+    c.append(segOf(ants.map(v => `The ant from ${v}`), k => {
+      const v = ants[k], nearest = ants.reduce((b, x) => (res.d[x] < res.d[b] ? x : b));
+      reveal(); pop(host.querySelector(`tr[data-v="${v}"]`));
+      say(msg, v === res.best ? `Right: the ant from ${v} needs ${frac(v)} time units, the least. ${v !== nearest ? `It is not the nearest (that is ${nearest}, at ${res.d[nearest]}): speed matters.` : ''}`
+        : `No: the ant from ${v} needs ${frac(v)} time units, but the ant from ${res.best} needs only ${frac(res.best)}. ${res.best !== nearest ? `The nearest ant (${nearest}) is not the first: time = distance / speed.` : ''}`, v === res.best ? 'ok' : 'fail');
+    }, 'Ant'));
+    host.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    say(msg, 'Which ant arrives first?');
+  }
+
   const whichTreeEx1 = host => whichTree(host, 'ex1');
   const whichTreeEx7 = host => whichTree(host, 'ex7');
 
@@ -4537,5 +4976,6 @@ window.Exercises = (function () {
     graphFigure, dfsBfsLabels, eulerHam, treeOrigin, edgeBudget, deBruijnCount, treeCount,
     bipartiteSums, topoTree, cayleyDecode, bipLeaves, flipEdge, eulerBfsBuild, upgradePick,
     graphConditions, sparseBfs, fwFirstDrop, roundPaths, happyRoot,
-    piTie, removeForTopo, eulerAddDirected, negFromSource, sinkhole, deBruijnStrong };
+    piTie, removeForTopo, eulerAddDirected, negFromSource, sinkhole, deBruijnStrong,
+    spEveryOrSome, activityPick, supermarketPair, coinChange, jobOrder, vertexCoverPick, bfsEveryTree, bfsDfsSame, antRace };
 })();

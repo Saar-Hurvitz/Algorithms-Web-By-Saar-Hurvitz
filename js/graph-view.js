@@ -176,6 +176,8 @@
       setNodeState(id, state) { nodeEls[id].dataset.state = state || ''; },
       setEdgeState(id, state) { edgeEls[id].dataset.state = state || ''; },
       setBadge(id, value) { if (badgeEls[id] && badgeEls[id].textContent !== String(value)) badgeEls[id].textContent = value; },
+      /* An edge's weight label can change during a run (week 7: raise or lower w(u,v)) */
+      setEdgeLabel(id, text) { const t = edgeEls[id] && edgeEls[id].querySelector('.elabel'); if (t && t.textContent !== String(text)) t.textContent = text; },
       edgeIds: () => Object.keys(edgeEls),
     };
     api.setDirected(o.directed);

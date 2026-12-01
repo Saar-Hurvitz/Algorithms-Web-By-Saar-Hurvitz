@@ -1106,7 +1106,198 @@ window.GraphLogic = (function () {
     return { d, path };
   }
 
+  /* ---------------------------------------------------------------- Week 7 */
+
+  /* Every shortest path from s to t, as vertex lists (small graphs, no negative cycle) */
+  function allShortestPathsST(ids, wedges, s, t) {
+    const sp = shortestPaths(ids, wedges, s);
+    if (!sp || sp.d[t] === Infinity) return [];
+    const out = [];
+    (function go(v, walk, cost) {
+      if (v === t) { out.push(walk.slice()); return; }
+      /* only tight edges (d(a) + w = d(b)) lie on shortest paths; simple paths only */
+      wedges.forEach(([a, b, w]) => { if (a === v && !walk.includes(b) && cost + w === sp.d[b]) go(b, [...walk, b], cost + w); });
+    })(s, [s], 0);
+    return out;
+  }
+  const onPath = (walk, u, v) => walk.some((x, i) => x === u && walk[i + 1] === v);
+
+  /* 7L13: is (u,v) on every s-t shortest path? Bellman-Ford on G, then on G′ with w(u,v)
+     raised by `by`; the answer is d′(s,t) > d(s,t). */
+  function edgeOnEveryTest(ids, wedges, s, t, u, v, by = 1) {
+    const r1 = bellmanFordRun(ids, wedges, s);
+    const raised = wedges.map(e => (e[0] === u && e[1] === v ? [u, v, e[2] + by] : e));
+    const r2 = bellmanFordRun(ids, raised, s);
+    return { d: r1.d[t], d2: r2.d[t], every: r2.d[t] > r1.d[t], run1: r1, run2: r2, raised };
+  }
+  /* 7L15: is (u,v) on some s-t shortest path? Bellman-Ford from s and from v;
+     the answer is d(s,t) = d(s,u) + w(u,v) + d(v,t). */
+  function edgeOnSomeTest(ids, wedges, s, t, u, v) {
+    const fromS = bellmanFordRun(ids, wedges, s), fromV = bellmanFordRun(ids, wedges, v);
+    const w = wedges.find(e => e[0] === u && e[1] === v)[2];
+    const through = fromS.d[u] + w + fromV.d[t];
+    return { dst: fromS.d[t], dsu: fromS.d[u], w, dvt: fromV.d[t], through, some: through === fromS.d[t], runS: fromS, runV: fromV };
+  }
+  /* The same two questions answered by listing every shortest path (the check) */
+  function edgeOnPathsBrute(ids, wedges, s, t, u, v) {
+    const paths = allShortestPathsST(ids, wedges, s, t);
+    return { paths, every: paths.length > 0 && paths.every(p => onPath(p, u, v)), some: paths.some(p => onPath(p, u, v)) };
+  }
+  /* 7L16's remark: lower w(u,v) by `by` and run Bellman-Ford with the check of 6L13 */
+  function edgeDecreaseTest(ids, wedges, s, t, u, v, by = 1) {
+    const lowered = wedges.map(e => (e[0] === u && e[1] === v ? [u, v, e[2] - by] : e));
+    const before = bellmanFordRun(ids, wedges, s).d[t], det = bellmanFordDetect(ids, lowered, s);
+    return { lowered, before, after: det.d[t], negative: det.flagged.length > 0, flagged: det.flagged };
+  }
+
+  /* Activities: [{ id, s, f }]. Two activities conflict when their times overlap. */
+  const compatible = (a, b) => a.f <= b.s || b.f <= a.s;
+  /* 7L21: sort by finish time, take the first, then every activity that starts after the
+     last chosen one finishes. `steps` = one record per activity looked at. */
+  function activityGreedy(acts) {
+    const sorted = acts.slice().sort((a, b) => a.f - b.f), chosen = [], steps = [];
+    let last = -Infinity;
+    sorted.forEach(a => {
+      const take = a.s >= last;
+      steps.push({ id: a.id, take, last });
+      if (take) { chosen.push(a.id); last = a.f; }
+    });
+    return { sorted: sorted.map(a => a.id), chosen, steps };
+  }
+  /* The largest set of non-conflicting activities, by trying every subset (the check) */
+  function activityBest(acts) {
+    let best = [];
+    for (let m = 0; m < 1 << acts.length; m++) {
+      const set = acts.filter((_, i) => m >> i & 1);
+      if (set.length > best.length && set.every((a, i) => set.slice(i + 1).every(b => compatible(a, b)))) best = set;
+    }
+    return { size: best.length, one: best.map(a => a.id) };
+  }
+
+  /* Supermarket sale (7L26): a pair costs its higher price plus half the lower one */
+  const pairCost = (x, y) => Math.max(x, y) + Math.min(x, y) / 2;
+  /* 7L28: sort non-increasing, pair neighbors */
+  function supermarketGreedy(prices) {
+    const sorted = prices.slice().sort((a, b) => b - a), pairs = [];
+    for (let i = 0; i < sorted.length; i += 2) pairs.push([sorted[i], sorted[i + 1]]);
+    return { sorted, pairs, total: pairs.reduce((s, [x, y]) => s + pairCost(x, y), 0) };
+  }
+  /* Every way to split the items into pairs, with its cost (the check) */
+  function allPairings(prices) {
+    const out = [];
+    (function go(rest, pairs) {
+      if (!rest.length) { out.push({ pairs, total: pairs.reduce((s, [x, y]) => s + pairCost(x, y), 0) }); return; }
+      const [a, ...others] = rest;
+      others.forEach((b, i) => go([...others.slice(0, i), ...others.slice(i + 1)], [...pairs, [a, b]]));
+    })(prices.slice(), []);
+    return out;
+  }
+
+  /* Cashier's algorithm (7L32). coins in any order; returns the coins taken (values,
+     with repeats) and the remaining x at each step, or noSolution with what was left. */
+  function cashier(coins, x) {
+    const c = coins.slice().sort((a, b) => a - b), taken = [], left = [x];
+    while (x > 0) {
+      if (c[0] > x) return { coins: c, taken, left, noSolution: true, rest: x };
+      const k = c.filter(ck => ck <= x).pop();
+      x -= k; taken.push(k); left.push(x);
+    }
+    return { coins: c, taken, left, noSolution: false };
+  }
+  /* The fewest coins that pay x exactly (dynamic programming; the check), or null */
+  function fewestCoins(coins, x) {
+    const best = [[]];
+    for (let v = 1; v <= x; v++) {
+      best[v] = null;
+      coins.forEach(c => { if (c <= v && best[v - c] && (!best[v] || best[v - c].length + 1 < best[v].length)) best[v] = [...best[v - c], c]; });
+    }
+    return best[x] ? best[x].slice().sort((a, b) => b - a) : null;
+  }
+
+  /* Job assignment (7R5): completion times of an order of jobs [{ id, t }] */
+  function completionTimes(jobs) {
+    let clock = 0;
+    const C = jobs.map(j => (clock += j.t));
+    return { C, total: C.reduce((s, x) => s + x, 0) };
+  }
+  const sptOrder = jobs => jobs.slice().sort((a, b) => a.t - b.t);
+  function allOrders(list) {
+    if (list.length <= 1) return [list];
+    return list.flatMap((x, i) => allOrders([...list.slice(0, i), ...list.slice(i + 1)]).map(p => [x, ...p]));
+  }
+
+  /* Vertex cover (7R9) */
+  const isVertexCover = (edges, S) => edges.every(([a, b]) => S.includes(a) || S.includes(b));
+  /* The smallest vertex covers, by trying every subset (the check) */
+  function minVertexCover(ids, edges) {
+    for (let k = 0; k <= ids.length; k++) {
+      const found = [];
+      for (let m = 0; m < 1 << ids.length; m++) {
+        const S = ids.filter((_, i) => m >> i & 1);
+        if (S.length === k && isVertexCover(edges, S)) found.push(S);
+      }
+      if (found.length) return { size: k, covers: found };
+    }
+    return null;
+  }
+  /* Min-Tree-Vertex-Cover (7R12) on an undirected tree. Which leaf is picked is left open by
+     the slide; `pickLeaf(leaves, edges)` chooses (default: the first in `ids` order).
+     steps = [{ u, v, removed: [edges] }]. */
+  function treeVertexCover(ids, edges, pickLeaf) {
+    let E = edges.map(e => e.slice());
+    const S = [], steps = [];
+    const deg = () => { const d = Object.fromEntries(ids.map(v => [v, 0])); E.forEach(([a, b]) => { d[a]++; d[b]++; }); return d; };
+    while (E.length) {
+      const d = deg(), leaves = ids.filter(v => d[v] === 1);
+      const u = pickLeaf ? pickLeaf(leaves, E) : leaves[0];
+      const [a, b] = E.find(e => e.includes(u)), v = a === u ? b : a;
+      const removed = E.filter(e => e.includes(v));
+      S.push(v); E = E.filter(e => !e.includes(v));
+      steps.push({ u, v, removed, leaves });
+    }
+    return { S, steps };
+  }
+
+  /* Filling gas (7R17): stations at d[0..n-1] (sorted), destination D, a full tank drives m.
+     The greedy stops at the farthest station within m of the current location. */
+  function gasGreedy(d, D, m) {
+    let loc = 0;
+    const stops = [];
+    while (D - loc > m) {
+      const k = d.reduce((best, x, i) => (x - loc <= m && x > loc ? i : best), -1);
+      if (k < 0) return { stops, stuck: loc };
+      stops.push(k); loc = d[k];
+    }
+    return { stops };
+  }
+  /* The fewest stops, by trying every set of stations (the check) */
+  function gasFewest(d, D, m) {
+    for (let k = 0; k <= d.length; k++) {
+      for (let mask = 0; mask < 1 << d.length; mask++) {
+        const S = d.filter((_, i) => mask >> i & 1);
+        if (S.length !== k) continue;
+        const legs = [0, ...S, D];
+        if (legs.every((x, i) => i === 0 || x - legs[i - 1] <= m)) return { size: k, stops: d.map((_, i) => i).filter(i => mask >> i & 1) };
+      }
+    }
+    return null;
+  }
+
+  /* Ant hill (7R21): G′ = G with every edge reversed, same weights */
+  const reverseGraph = wedges => wedges.map(([a, b, w]) => [b, a, w]);
+  /* Steps 2-3: Dijkstra on G′ from t, then the ant with the least d(t,v)/r(v) */
+  function antHill(ids, wedges, t, r) {
+    const run = dijkstraRun(ids, reverseGraph(wedges), t);
+    const times = Object.fromEntries(Object.keys(r).map(v => [v, run.d[v] / r[v]]));
+    const best = Object.keys(r).reduce((b, v) => (times[v] < times[b] ? v : b));
+    return { d: run.d, times, best, run };
+  }
+
   return {
+    allShortestPathsST, edgeOnEveryTest, edgeOnSomeTest, edgeOnPathsBrute, edgeDecreaseTest,
+    compatible, activityGreedy, activityBest, pairCost, supermarketGreedy, allPairings, cashier, fewestCoins,
+    completionTimes, sptOrder, allOrders, isVertexCover, minVertexCover, treeVertexCover, gasGreedy, gasFewest,
+    reverseGraph, antHill,
     bfsAllRunTrees, bfsLeafCounts, hamiltonianPathFrom, eulerPathFrom, eulerSurplus, stronglyConnected,
     sinkholeGraph, sinkholeByCopies, sinkholeBrute,
     dfsRootChildCounts, bfsTwoLeafTrees, sparseExample, restrictedPath, roundUp8, roundLastGraph, roundLastByCopies, roundLastByEdges,

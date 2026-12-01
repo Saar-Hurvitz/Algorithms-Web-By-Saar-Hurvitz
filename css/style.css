@@ -910,3 +910,62 @@ svg.graph .edge .elabel { pointer-events: none; }
 .fw-checks li.bad { color: var(--crucial); font-weight: 600; }
 .algo-field { max-width: 100%; }
 .algo-field select { min-width: 0; max-width: 100%; text-overflow: ellipsis; }
+
+/* ---------- Shared by the exam pages and week 7: a list of conditions, a highlighted table row ---------- */
+.relax-table tr.hot td { background: var(--pen-wash); font-weight: 700; }
+.cond-list { list-style: none; padding: 0; margin: .3rem 0; font-family: var(--font-ui); font-size: .92rem; }
+.cond-list li { padding: .15rem 0; }
+.cond-list li.ok { color: var(--intuition); }
+.cond-list li.bad { color: var(--crucial); }
+.ex-controls .ex-q { font-family: var(--font-ui); font-weight: 600; margin: 0 .2rem 0 .4rem; }
+
+/* ---------- Week 7: the timeline view (js/greedy-view.js) and its exercises ---------- */
+.gv7-stage { position: relative; width: 100%; margin: .2rem 0 .5rem; background: var(--card); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; font-family: var(--font-ui); --gv7-ms: 380ms; }
+.gv7-item, .gv7-mark { position: absolute; box-sizing: border-box; transition: left var(--gv7-ms) cubic-bezier(.3,.7,.2,1), top var(--gv7-ms) cubic-bezier(.3,.7,.2,1), width var(--gv7-ms) ease, height var(--gv7-ms) ease, background-color var(--gv7-ms), border-color var(--gv7-ms), opacity var(--gv7-ms), color var(--gv7-ms); }
+button.gv7-item { font: inherit; color: inherit; cursor: pointer; padding: 0; }
+.gv7-item .t, .gv7-item .s { display: block; white-space: nowrap; pointer-events: none; }
+.gv7-item .s { font-size: .72rem; color: var(--ink-soft); }
+/* an activity: a thin bar with its name above */
+.gv7-bar { height: 8px; background: var(--edge); border: 0; border-radius: 4px; }
+.gv7-bar .t { position: absolute; left: 0; bottom: 9px; font-size: .78rem; font-weight: 700; line-height: 1; }
+.gv7-bar .s { position: absolute; right: 0; bottom: 9px; font-size: .68rem; line-height: 1; }
+.gv7-bar[data-state="cur"] { background: var(--hot); height: 10px; }
+.gv7-bar[data-state="pick"] { background: var(--theorem); height: 10px; }
+.gv7-bar[data-state="pick"] .t { color: var(--theorem); }
+.gv7-bar[data-state="rej"] { opacity: .3; }
+button.gv7-bar::after { content: ''; position: absolute; left: 0; right: 0; top: -14px; bottom: -6px; }
+/* a job, a price, a coin */
+.gv7-block { display: flex; flex-direction: column; justify-content: center; align-items: center; background: var(--pen-wash); border: 2px solid var(--pen); border-radius: 6px; font-weight: 700; }
+.gv7-block[data-state="cur"] { background: var(--hot); border-color: var(--hot); color: #fff; }
+.gv7-block[data-state="cur"] .s { color: #fff; }
+.gv7-block[data-state="pick"] { background: var(--caution-wash); border-color: var(--caution); }
+.gv7-token { min-width: 3.2rem; padding: .25rem .5rem; text-align: center; background: var(--paper); border: 2px solid var(--rule); border-radius: 999px; font-weight: 700; transform: translateX(-0%); }
+.gv7-token[data-state="cur"] { border-color: var(--hot); background: var(--hot); color: #fff; }
+.gv7-token[data-state="cur"] .s { color: #fff; }
+.gv7-token[data-state="pick"] { border-color: var(--theorem); background: var(--theorem-wash); }
+.gv7-token[data-state="done"] { border-color: var(--theorem); background: var(--theorem-wash); opacity: .85; }
+.gv7-token[data-state="rej"] { opacity: .35; }
+/* a range: a pair's box, what is left to pay, a full tank */
+.gv7-shade { display: flex; align-items: flex-end; justify-content: center; padding-bottom: .15rem; background: var(--intuition-wash); border: 1px dashed var(--intuition); border-radius: 6px; font-size: .8rem; color: var(--intuition); font-weight: 600; z-index: 0; }
+.gv7-shade .t { overflow: hidden; text-overflow: ellipsis; }
+.gv7-label { background: var(--edge); border-radius: 2px; }
+/* a gas station, the destination, the car */
+.gv7-dot { width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; background: var(--node); border: 2px solid var(--node-stroke); display: flex; align-items: center; justify-content: center; font-size: .72rem; font-weight: 700; color: #04140F; z-index: 1; }
+.gv7-dot .s { position: absolute; top: 24px; left: 50%; transform: translateX(-50%); }
+.gv7-dot[data-state="cur"] { background: var(--hot); border-color: var(--hot); color: #fff; }
+.gv7-dot[data-state="pick"] { background: var(--theorem); border-color: var(--theorem); color: #fff; }
+.gv7-dot[data-state="rej"] { opacity: .4; }
+.gv7-dot[data-state="done"] { background: var(--card); border-color: var(--ink); }
+.gv7-car { font-size: 1.5rem; margin-left: -.75rem; line-height: 1; z-index: 2; }
+/* the time axis and a vertical marker */
+.gv7-axis { position: absolute; left: 0; right: 0; height: 1px; background: var(--rule); }
+.gv7-tick { position: absolute; top: 3px; transform: translateX(-50%); font-size: .7rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.gv7-tick::before { content: ''; position: absolute; left: 50%; top: -6px; height: 5px; border-left: 1px solid var(--rule); }
+.gv7-mark { width: 0; border-left: 2px dashed var(--theorem); z-index: 1; }
+.gv7-mark .t { position: absolute; top: 0; left: 4px; font-size: .72rem; font-weight: 700; color: var(--theorem); white-space: nowrap; background: var(--card); padding: 0 .2rem; border-radius: 3px; }
+.gv7 .ana-grid > div:last-child { min-width: 0; }
+@media (max-width: 560px) { .gv7-token { min-width: 2.4rem; padding: .2rem .3rem; font-size: .85rem; } .gv7-bar .s { display: none; } .gv7-shade { font-size: .7rem; } }
+.gv7 .ana-grid { grid-template-columns: minmax(0, 1fr); }
+.gv7 .ana-grid > :first-child { order: 2; }
+.gv7 .code-line { white-space: pre-wrap; }
+.gv7 .code-line code { min-width: 0; }
