@@ -408,3 +408,56 @@ No checklist yet; connect it with /connect-checklist 6. Slides 6L1, 6L34–6L36 
 
 
 No checklist yet; connect it with /connect-checklist 7. Slide 7R1 (title) has no content; 7L1 is the title with the reading. 7L2–7L5 review Lecture 6. 7L6 repeats 7L7 in Hebrew; 7L7, 7L8 and 7L10 repeat 6L38, 6L44 and 6L47, and 7L9 is 6L45 without its example. The times of 7L19 are read off the drawing. The graph of 7L12 with w(u,v) = 9, the gas example of Exercise 3, the ant hill of Exercise 4 and the edge e of Exercise 5B are added.
+
+## Week 8: Huffman Coding, Minimum Spanning Trees (Part 1)
+
+### Part A: Lecture 8
+
+| # | Entry | Slides | Type | Checklist |
+|---|---|---|---|---|
+| 222 | Review of lecture 7: the greedy idea and the proof structure | 8L2 8L3 8L4 | recap |  |
+| 223 | The doughnut-distribution problem | 8L5 |  |  |
+| 224 | Doughnut distribution: the greedy algorithm | 8L6 | algorithm |  |
+| 225 | Doughnuts: the greedy-choice property (claims 1 and 2) | 8L7 8L8 8L9 |  |  |
+| 226 | Doughnuts: the induction on k | 8L9 8L10 8L11 |  |  |
+| 227 | Data compression: lossless and lossy | 8L12 8L13 8L14 8L15 |  |  |
+| 228 | Fixed-length code | 8L16 8L17 |  |  |
+| 229 | Variable-length codes must be prefix-free | 8L18 |  |  |
+| 230 | Huffman coding, and what a variable-length code saves | 8L19 8L20 |  |  |
+| 231 | Tree representation of a binary code | 8L21 |  |  |
+| 232 | Encoding and decoding with the tree | 8L22 | algorithm |  |
+| 233 | The cost of a coding tree, B(T) | 8L23 |  |  |
+| 234 | Constructing a Huffman code: Huffman's algorithm | 8L24 8L25 8L26 8L27 8L28 8L29 8L30 | algorithm |  |
+| 235 | Build the Huffman tree yourself | 8L26 8L27 8L28 8L29 8L30 | exercise |  |
+| 236 | Optimality principle: an optimal tree is full | 8L31 |  |  |
+| 237 | Huffman's greedy-choice property: x, y are siblings at maximal depth | 8L32 8L33 |  |  |
+| 238 | Optimality of Huffman: induction on |C| | 8L34 8L35 8L36 |  |  |
+| 239 | The minimum spanning tree problem | 8L37 8L38 8L39 8L40 |  |  |
+| 240 | MST algorithms through history | 8L41 |  |  |
+| 241 | Cuts and cut-edges | 8L42 8L43 |  |  |
+| 242 | A general technique: the blue and red rules | 8L44 8L45 |  |  |
+| 243 | The blue and red rules: the example | 8L46 8L47 8L48 8L49 8L50 8L51 8L52 8L53 8L54 8L55 | algorithm |  |
+| 244 | Apply the blue and red rules yourself | 8L45 8L46 | exercise |  |
+| 245 | Proof of the blue and red rules | 8L56 8L57 8L58 8L59 8L60 8L61 8L62 8L63 |  |  |
+| 246 | Kruskal's greedy algorithm | 8L72 8L73 8L74 8L75 8L76 8L77 8L78 8L79 8L80 8L81 8L82 | algorithm |  |
+| 247 | Run Kruskal yourself | 8L73 | exercise |  |
+
+### Part B: Recitation 8
+
+| # | Entry | Slides | Type | Checklist |
+|---|---|---|---|---|
+| 248 | Huffman coding: the problem and the algorithm | 8R3 8R4 | recap |  |
+| 249 | Exercise 1: an optimal Huffman tree for A–E | 8R5 8R6 8R7 8R8 8R9 8R10 | algorithm |  |
+| 250 | Build the tree of Exercise 1 yourself | 8R5 | exercise |  |
+| 251 | Exercise 1: encoding dba and decoding 1010110100 | 8R11 8R12 8R13 8R14 8R15 8R16 8R17 8R18 8R19 | algorithm |  |
+| 252 | Exercise 2: complete the table (Fin22B) | 8R20 8R21 8R22 8R23 8R24 8R25 8R26 8R27 8R28 8R29 8R30 8R31 8R32 8R33 8R34 8R35 | algorithm |  |
+| 253 | Exercise 3: which codes can Huffman produce? | 8R36 8R37 8R38 8R39 8R40 | exercise |  |
+| 254 | The minimum spanning tree problem | 8R41 | recap |  |
+| 255 | Generic MST algorithm: cuts and the blue and red rules | 8R42 8R43 | recap |  |
+| 256 | Kruskal on the recitation graph | 8R44 8R45 8R46 8R47 8R48 8R49 8R50 8R51 8R52 8R53 | algorithm |  |
+
+### Week 8 checklist
+
+
+
+No checklist yet; connect it with /connect-checklist 8. Slides 8L1 and 8R1 (titles) and 8R2 (agenda) have no content; 8L2–8L4 review Lecture 7. 8L64–8L71 repeat 8L56–8L63 in Hebrew. The doughnut example of the animation and the letters A–H on the graph of 8R44 are added.

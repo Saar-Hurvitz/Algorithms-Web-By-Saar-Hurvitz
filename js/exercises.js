@@ -476,6 +476,59 @@ window.Exercises = (function () {
     G['7R21add'] = { title: 'Added: G′, every edge reversed (slide 21)', directed: true, start: 't', nodes: g.nodes, edges: rev.map(([a, b]) => [a, b]), weights: rev.map(e => e[2]), ants: g.ants };
   })();
 
+  /* Week 8. Huffman inputs are { chars: [{ id, p }] } in the slide's left-to-right order; `merges`
+     overrides a tie or a left/right choice where the slide's drawing makes another one (each is
+     checked to be a legal minimal pair). `codes` are the code words the slides state.
+     The MST graphs: 8L38 and 8L46 share one layout; the edges of 8L46 are listed in the order of
+     the sorted list on 8L73. The vertices of 8R44 are unlabeled on the slide: A–H are added. */
+  const chars = (ids, ps) => ids.split(' ').map((id, i) => ({ id, p: ps[i] }));
+  Object.assign(G, {
+    '8L5add': { title: 'Added: 5 kids, 4 doughnuts (grams)', g: [55, 90, 20, 70, 40], w: [30, 80, 25, 60] },
+    '8L16': { title: 'a–f, frequencies in thousands (slide 16)', chars: chars('a b c d e f', [45, 13, 12, 16, 9, 5]), unit: 1000,
+      fixed: { a: '000', b: '001', c: '010', d: '011', e: '100', f: '101' },
+      variable: { a: '0', b: '100', c: '101', d: '111', e: '1101', f: '1100' },
+      codes: { a: '0', b: '100', c: '101', d: '110', e: '1110', f: '1111' }, word: 'aabddcaa' },
+    '8L22': { title: 'The tree of slide 22', codes: { a: '0', b: '100', c: '101', d: '11' }, word: 'aabddcaa', bits: '00100111110100' },
+    '8R5': { title: 'A–E: 15, 15, 10, 50, 10 (slide 5)', chars: chars('A B C D E', [15, 15, 10, 50, 10]), merges: [['C', 'E'], ['A', 'B'], ['n2', 'n1'], ['D', 'n3']],
+      codes: { A: '100', B: '101', C: '110', D: '0', E: '111' }, word: 'DBA', encoded: '0101100', bits: '1010110100', decoded: 'BDCA' },
+    /* Fin22B: the given cells (slide 20), the slide's answer (slide 29), and the run that verifies it
+       (slides 31–35: d, not c, joins 0.05; b, not 0.15, joins c). Frequencies in hundredths. */
+    '8R20': { title: 'Fin22B: a–f (slides 20–35)', letters: ['a', 'b', 'c', 'd', 'e', 'f'], given: { p: { a: 60, c: 10 }, code: { b: '100', d: '110', f: '1111' } },
+      answer: { p: { a: 60, b: 15, c: 10, d: 10, e: 3, f: 2 }, code: { a: '0', b: '100', c: '101', d: '110', e: '1110', f: '1111' } },
+      chars: chars('a b c d e f', [60, 15, 10, 10, 3, 2]), merges: [['e', 'f'], ['d', 'n1'], ['b', 'c'], ['n3', 'n2'], ['a', 'n4']], scale: 100 },
+    '8R36': { title: 'Exercise 3: four codes over A–E (slides 36–40)', candidates: [
+      { name: '(i)', codes: { A: '0', B: '100', C: '101', D: '110', E: '111' }, slide: '8R37', answer: 'yes', freqs: [60, 10, 10, 10, 10] },
+      { name: '(ii)', codes: { A: '00', B: '01', C: '10', D: '110', E: '111' }, slide: '8R38', answer: 'yes', freqs: [25, 25, 25, 12, 13] },
+      { name: '(iii)', codes: { A: '0', B: '01', C: '10', D: '110', E: '111' }, slide: '8R39', answer: 'prefix' },
+      { name: '(iv)', codes: { A: '0', B: '100', C: '110', D: '1110', E: '1111' }, slide: '8R40', answer: 'full' },
+    ] },
+    '8L38': { title: 'The MST example (slide 38)', directed: false, nodes: nodes('1,80,63 2,270,30 3,460,88 7,250,137 6,40,211 5,250,260 4,432,211'),
+      edges: pairs(['1-2', '2-3', '2-7', '1-6', '1-5', '7-5', '7-4', '3-4', '6-5', '5-4']), weights: [21, 75, 17, 25, 19, 4, 10, 64, 18, 80],
+      mst: pairs(['6-5', '1-5', '7-5', '7-4', '2-7', '3-4']) },
+    '8L46': { title: 'The blue/red and Kruskal example (slides 46, 73)', directed: false, nodes: nodes('1,80,63 2,270,30 3,460,88 7,250,137 6,40,211 5,250,260 4,432,211'),
+      edges: pairs(['7-4', '2-1', '7-5', '5-6', '5-4', '1-6', '2-7', '2-3', '3-4', '1-5']), weights: [0, 1, 1, 2, 2, 3, 3, 3, 4, 4],
+      /* slides 46–54: each step names a cut (U) or a cycle and the edge it colors */
+      script: [
+        { slide: '8L46', rule: 'blue', U: ['2', '3'], edge: ['1', '2'] },
+        { slide: '8L47', rule: 'red', cycle: ['7', '5', '4'], edge: ['4', '5'] },
+        { slide: '8L48', rule: 'blue', U: ['3', '5', '6'], edge: ['5', '7'] },
+        { slide: '8L49', rule: 'red', cycle: ['1', '2', '7', '5'], edge: ['1', '5'] },
+        { slide: '8L50', rule: 'red', cycle: ['1', '2', '7', '5', '6'], edge: ['2', '7'] },
+        { slide: '8L51', rule: 'blue', U: ['4'], edge: ['4', '7'] },
+        { slide: '8L52', rule: 'blue', U: ['6'], edge: ['5', '6'] },
+        { slide: '8L53', rule: 'blue', U: ['3'], edge: ['2', '3'] },
+        { slide: '8L54', rule: 'blue', U: ['1', '2', '3'], edge: ['1', '6'] },
+      ],
+      /* 8L55: the final MST; (3,4) stays black */
+      final: { blue: pairs(['1-2', '5-7', '4-7', '5-6', '2-3', '1-6']), red: pairs(['4-5', '1-5', '2-7']), black: pairs(['3-4']) },
+      /* 8L74–8L82: Kruskal takes (T) or rejects (F) each edge of the sorted list */
+      kruskal: [true, true, true, true, false, true, false, true, false, false] },
+    '8R44': { title: 'The recitation graph (slide 44, letters added)', directed: false, nodes: nodes('A,180,30 B,320,30 C,40,145 D,180,145 E,320,145 F,180,260 G,320,260 H,460,260'),
+      edges: pairs(['A-B', 'A-E', 'B-E', 'A-C', 'D-E', 'D-F', 'C-F', 'F-G', 'G-H']), weights: [11, 12, 3, 7, 5, 1, 9, 15, 4],
+      /* 8R45–8R53: 1, 3, 4, 5, 7, 9 blue, 11 and 12 red, 15 blue */
+      kruskalWeights: [1, 3, 4, 5, 7, 9, 11, 12, 15], kruskal: [true, true, true, true, true, true, false, false, true] },
+  });
+
   /* Exercises 1 and 7: the tree DFS produced, and the candidates the slide offers.
      Each tree is drawn with the slide's layout. Which candidates are possible is computed. */
   const treeQuestions = {
@@ -4965,6 +5018,383 @@ window.Exercises = (function () {
     say(msg, 'Which ant arrives first?');
   }
 
+
+  /* ======================================================================
+     Week 8
+     ====================================================================== */
+  const tvShell = (title, hint) => `<div class="ex"><p class="ex-title">${title}</p>${hint ? `<p class="ex-hint">${hint}</p>` : ''}
+      <div class="ex-controls" data-c></div><div data-stage></div><div class="tv-strips" data-strips></div><div data-extra></div><div class="ex-msg" aria-live="polite"></div></div>`;
+  const keySelect = (keys, label, onChange, title = k => G[k].title) => {
+    const l = document.createElement('label');
+    l.className = 'algo-field';
+    l.innerHTML = `${label} <select>${keys.map(k => `<option value="${k}">${title(k)}</option>`).join('')}</select>`;
+    l.querySelector('select').addEventListener('change', e => onChange(e.target.value));
+    return l;
+  };
+  const stripHtml = (name, tokens) => `<div class="strip-block"><p class="strip-name">${name}</p><div class="strip tv-strip">${tokens.map(t => `<span class="token word" data-state="${t.state || ''}">${t.text}</span>`).join('') || '<span class="tv-none">—</span>'}</div></div>`;
+  const codeTable = (letters, cols) => `<div class="tv-table-wrap"><table class="tv-codes"><thead><tr>${cols.map(c => `<th scope="col">${c[0]}</th>`).join('')}</tr></thead><tbody>${letters.map(a => `<tr>${cols.map(c => `<td>${c[1](a)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+
+  /* 8L26 / 8R5: build the Huffman tree by clicking the two roots to merge */
+  function huffmanBuild(host) {
+    const keys = ['8L16', '8R5'];
+    host.innerHTML = tvShell('Try it: build the Huffman tree yourself', 'Click two tree-roots to merge them under a new vertex. Huffman merges the two roots with minimal p; when several are tied, any two of the smallest are right.');
+    const c = host.querySelector('[data-c]'), msg = host.querySelector('.ex-msg'), extra = host.querySelector('[data-extra]'), strips = host.querySelector('[data-strips]');
+    const stage = TreeStage.create(host.querySelector('[data-stage]'), { clickable: true });
+    let key = keys[0], g, nodes, roots, picked, made, levels;
+    const fmt = p => Algorithms.fmtP(g, p);
+    const text = v => (nodes[v].leaf ? `${v}:${fmt(nodes[v].p)}` : fmt(nodes[v].p));
+    const qText = () => roots.slice().sort((a, b) => nodes[a].p - nodes[b].p || roots.indexOf(a) - roots.indexOf(b)).map(v => ({ text: text(v), state: v === picked ? 'cur' : '' }));
+    const draw = (states = {}, mode = 'ground', labels = false) => {
+      stage.render(Algorithms.treeScene(nodes, roots, mode, text, { levels, labels, states: Object.assign(picked ? { [picked]: 'pick' } : {}, states), aria: v => `${text(v)}${roots.includes(v) ? ', a root' : ''}` }));
+      strips.innerHTML = roots.length > 1 ? stripHtml('Q: the roots, smallest p first', qText()) : '';
+    };
+    function start() {
+      g = G[key]; nodes = {}; picked = null; made = 0;
+      g.chars.forEach(ch => { nodes[ch.id] = { left: null, right: null, p: ch.p, leaf: true }; });
+      roots = g.chars.map(ch => ch.id);
+      levels = Math.max(...Object.values(L.huffmanRun(g.chars, g.merges).depth));
+      extra.innerHTML = '';
+      draw();
+      say(msg, `${g.title}. Click the first of two roots to merge.`);
+    }
+    stage.onClick(v => {
+      if (roots.length < 2) { say(msg, 'The tree is complete. Press Restart to build it again.'); return; }
+      const el = stage.nodeEl(v);
+      if (!roots.includes(v)) { shake(el); say(msg, `${text(v)} already has a parent: only the roots of the trees can be merged.`, 'fail'); return; }
+      if (picked == null) { picked = v; draw(); pop(stage.nodeEl(v)); say(msg, `First root: ${text(v)}. Now click the second one.`); return; }
+      if (picked === v) { picked = null; draw(); say(msg, `${text(v)} is no longer picked.`); return; }
+      const a = picked, b = v, ps = roots.map(r => nodes[r].p);
+      const small = ps.slice().sort((x, y) => x - y);
+      if (!L.pairIsMinimal(ps, nodes[a].p, nodes[b].p)) {
+        shake(el); shake(stage.nodeEl(a)); picked = null; draw();
+        const cand = roots.filter(r => nodes[r].p <= small[1]);
+        say(msg, `Not minimal: ${text(a)} and ${text(b)} are not two of the smallest. The two smallest p are ${fmt(small[0])} and ${fmt(small[1])} (the roots with p ≤ ${fmt(small[1])}: ${cand.map(text).join(', ')}). Huffman always merges two of the smallest.`, 'fail');
+        return;
+      }
+      const [l, r] = [a, b].sort((x, y) => roots.indexOf(x) - roots.indexOf(y));
+      const id = `n${++made}`, p = nodes[l].p + nodes[r].p;
+      nodes[id] = { left: l, right: r, p, leaf: false };
+      const at = Math.min(roots.indexOf(l), roots.indexOf(r));
+      roots = roots.filter(x => x !== l && x !== r); roots.splice(at, 0, id);
+      picked = null;
+      draw({ [id]: 'cur' });
+      pop(stage.nodeEl(id));
+      const tie = roots.length + 1 > 2 && ps.filter(x => x <= small[1]).length > 2;
+      if (roots.length > 1) { say(msg, `Right: ${text(l)} and ${text(r)} have the minimal p${tie ? ' (one of the tied choices)' : ''}. The new vertex gets p = ${fmt(nodes[l].p)} + ${fmt(nodes[r].p)} = ${fmt(p)}, and replaces them in Q. ${roots.length} trees left.`, 'ok'); return; }
+      /* Done: label the edges and compare with the slides */
+      const codes = {};
+      (function walk(v, w) { if (nodes[v].leaf) { codes[v] = w; return; } walk(nodes[v].left, `${w}0`); walk(nodes[v].right, `${w}1`); })(id, '');
+      const cost = L.codeCost(g.chars, codes), slideCost = L.huffmanRun(g.chars, g.merges).cost;
+      setTimeout(() => draw({}, 'top', true), reduced() ? 0 : 650);
+      extra.innerHTML = codeTable(g.chars.map(ch => ch.id), [['char', a2 => a2], ['p', a2 => fmt(nodes[a2].p)], ['code word', a2 => codes[a2]], ['slide', a2 => g.codes[a2]]]);
+      const same = g.chars.every(ch => codes[ch.id] === g.codes[ch.id]);
+      say(msg, `Right: the last merge, p = ${fmt(p)}. All the characters are connected; with 0 on left edges and 1 on right edges, the code words are in the table. B(T) = ${fmt(cost)}${same ? ', and they are the slide\'s code words' : `, the same cost as the slide's tree (${fmt(slideCost)}): the slide placed some children the other way round, which changes the words but not their lengths`}.`, 'ok');
+    });
+    c.append(keySelect(keys, 'Frequencies', k => { key = k; start(); }), makeBtn('Restart', null, start));
+    start();
+  }
+
+  /* 8R11–8R19, 8L22: encode and decode by walking down the tree */
+  function treeWalk(host) {
+    const tasks = {
+      r_enc: { title: 'Recitation 8R11: encode DBA', p: { key: '8R5', huffman: true }, mode: 'encode', word: 'DBA' },
+      r_dec: { title: 'Recitation 8R14: decode 1010110100', p: { key: '8R5', huffman: true }, mode: 'decode', bits: '1010110100' },
+      l_dec: { title: 'Lecture 8L22: decode 00100111110100', p: { key: '8L22' }, mode: 'decode', bits: '00100111110100' },
+      l_enc: { title: 'Lecture 8L22: encode aabddcaa', p: { key: '8L22' }, mode: 'encode', word: 'aabddcaa' },
+    };
+    host.innerHTML = tvShell('Try it: walk down the tree', 'To decode, click the child the next bit leads to (0 = left, 1 = right). To encode, click your way down to the next letter; each step writes a bit. At a leaf you go back to the root.');
+    const c = host.querySelector('[data-c]'), msg = host.querySelector('.ex-msg'), strips = host.querySelector('[data-strips]');
+    const stage = TreeStage.create(host.querySelector('[data-stage]'), { clickable: true });
+    let task, t, at, i, out, path, done;
+    const isLeaf = v => t.nodes[v].left == null && t.nodes[v].right == null;
+    const draw = (extraStates = {}) => {
+      stage.render(Algorithms.treeScene(t.nodes, [t.root], 'top', t.text, { labels: true, states: Object.assign({ [at]: 'ptr' }, extraStates), edgeStates: path, aria: v => (t.letter(v) ? `leaf ${t.letter(v)}` : 'vertex') }));
+      if (task.mode === 'decode') strips.innerHTML = stripHtml('Bits to read', [...task.bits].map((b, k) => ({ text: b, state: k < i ? 'done' : k === i ? 'cur' : '' }))) + stripHtml('Decoded', [...out].map(x => ({ text: x })));
+      else strips.innerHTML = stripHtml('Word', [...task.word].map((x, k) => ({ text: x, state: k < i ? 'done' : k === i ? 'cur' : '' }))) + stripHtml('Encoded', [...out].map(x => ({ text: x })));
+    };
+    function start(id = Object.keys(tasks)[0]) {
+      task = tasks[id]; t = Algorithms.decodeTree(task.p); at = t.root; i = 0; out = ''; path = {}; done = false;
+      draw();
+      say(msg, task.mode === 'decode' ? `Read ${task.bits[0]}: click the child it leads to.` : `Encode ${task.word}: click your way down to ${task.word[0]}.`);
+    }
+    stage.onClick(v => {
+      if (done) { say(msg, 'Done. Pick another task or press Restart.'); return; }
+      const n = t.nodes[at], el = stage.nodeEl(v);
+      if (v !== n.left && v !== n.right) { shake(el); say(msg, `Move one edge down from the current vertex (circled): click one of its children.`, 'fail'); return; }
+      let want, why;
+      if (task.mode === 'decode') { want = task.bits[i] === '1' ? n.right : n.left; why = `the next bit is ${task.bits[i]}, so go ${task.bits[i] === '1' ? 'right' : 'left'}`; }
+      else {
+        const letter = task.word[i], cw = t.codes[letter], depth = at === t.root ? 0 : Object.keys(path).filter(e => path[e] === 'path').length;
+        want = cw[depth] === '1' ? n.right : n.left; why = `${letter}'s code word is ${cw}, so bit ${depth + 1} is ${cw[depth]}: go ${cw[depth] === '1' ? 'right' : 'left'}`;
+      }
+      if (v !== want) { shake(el); say(msg, `Not this way: ${why}.`, 'fail'); return; }
+      const bit = v === n.right ? '1' : '0';
+      path[`${at}>${v}`] = 'path';
+      at = v;
+      if (task.mode === 'decode') i++; else out += bit;
+      if (!isLeaf(v)) { draw(); say(msg, `${bit === '1' ? 'Right' : 'Left'}: ${why}. Not a leaf yet.`, 'ok'); return; }
+      const letter = t.letter(v);
+      if (task.mode === 'decode') out += letter; else i++;
+      draw({ [v]: 'pick' }); pop(stage.nodeEl(v));
+      const finished = task.mode === 'decode' ? i === task.bits.length : i === task.word.length;
+      if (!finished) { at = t.root; path = {}; setTimeout(() => { if (at === t.root && !Object.keys(path).length) draw(); }, reduced() ? 0 : 700); }
+      if (finished) { done = true; say(msg, task.mode === 'decode' ? `Leaf ${letter}. All bits are read: ${task.bits} decodes to ${out}.` : `Leaf ${letter}. The encoding of ${task.word} is ${out}.`, 'ok'); }
+      else say(msg, task.mode === 'encode' ? `Leaf ${letter}: its code word ${t.codes[letter]} is written. Start again at the root for ${task.word[i]}.` : `Leaf ${letter}: report it, and start again at the root.`, 'ok');
+    });
+    c.append(keySelect(Object.keys(tasks), 'Task', start, k => tasks[k].title), makeBtn('Restart', null, () => start(c.querySelector('select').value)));
+    start();
+  }
+
+  /* 8R36–8R40: can Huffman's algorithm produce this code? */
+  function huffmanVerdict(host) {
+    const cands = G['8R36'].candidates;
+    host.innerHTML = tvShell('Try it: can Huffman produce this code?', 'Pick a code, then your verdict. The code\'s tree is drawn: a Huffman code is prefix-free, and its tree is full (8L31).');
+    const c = host.querySelector('[data-c]'), msg = host.querySelector('.ex-msg'), extra = host.querySelector('[data-extra]');
+    const stage = TreeStage.create(host.querySelector('[data-stage]'));
+    let k = 0, stop = () => {};
+    const show = () => {
+      stop(); stage.render({ nodes: [], edges: [], height: 60 }, 0);
+      const cd = cands[k];
+      extra.innerHTML = `<p class="tv-code-line"><strong>${cd.name}</strong> ${Object.entries(cd.codes).map(([a, w]) => `${a} = ${w}`).join(', ')}</p>`;
+      verdicts.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', 'false'));
+      say(msg, 'Your verdict?');
+    };
+    function answer(v, btn) {
+      stop();
+      verdicts.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      const cd = cands[k], t = L.codeTree(cd.codes);
+      const truth = !t.prefixFree ? 'prefix' : !t.full ? 'full' : L.huffmanCanProduce(L.dyadicFrequencies(cd.codes), cd.codes) ? 'yes' : 'no';
+      const nodes = Object.fromEntries(Object.entries(t.nodes).map(([id, n]) => [id, { left: n.left, right: n.right }]));
+      const text = id => t.nodes[id].letter || '';
+      const bad = {};
+      if (truth === 'prefix') bad[cd.codes[t.prefixPair[0]]] = 'bad';
+      t.unary.forEach(u => { bad[u] = 'bad'; });
+      const right = v === truth;
+      (right ? pop : shake)(btn);
+      const why = truth === 'prefix' ? `No: ${t.prefixPair[0]} = ${cd.codes[t.prefixPair[0]]} is a prefix of ${t.prefixPair[1]} = ${cd.codes[t.prefixPair[1]]} (in red: ${t.prefixPair[0]} sits on an inner vertex). A Huffman code must be prefix-free (${cd.slide}).`
+        : truth === 'full' ? `No: the code is prefix-free, but the vertex ${t.unary.join(', ')} (in red) has a single child, so the tree is not full: the code word of ${Object.keys(cd.codes).filter(a => t.unary.some(u => cd.codes[a].startsWith(u))).join(', ')} can be shortened (${cd.slide}). Huffman's trees are full (8L31).`
+        : '';
+      if (truth !== 'yes') {
+        stage.render(Algorithms.treeScene(nodes, [''], 'top', text, { labels: true, states: bad }));
+        say(msg, `${right ? 'Right. ' : 'Not quite. '}${why}`, right ? 'ok' : 'fail');
+        return;
+      }
+      /* Yes: run Huffman on the slide's frequencies, merge by merge, and land on this tree */
+      const chars = Object.keys(cd.codes).map((a, x) => ({ id: a, p: cd.freqs[x] }));
+      const script = L.huffmanCanProduce(chars, cd.codes), run = L.huffmanRun(chars, script);
+      const lv = Math.max(...Object.values(run.depth));
+      const at = kk => Object.fromEntries(Object.entries(run.nodes).filter(([id, n]) => n.leaf || +id.slice(1) <= kk).map(([id, n]) => [id, { left: n.leaf ? null : n.left, right: n.leaf ? null : n.right }]));
+      const tx = id => (run.nodes[id].leaf ? `${id}:${run.nodes[id].p}` : String(run.nodes[id].p));
+      const scenes = [Algorithms.treeScene(at(0), chars.map(ch => ch.id), 'ground', tx, { levels: lv }),
+        ...run.steps.map(s => Algorithms.treeScene(at(s.k), s.after, 'ground', tx, { levels: lv, states: { [s.id]: 'cur' } })),
+        Algorithms.treeScene(at(run.steps.length), [run.root], 'top', tx, { levels: lv, labels: true })];
+      stop = seq(scenes.map(sc => () => stage.render(sc)), 750);
+      say(msg, `${right ? 'Right' : 'Not quite'}: yes. The code is prefix-free and its tree is full. With the slide's frequencies ${chars.map(ch => `p(${ch.id}) = ${ch.p}`).join(', ')}, Huffman builds it (watch the merges; the 0s and 1s may sit the other way round, which does not change the code words' lengths).${cd.name === '(ii)' ? ' ⚠️ 8R38 draws the vertex over C and (D,E) as 40; it is 25 + 25 = 50.' : ''}`, right ? 'ok' : 'fail');
+    }
+    const verdicts = document.createElement('div');
+    verdicts.className = 'ex-controls';
+    [['yes', 'Yes'], ['prefix', 'No: not prefix-free'], ['full', 'No: the tree is not full']].forEach(([v, label]) => { const b = verdictButton(label, btn => answer(v, btn)); b.setAttribute('aria-pressed', 'false'); verdicts.append(b); });
+    c.append(segOf(cands.map(cd => `Code ${cd.name}`), x => { k = x; show(); }, 'Code'));
+    host.querySelector('[data-c]').after(verdicts);
+    show();
+  }
+
+  /* 8R20–8R35 (Fin22B): complete the table so that it is a valid input and output of Huffman */
+  function fin22Table(host) {
+    const g = G['8R20'], A = g.letters;
+    host.innerHTML = tvShell('Try it: complete the table (Fin22B)', 'Fill in the empty cells: the frequencies of b, d, e, f and code words for a, c, e. Then press Check: every condition is tested, and if all hold, Huffman runs on your frequencies.');
+    const c = host.querySelector('[data-c]'), msg = host.querySelector('.ex-msg'), extra = host.querySelector('[data-extra]');
+    const stage = TreeStage.create(host.querySelector('[data-stage]'));
+    const cell = (kind, a) => {
+      const given = kind === 'p' ? g.given.p[a] : g.given.code[a];
+      if (given != null) return `<td class="tv-given">${kind === 'p' ? given / 100 : given}</td>`;
+      return `<td><input class="tv-in" data-k="${kind}" data-a="${a}" inputmode="${kind === 'p' ? 'decimal' : 'numeric'}" size="5" aria-label="${kind === 'p' ? 'frequency' : 'code word'} of ${a}"></td>`;
+    };
+    extra.innerHTML = `<div class="tv-table-wrap"><table class="tv-codes tv-fill"><thead><tr><th scope="col">Letter</th>${A.map(a => `<th scope="col">${a}</th>`).join('')}</tr></thead>
+      <tbody><tr><th scope="row">Frequency</th>${A.map(a => cell('p', a)).join('')}</tr><tr><th scope="row">code</th>${A.map(a => cell('code', a)).join('')}</tr></tbody></table></div><ul class="cond-list" data-conds></ul>`;
+    const conds = extra.querySelector('[data-conds]');
+    let stop = () => {};
+    const read = () => {
+      const p = {}, code = {};
+      A.forEach(a => {
+        const pi = extra.querySelector(`input[data-k="p"][data-a="${a}"]`), ci = extra.querySelector(`input[data-k="code"][data-a="${a}"]`);
+        p[a] = pi ? (pi.value.trim() === '' ? NaN : Math.round(parseFloat(pi.value.replace(',', '.')) * 1000)) : g.given.p[a] * 10;
+        code[a] = ci ? ci.value.trim() : g.given.code[a];
+      });
+      return { p, code };
+    };
+    function check() {
+      stop();
+      const { p, code } = read();
+      const t = L.codeTree(code);
+      const filled = A.every(a => Number.isFinite(p[a]) && p[a] > 0) && A.every(a => /^[01]+$/.test(code[a]));
+      const rows = [[filled, 'Every cell holds a positive frequency (to 3 decimal places) and a code word of 0s and 1s.']];
+      if (filled) {
+        const sum = A.reduce((s, a) => s + p[a], 0);
+        rows.push([sum === 1000, sum === 1000 ? 'The frequencies add up to 1.' : `The frequencies add up to 1: they add up to ${sum / 1000}.`]);
+        const order = ['a', 'b', 'c', 'd', 'e'];
+        const bad = order.findIndex((a, x) => x > 0 && p[order[x - 1]] < p[a]);
+        rows.push([bad < 0, bad < 0 ? 'p(a) ≥ p(b) ≥ p(c) ≥ p(d) ≥ p(e).' : `p(a) ≥ p(b) ≥ p(c) ≥ p(d) ≥ p(e) fails: p(${order[bad - 1]}) = ${p[order[bad - 1]] / 1000} < p(${order[bad]}) = ${p[order[bad]] / 1000}.`]);
+        rows.push([t.prefixFree, t.prefixFree ? 'The code is prefix-free.' : t.prefixPair ? `Not prefix-free: ${t.prefixPair[0]} = ${code[t.prefixPair[0]]} is a prefix of ${t.prefixPair[1]} = ${code[t.prefixPair[1]]}.` : 'Two letters share a code word.']);
+        if (t.prefixFree) rows.push([t.full, t.full ? 'Its tree is full: every inner vertex has two children (8L31).' : `Its tree is not full: the vertex ${t.unary.join(', ')} has a single child (8L31).`]);
+        const chars = A.map(a => ({ id: a, p: p[a] }));
+        const script = rows.every(r => r[0]) ? L.huffmanCanProduce(chars, code) : null;
+        rows.push([!!script, script ? 'Huffman\'s algorithm, on these frequencies, can build this tree (watch it).' : 'Huffman\'s algorithm, on these frequencies, cannot build this tree' + (rows.every(r => r[0]) ? ', whichever tie it breaks (its tree is drawn).' : ' (fix the conditions above first).')]);
+        condRows(conds, rows);
+        const nodes = Object.fromEntries(Object.entries(t.nodes).map(([id, n]) => [id, { left: n.left, right: n.right }]));
+        const before = rows.slice(0, -1).every(r => r[0]);
+        if (!script && !before) {
+          stage.render(Algorithms.treeScene(nodes, [''], 'top', id => t.nodes[id].letter || '', { labels: true, states: Object.fromEntries(t.unary.map(u => [u, 'bad'])) }));
+          say(msg, 'Not yet: see the conditions marked ✗. Your code\'s tree is drawn.', 'fail');
+          return;
+        }
+        const run = L.huffmanRun(chars, script || undefined), lv = Math.max(...Object.values(run.depth));
+        const at = kk => Object.fromEntries(Object.entries(run.nodes).filter(([id, n]) => n.leaf || +id.slice(1) <= kk).map(([id, n]) => [id, { left: n.leaf ? null : n.left, right: n.leaf ? null : n.right }]));
+        const tx = id => (run.nodes[id].leaf ? `${id}:${run.nodes[id].p / 1000}` : String(run.nodes[id].p / 1000));
+        const scenes = [Algorithms.treeScene(at(0), A, 'ground', tx, { levels: lv }), ...run.steps.map(s => Algorithms.treeScene(at(s.k), s.after, 'ground', tx, { levels: lv, states: { [s.id]: 'cur' } })),
+          Algorithms.treeScene(at(run.steps.length), [run.root], 'top', tx, { levels: lv, labels: true })];
+        stop = seq(scenes.map(sc => () => stage.render(sc)), 750);
+        if (!script) {
+          const diff = A.filter(a => run.codes[a].length !== code[a].length).map(a => `${a} gets ${run.codes[a].length} bits, not ${code[a].length}`);
+          say(msg, `Not yet: the other conditions hold, but watch what Huffman builds from these frequencies: ${diff.length ? diff.join('; ') : `its code words are ${A.map(x => `${x} ${run.codes[x]}`).join(', ')}, and no 0/1 swap turns them into yours`}. Change the frequencies so that Huffman's merges give your tree.`, 'fail');
+          return;
+        }
+        say(msg, `Valid: every condition holds, and Huffman builds your tree from your frequencies (the merges play above). The slide's answer (8R29) is one of many valid ones.`, 'ok');
+        return;
+      }
+      condRows(conds, rows);
+      stage.render({ nodes: [], edges: [], height: 40 }, 0);
+      say(msg, 'Fill in every empty cell first: a frequency of at least 0.001, and a code word of 0s and 1s.', 'fail');
+    }
+    const fillAnswer = () => {
+      extra.querySelectorAll('input').forEach(i => { i.value = i.dataset.k === 'p' ? String(g.answer.p[i.dataset.a] / 100) : g.answer.code[i.dataset.a]; pop(i); });
+      say(msg, 'The slide\'s answer (8R29) is filled in. Press Check to verify it, as 8R30–8R35 do.');
+    };
+    c.append(makeBtn('Check', 'primary', check), makeBtn('Show the slide\'s answer', null, fillAnswer),
+      makeBtn('Clear', null, () => { stop(); extra.querySelectorAll('input').forEach(i => { i.value = ''; }); conds.innerHTML = ''; stage.render({ nodes: [], edges: [], height: 40 }, 0); say(msg, 'Cleared.'); }));
+    stage.render({ nodes: [], edges: [], height: 40 }, 0);
+    say(msg, 'a appears the majority of the time; b starts with 1. Fill in the rest.');
+  }
+
+  /* 8L46 (and 8L38, 8R44): color edges with the blue and red rules */
+  function blueRedPick(host) {
+    const keys = ['8L46', '8L38', '8R44'];
+    host.innerHTML = `<div class="ex"><p class="ex-title">Try it: apply the blue and red rules</p>
+      <p class="ex-hint">Click a black edge, then color it. A color is right when some cut (blue) or cycle (red) justifies it, in any order (8L45). Stop at n − 1 blue edges.</p>
+      <div class="ex-controls" data-c></div><div class="ex-controls" data-act></div><div class="ex-graph"></div><div class="ex-msg" aria-live="polite"></div></div>`;
+    const c = host.querySelector('[data-c]'), act = host.querySelector('[data-act]'), box = host.querySelector('.ex-graph'), msg = host.querySelector('.ex-msg');
+    let key = keys[0], g, w, ids, colors, sel, gv, timer;
+    const nm = k => `(${w[k][0]},${w[k][1]})`;
+    const paint = (over = {}) => {
+      w.forEach((e, k) => gv.setEdgeState(`e${k}`, over[k] || (k === sel ? 'active' : colors[k] === 'blue' ? 'mst-blue' : colors[k] === 'red' ? 'mst-red' : '')));
+    };
+    const clearNodes = () => ids.forEach(v => gv.setNodeState(v, ''));
+    function start() {
+      clearTimeout(timer);
+      g = G[key]; w = g.edges.map(([a, b], i) => [a, b, g.weights[i]]); ids = idsOf(g); colors = w.map(() => 'black'); sel = null;
+      gv = gvWeighted(box, g);
+      paint();
+      say(msg, `${g.title}. Every edge is black. Click an edge.`);
+    }
+    box.addEventListener('click', e => {
+      const eg = e.target.closest('.edge');
+      if (!eg) return;
+      const k = +eg.dataset.id.slice(1);
+      clearTimeout(timer); clearNodes();
+      if (colors[k] !== 'black') { shake(eg); say(msg, `${nm(k)} is already ${colors[k]}. Pick a black edge.`, 'fail'); return; }
+      sel = k; paint(); pop(eg);
+      say(msg, `${nm(k)}, cost ${w[k][2]}: blue or red?`);
+    });
+    function color(rule, btn) {
+      if (sel == null) { shake(btn); say(msg, 'Click a black edge first.', 'fail'); return; }
+      if (colors.filter(x => x === 'blue').length === ids.length - 1) { say(msg, 'There are n − 1 blue edges already: the MST is complete.'); return; }
+      const k = sel, r = (rule === 'blue' ? L.canColorBlue : L.canColorRed)(ids, w, colors, k);
+      clearTimeout(timer); clearNodes();
+      if (r.ok) {
+        colors[k] = rule; sel = null;
+        if (rule === 'blue') {
+          r.U.forEach(v => gv.setNodeState(v, 'g1'));
+          const cut = L.cutEdges(w, r.U).filter(x => colors[x] === 'black');
+          paint(Object.fromEntries(cut.map(x => [x, 'mst-cut'])));
+          say(msg, `Right: take the cut induced by U = {${r.U.join(',')}} (shaded). No blue edge crosses it, and ${nm(k)} (${w[k][2]}) is the cheapest black edge in it${cut.length ? `; the others cost ${cut.map(x => w[x][2]).join(', ')}` : ''}. ${nm(k)} is blue.`, 'ok');
+        } else {
+          paint(Object.fromEntries(r.edges.map(x => [x, 'mst-cyc'])));
+          say(msg, `Right: the cycle ${[...r.cycle, r.cycle[0]].join('-')} has no red edge, and ${nm(k)} (${w[k][2]}) is its most expensive black edge. ${nm(k)} is red.`, 'ok');
+        }
+        pop(gv.edgeEl(`e${k}`));
+        timer = setTimeout(() => { clearNodes(); paint(); }, reduced() ? 0 : 2200);
+        const blue = colors.filter(x => x === 'blue').length;
+        if (blue === ids.length - 1) {
+          const cost = w.reduce((s, e, x) => s + (colors[x] === 'blue' ? e[2] : 0), 0), best = L.mstBrute(ids, w).cost;
+          say(msg, `${msg.textContent} That makes n − 1 = ${blue} blue edges: they form a minimum spanning tree of cost ${cost} (the cheapest of all spanning trees costs ${best}).`, 'ok');
+        }
+        return;
+      }
+      shake(btn);
+      paint(r.edges ? Object.fromEntries(r.edges.map(x => [x, 'mst-cyc'])) : {});
+      if (rule === 'blue') say(msg, `Not blue: the path ${r.path.join('-')} joins ${w[k][0]} and ${w[k][1]} with blue edges and black edges cheaper than ${w[k][2]}. Every cut that separates ${w[k][0]} and ${w[k][1]} is crossed by one of them, so ${nm(k)} is never the cheapest black edge of a cut without blue edges.`, 'fail');
+      else say(msg, `Not red: every cycle through ${nm(k)} has a red edge or a black edge dearer than ${w[k][2]}${r.anyPath ? '' : ` (${nm(k)} is on no cycle at all)`}, so ${nm(k)} is never the most expensive black edge of a cycle without red edges.`, 'fail');
+      timer = setTimeout(() => paint(), reduced() ? 0 : 2200);
+    }
+    act.append(makeBtn('Color blue', 'mst-blue-btn', b => color('blue', b)), makeBtn('Color red', 'mst-red-btn', b => color('red', b)));
+    c.append(presetSelect(keys, k => { key = k; start(); }), makeBtn('Restart', null, start));
+    start();
+  }
+
+  /* 8L73 / 8R44 / 8L38: be Kruskal, edge by edge */
+  function kruskalPick(host, keys = ['8L46', '8R44', '8L38']) {
+    host.innerHTML = `<div class="ex"><p class="ex-title">Try it: you are Kruskal</p>
+      <p class="ex-hint">The edges in increasing order of cost; the next one is circled. Add it to T, or skip it because it closes a cycle.</p>
+      <div class="ex-controls" data-c></div><div class="ex-controls" data-act></div><div class="kr-list" data-list></div><div class="ex-graph"></div><div class="ex-msg" aria-live="polite"></div></div>`;
+    const c = host.querySelector('[data-c]'), act = host.querySelector('[data-act]'), list = host.querySelector('[data-list]'), box = host.querySelector('.ex-graph'), msg = host.querySelector('.ex-msg');
+    let key = keys[0], g, w, ids, run, step, T, gv, timer;
+    const nm = k => `{${w[k][0]},${w[k][1]}}`;
+    const paint = (over = {}) => {
+      const done = run.steps.slice(0, step);
+      w.forEach((e, k) => {
+        const s = done.find(x => x.k === k);
+        gv.setEdgeState(`e${k}`, over[k] || (s ? (s.take ? 'mst-blue' : 'mst-red') : step < run.steps.length && run.steps[step].k === k ? 'active' : ''));
+      });
+      const comps = L.components(ids, T.map(x => [w[x][0], w[x][1]]), false).filter(cc => cc.length > 1);
+      ids.forEach(v => gv.setNodeState(v, ''));
+      comps.forEach((cc, i) => cc.forEach(v => gv.setNodeState(v, `g${(i % 4) + 1}`)));
+      list.innerHTML = run.sorted.map((k, i) => `<span class="seq-chip${i === step ? ' first' : ''}" data-state="${i < step ? (run.steps[i].take ? 'take' : 'skip') : ''}">${nm(k)}<small>${w[k][2]}</small></span>`).join('');
+    };
+    function start() {
+      clearTimeout(timer);
+      g = G[key]; w = g.edges.map(([a, b], i) => [a, b, g.weights[i]]); ids = idsOf(g); run = L.kruskalRun(ids, w); step = 0; T = [];
+      gv = gvWeighted(box, g);
+      paint();
+      say(msg, `${g.title}. Sorted by cost (equal costs in the slide's order). The first edge: ${nm(run.sorted[0])}.`);
+    }
+    function answer(take, btn) {
+      if (step >= run.steps.length) { say(msg, 'Every edge has been considered. Press Restart to go again.'); return; }
+      clearTimeout(timer);
+      const s = run.steps[step], [u, v] = w[s.k];
+      if (take !== s.take) {
+        shake(btn);
+        if (s.take) { paint(); gv.setNodeState(u, 'cur'); gv.setNodeState(v, 'target'); say(msg, `${nm(s.k)} closes no cycle: ${u} and ${v} are in different components of T (no path of T joins them). Add it.`, 'fail'); }
+        else { paint(Object.fromEntries(s.cycleEdges.map(x => [x, 'mst-cyc']))); say(msg, `${nm(s.k)} closes a cycle: T already joins ${u} and ${v} by ${s.cyclePath.join('-')} (highlighted). Skip it.`, 'fail'); }
+        timer = setTimeout(() => paint(), reduced() ? 0 : 2200);
+        return;
+      }
+      step++;
+      if (s.take) T.push(s.k);
+      paint(s.take ? {} : Object.fromEntries(s.cycleEdges.map(x => [x, 'mst-cyc'])));
+      pop(gv.edgeEl(`e${s.k}`));
+      if (!s.take) timer = setTimeout(() => paint(), reduced() ? 0 : 1600);
+      const end = step === run.steps.length;
+      const best = end ? L.mstBrute(ids, w).cost : 0;
+      say(msg, `${s.take ? `Right: ${u} and ${v} were in different components, so ${nm(s.k)} joins T (${T.length} edge${T.length > 1 ? 's' : ''}).` : `Right: ${nm(s.k)} would close the cycle ${[...s.cyclePath, s.cyclePath[0]].join('-')}; skip it.`} ${end ? `Done: T has ${T.length} = n − 1 edges and costs ${run.cost}, the cheapest of all spanning trees (${best}).` : `Next: ${nm(run.sorted[step])}.`}`, 'ok');
+    }
+    act.append(makeBtn('Add e to T', 'mst-blue-btn', b => answer(true, b)), makeBtn('Skip e: it closes a cycle', 'mst-red-btn', b => answer(false, b)));
+    c.append(presetSelect(keys, k => { key = k; start(); }), makeBtn('Restart', null, start));
+    start();
+  }
+  const kruskalPickR = host => kruskalPick(host, ['8R44', '8L46', '8L38']);
+  const huffmanBuildR = host => { huffmanBuild(host); const s = host.querySelector('select'); s.value = '8R5'; s.dispatchEvent(new Event('change')); };
+
+
   const whichTreeEx1 = host => whichTree(host, 'ex1');
   const whichTreeEx7 = host => whichTree(host, 'ex7');
 
@@ -4977,5 +5407,6 @@ window.Exercises = (function () {
     bipartiteSums, topoTree, cayleyDecode, bipLeaves, flipEdge, eulerBfsBuild, upgradePick,
     graphConditions, sparseBfs, fwFirstDrop, roundPaths, happyRoot,
     piTie, removeForTopo, eulerAddDirected, negFromSource, sinkhole, deBruijnStrong,
-    spEveryOrSome, activityPick, supermarketPair, coinChange, jobOrder, vertexCoverPick, bfsEveryTree, bfsDfsSame, antRace };
+    spEveryOrSome, activityPick, supermarketPair, coinChange, jobOrder, vertexCoverPick, bfsEveryTree, bfsDfsSame, antRace,
+    huffmanBuild, huffmanBuildR, treeWalk, huffmanVerdict, fin22Table, blueRedPick, kruskalPick, kruskalPickR };
 })();

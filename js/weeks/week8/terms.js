@@ -1,0 +1,21 @@
+/* Week 8 terms: [[id]] / [[id|text]] in an entry body.
+   aliases = words the page's checker looks for in later entries. */
+window.TERMS_W8 = {
+  'doughnut-problem': { name: 'The doughnut-distribution problem', short: 'n kids, m doughnuts; doughnut j weighs wⱼ, kid i is happy with a doughnut of weight at least gᵢ. Give every kid at most one doughnut so that the number of happy kids is maximized.', slide: '8L5', aliases: ['doughnut-distribution', 'doughnut distribution'] },
+  'lossless-compression': { name: 'Lossless compression', short: 'Compression where the decompressed data equals the original: x = x′. Also called entropy coding, reversible coding.', slide: '8L12', aliases: ['lossless compression', 'lossless'] },
+  'lossy-compression': { name: 'Lossy compression', short: 'Compression where the decompressed data may differ from the original: x ≠ x′. Also called irreversible coding.', slide: '8L12', aliases: ['lossy compression', 'lossy'] },
+  'compression-ratio': { name: 'Compression ratio', short: '|x| / |y|, where |x| is the number of bits in the original x and |y| in the compressed y.', slide: '8L12', aliases: ['compression ratio', 'compression ratios'] },
+  'fixed-length-code': { name: 'Fixed-length code', short: 'A binary code in which every character gets a code word of the same length (3 bits for 6 characters on 8L16).', slide: '8L16', aliases: ['fixed-length code', 'fixed-length'] },
+  'prefix-free-code': { name: 'Prefix-free code', short: 'A code in which no codeword is a prefix of another codeword. Each code string has a unique parse: one-pass decoding, no "end of character" sign.', slide: '8L18', aliases: ['prefix-free code', 'prefix-free codes', 'prefix-free'] },
+  'huffman-coding': { name: 'Huffman coding', short: 'Uses the frequencies of the symbols in a string to build a variable-length prefix-free code; more frequent symbols get shorter codes.', slide: '8L19', aliases: ['Huffman coding', 'Huffman code', 'Huffman codes'] },
+  'code-tree': { name: 'Tree representation of a binary code', short: 'Every binary prefix-free code is a binary tree: left edges are 0, right edges 1, each leaf is a character, and the path to the leaf is its code word.', slide: '8L21', aliases: ['binary tree', 'coding tree'] },
+  'tree-cost': { name: 'The cost of a tree B(T)', short: 'B(T) = Σₐ p(a)·d_T(a): p(a) is the frequency of a, d_T(a) its depth in T (the length of its code word).', slide: '8L23', aliases: ['cost of the tree', 'cost of a tree'] },
+  'huffman-algorithm': { name: "Huffman's algorithm", short: 'Start with |C| one-vertex trees, p = the frequencies. Repeat |C| − 1 times: a new vertex v gets as children the two roots u₁, u₂ with minimal p, and p(v) = p(u₁) + p(u₂).', slide: '8L25', aliases: ["Huffman's algorithm", 'Huffman algorithm'] },
+  'full-binary-tree': { name: 'Full binary tree', short: 'A binary tree in which each internal node has two children. An optimal code is always represented by one.', slide: '8L31', aliases: ['full binary tree', 'full tree'] },
+  mst: { name: 'Minimum spanning tree (MST)', short: 'Input: an undirected connected graph G = (V, E) with costs c: E → R. Output: a spanning tree T that minimizes c(T) = Σ_{e∈T} c(e).', slide: '8L40', aliases: ['minimum spanning tree', 'minimum spanning trees', 'MST', 'MSTs'] },
+  cut: { name: 'Cut', short: 'A partition of the vertices into two disjoint subsets U and V ∖ U: the cut induced by U.', slide: '8L42', aliases: ['cut induced by'] },
+  'cut-edges': { name: 'Cut-edges', short: 'For a given cut U: the edges that have one endpoint in U and one endpoint in V ∖ U.', slide: '8L43', aliases: ['cut-edges', 'cut-edge'] },
+  'blue-rule': { name: 'The blue rule', short: 'Find a cut with no crossing blue edge. Color blue the cheapest black edge in the cut.', slide: '8L45', aliases: ['blue rule'] },
+  'red-rule': { name: 'The red rule', short: 'Find a cycle with no red edge. Color red the most expensive black edge in the cycle.', slide: '8L45', aliases: ['red rule'] },
+  kruskal: { name: "Kruskal's algorithm", short: 'Sort the edges by increasing cost; T empty; for each edge e in increasing order: if adding e does not form a cycle, add e to T.', slide: '8L72', aliases: ['Kruskal', "Kruskal's algorithm"] },
+};
