@@ -461,3 +461,46 @@ No checklist yet; connect it with /connect-checklist 7. Slide 7R1 (title) has no
 
 
 No checklist yet; connect it with /connect-checklist 8. Slides 8L1 and 8R1 (titles) and 8R2 (agenda) have no content; 8L2–8L4 review Lecture 7. 8L64–8L71 repeat 8L56–8L63 in Hebrew. The doughnut example of the animation and the letters A–H on the graph of 8R44 are added.
+
+## Week 9: Minimum Spanning Trees (Part 2): Union/Find, Prim
+
+### Part A: Lecture 9
+
+| # | Entry | Slides | Type | Checklist |
+|---|---|---|---|---|
+| 257 | Review of lecture 8: Huffman, MST and Kruskal | 9L2 9L3 9L4 9L5 9L6 9L7 9L8 | recap |  |
+| 258 | Disjoint Union / Find: names, Union and Find | 9L10 9L11 9L12 9L13 | exercise |  |
+| 259 | Warm up: maze construction, and what a good maze is | 9L14 9L15 9L16 9L17 9L18 9L19 9L20 |  |  |
+| 260 | The maze construction algorithm | 9L21 9L22 9L23 9L24 9L25 9L26 | algorithm, exercise |  |
+| 261 | Kruskal with Disjoint Union / Find | 9L27 9L28 9L29 9L30 9L31 | algorithm, exercise |  |
+| 262 | Amortized complexity and Kruskal's running time | 9L32 9L33 |  |  |
+| 263 | Prim's algorithm: the blue rule on one growing tree | 9L34 9L35 9L36 9L37 9L38 9L39 9L40 9L41 9L42 | algorithm, exercise |  |
+| 264 | Data structures for Prim: the best-edge array and a priority queue | 9L43 9L44 | exercise |  |
+| 265 | Evaluation of Prim | 9L46 |  |  |
+| 266 | Prim's algorithm: the pseudo-code | 9L47 | algorithm |  |
+| 267 | Kruskal vs Prim | 9L48 |  |  |
+| 268 | Sample problem 1: is the path in every MST cheap? | 9L50 9L51 9L52 | exercise |  |
+| 269 | Sample problem 2: edges of maximal weight in an MST | 9L53 9L54 9L55 9L56 | algorithm, exercise |  |
+
+### Part B: Recitation 9
+
+| # | Entry | Slides | Type | Checklist |
+|---|---|---|---|---|
+| 270 | The MST problem and the blue and red rules | 9R4 9R5 | recap |  |
+| 271 | Kruskal with a disjoint-set, on the recitation graph | 9R6 9R7 9R8 9R9 9R10 9R11 9R12 9R13 9R14 9R15 9R16 9R17 9R18 | algorithm, exercise |  |
+| 272 | Kruskal's time complexity | 9R19 | recap |  |
+| 273 | Exercise 1: the most yellow MST | 9R20 9R21 9R33 | algorithm, exercise |  |
+| 274 | Exercise 1: why the algorithm is correct | 9R22 9R23 9R24 9R25 9R26 9R27 9R28 9R29 9R30 9R31 9R32 |  |  |
+| 275 | Exercise 2: every MST is the result of some run of Kruskal | 9R34 9R35 | exercise |  |
+| 276 | Exercise 3: the same order of weights gives the same MSTs | 9R36 9R37 | exercise |  |
+| 277 | Exercise 4: the same number of edges of every weight | 9R38 9R39 9R40 |  |  |
+| 278 | Prim on the recitation graph | 9R41 9R42 9R43 9R44 9R45 9R46 9R47 9R48 9R49 9R50 | algorithm, exercise |  |
+| 279 | Prim: correctness, data structures and time | 9R51 9R52 9R53 | recap |  |
+| 280 | Exercise 5: a maximum spanning tree | 9R54 9R55 9R56 | algorithm, exercise |  |
+| 281 | Exercise 6: the lightest set E′ whose removal leaves a tree | 9R57 9R58 | algorithm |  |
+
+### Week 9 checklist
+
+
+
+No checklist yet; connect it with /connect-checklist 9. Slides 9L1 and 9R1 (titles), 9L9 and 9L49 ("Quiz Time"), 9L45 (a cartoon titled "Evaluation of Prim"), 9R2 and 9R3 (last week, this week) have no content. 9L2–9L8 review Lecture 8.

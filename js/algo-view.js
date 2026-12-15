@@ -160,6 +160,7 @@
       run = cfg.build(presetId, modeId, swState);
       setPanels(run.panels);
       syncSwitches();
+      root.classList.toggle('wrap-code', !!run.wrapCode);   // code lines that are whole sentences of a slide
       const p = cfg.presets[presetId];
       panel.build(run.code, run.sections); buildGraph(p); buildArrays(); buildChapters();
 

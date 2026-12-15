@@ -529,6 +529,36 @@ window.Exercises = (function () {
       kruskalWeights: [1, 3, 4, 5, 7, 9, 11, 12, 15], kruskal: [true, true, true, true, true, true, false, false, true] },
   });
 
+  /* Week 9 */
+  const w = s => s.split(' ');
+  const kruskalNodes = '1,80,63 2,270,30 3,460,88 7,250,137 6,40,211 5,250,260 4,432,211';
+  const kruskalEdges = ['7-4', '2-1', '7-5', '5-6', '5-4', '1-6', '2-7', '2-3', '3-4', '1-5'], kruskalWeights = [0, 1, 1, 2, 2, 3, 3, 3, 4, 4];
+  Object.assign(G, {
+    /* prefer = the name that stays when two sets of equal size are united, as 9L27 draws the sets
+       (7 for {7,4}, 1 for {2,1}); primPrefer = the tied edge / vertex Prim takes on 9L37 */
+    '9L8': { title: 'The lecture graph (slide 8)', directed: false, nodes: nodes(kruskalNodes), edges: pairs(kruskalEdges), weights: kruskalWeights, prefer: ['7', '1'], start: '1', primEdge: ['2', '7'] },
+    /* the same graph with some edges yellow: the coloring is added, no slide has it */
+    '9L8y': { title: 'The lecture graph, some edges yellow (added)', directed: false, nodes: nodes(kruskalNodes), edges: pairs(kruskalEdges), weights: kruskalWeights, yellow: pairs(['2-7', '5-6', '3-4', '1-5']) },
+    '9R7': { title: 'The recitation graph (slide 7)', directed: false, nodes: nodes('d,180,30 c,320,30 e,40,145 a,180,145 b,320,145 f,180,260 g,320,260 h,460,260'),
+      edges: pairs(['d-c', 'd-b', 'c-b', 'e-d', 'a-b', 'a-f', 'e-f', 'f-g', 'g-h']), weights: [11, 12, 3, 7, 5, 1, 9, 15, 4], prefer: ['a', 'b', 'g', 'd'], start: 'e',
+      /* 9R8–9R18: the sets after each edge of the sorted list */
+      slideSets: ['af b c d e g h', 'af bc d e g h', 'af bc gh d e', 'abcf gh d e', 'abcf gh de', 'abcdef gh', 'abcdef gh', 'abcdef gh', 'abcdefgh'] },
+    '9R20': { title: 'The example graph (slide 20)', directed: false, nodes: nodes('1,150,60 2,370,145 3,220,245'), edges: pairs(['1-2', '1-3', '2-3']), weights: [1, 1, 1], yellow: pairs(['1-2', '2-3']) },
+    '9R36': { title: 'The example of slide 36', directed: false, nodes: nodes('a,250,50 b,120,240 c,380,240'), edges: pairs(['a-b', 'a-c', 'b-c']), weights: [3, 5, 8], weights2: [1, 9, 10] },
+    '9L11': { title: 'The sets of slides 11–13', sets: [['5', '3 5 7'], ['8', '4 2 8'], ['9', '9'], ['1', '1 6']].map(([name, m]) => ({ name, members: w(m) })) },
+    /* The mazes of 9L16–9L26: `open` = the inner walls missing on the slide, read off the drawing */
+    '9L18': { title: 'The maze with a cycle (slide 18)', rows: 6, cols: 6, open: w('1,2 2,8 7,8 7,13 8,9 8,14 9,15 11,17 13,19 14,20 15,16 15,21 20,26 21,22 22,23 23,29 24,30 26,27 26,32 29,30 29,35 32,33 33,34 34,35 35,36') },
+    '9L19': { title: 'A good solution (slide 19)', rows: 6, cols: 6, open: w('1,2 2,8 3,4 4,5 5,6 6,12 7,8 7,13 8,9 9,10 10,11 11,17 12,18 13,19 14,15 14,20 15,16 15,21 16,17 18,24 20,26 22,23 23,29 24,30 25,31 26,27 27,28 27,33 29,30 29,35 31,32 32,33 33,34 34,35 35,36') },
+    '9L23': { title: 'From slide 23', rows: 6, cols: 6, names: w('7 17 20 16 34'), open: w('7,13 33,34 14,20 7,8 34,35 15,16 11,17 13,19 35,36 8,9 20,26 2,8 32,33 29,35 1,2 15,21 29,30 26,27 24,30 23,29 22,23'),
+      /* `open` is listed in an order whose unions give the slide's names.
+         (8,14) and (19,20) are the slides' picks; the order of the rest is added. It ends at 9L26. */
+      order: w('8,14 19,20 3,9 9,10 25,31 4,5 10,11 16,17 14,15 12,18 21,22 6,12 18,24 17,18 25,26 31,32 5,6 27,28'),
+      end: w('1,2 2,8 3,9 4,5 5,6 6,12 7,8 7,13 8,9 8,14 9,10 10,11 11,17 12,18 13,19 14,20 15,16 15,21 16,17 18,24 20,26 21,22 22,23 23,29 24,30 25,26 25,31 26,27 27,28 29,30 29,35 32,33 33,34 34,35 35,36') },
+    /* From all 60 walls (9L21) to 9L23, in an added order, then as above */
+    '9L21': { title: 'From the start, slide 21 (added order)', rows: 6, cols: 6, names: w('7 17 20 16 34'), open: [],
+      order: w('7,13 33,34 14,20 7,8 34,35 15,16 11,17 13,19 35,36 8,9 20,26 2,8 32,33 29,35 1,2 15,21 1,7 29,30 26,27 24,30 23,29 22,23 8,14 19,20 3,9 9,10 25,31 4,5 10,11 16,17 14,15 12,18 21,22 6,12 18,24 17,18 25,26 31,32 5,6 27,28') },
+  });
+
   /* Exercises 1 and 7: the tree DFS produced, and the candidates the slide offers.
      Each tree is drawn with the slide's layout. Which candidates are possible is computed. */
   const treeQuestions = {
@@ -5395,6 +5425,417 @@ window.Exercises = (function () {
   const huffmanBuildR = host => { huffmanBuild(host); const s = host.querySelector('select'); s.value = '8R5'; s.dispatchEvent(new Event('change')); };
 
 
+  /* ------------------------------------------------------------------------
+     Week 9: disjoint sets, mazes, Kruskal with Find, Prim, ties
+     ------------------------------------------------------------------------ */
+  const exBox = (host, title, hint, body) => {
+    host.innerHTML = `<div class="ex"><p class="ex-title">${title}</p><p class="ex-hint">${hint}</p>${body}<div class="ex-msg" aria-live="polite"></div></div>`;
+    const q = r => host.querySelector(`[data-${r}]`);
+    return { q, msg: host.querySelector('.ex-msg') };
+  };
+  const setStr = m => `{${m.join(',')}}`;
+  const idx9 = (w, [a, b]) => w.findIndex(([x, y]) => (x === a && y === b) || (x === b && y === a));
+
+  /* 9L11–9L13: Find and Union by hand */
+  function dufByHand(host) {
+    const { q, msg } = exBox(host, 'Try it: Find and Union', 'Choose an operation. Find: click an element, then click the answer (the name of its set). Union: click the names of two sets.',
+      '<div class="ex-controls" data-c></div><div data-sets></div>');
+    let sets, mode = 'find', first = null, tint;
+    const p = SetsView.panel(q('sets'), { onPick: pick });
+    const draw = (hl = {}, ms = 480) => { tint = L.dufTints(tint, sets); p.render(sets, Object.assign({ tint }, hl), ms); };
+    const ofName = n => sets.find(s => s.name === n);
+    function start() { sets = G['9L11'].sets.map(s => ({ name: s.name, members: s.members.slice() })); tint = null; first = null; draw({}, 0); say(msg, 'The sets of 9L11. The underlined member is the name of its set. Try Union(5,1), then Find(1) and Find(4), as on 9L12 and 9L13.'); }
+    const seg = document.createElement('div');
+    seg.className = 'seg small'; seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Operation');
+    seg.innerHTML = '<button type="button" data-m="find" aria-pressed="true">Find(x)</button><button type="button" data-m="union" aria-pressed="false">Union(x,y)</button>';
+    seg.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      mode = b.dataset.m; first = null; draw();
+      seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      say(msg, mode === 'find' ? 'Find(x): click the element x.' : 'Union(x,y): click the name of the first set.');
+    });
+    function pick(x, e) {
+      const name = L.dufFind(sets, x);
+      if (mode === 'find') {
+        if (first == null) { first = x; draw({ find: [x] }); pop(e); say(msg, `Find(${x}) = ? Click the element it returns.`); return; }
+        const right = L.dufFind(sets, first), asked = first;
+        if (x === right) { first = null; draw({ find: [asked], names: [right] }); pop(e); say(msg, `Right: Find(${asked}) = ${right}, the name of the set ${setStr(ofName(right).members)} that contains ${asked}.`, 'ok'); } else {
+          shake(e);
+          say(msg, name === right ? `${x} is in the same set as ${asked}, but it is not the set's name. The name is the underlined member.` : `${x} is not even in the set of ${asked}. Find(${asked}) returns the name of the set containing ${asked}.`, 'fail');
+        }
+        return;
+      }
+      if (x !== name) { shake(e); say(msg, `${x} is not a name: its set ${setStr(ofName(name).members)} is named ${name}. Union takes the names of two sets, so to unite the set of ${x} call Union(Find(${x}), …), that is, use ${name}.`, 'fail'); return; }
+      if (first == null) { first = x; draw({ names: [x] }); pop(e); say(msg, `Union(${x}, ?): click the name of the second set.`); return; }
+      if (x === first) { shake(e); say(msg, `Union(${x},${x}): both names are the same set. Union takes two different, disjoint sets.`, 'fail'); return; }
+      const r = L.dufUnion(sets, first, x), a = first; first = null; sets = r.sets;
+      draw({ names: [r.keep] }, 700);
+      say(msg, `Union(${a},${x}): the members of ${r.gone} moved, and the united set ${setStr(ofName(r.keep).members)} is named ${r.keep}${r.tie ? ' (the sets were equally large, so either name would do)' : ' (this site keeps the name of the larger set, as happens in the slides\' examples; the slides state no rule)'}. ${sets.length === 1 ? 'One set is left; press Restart to go again.' : `${sets.length} sets are left.`}`, 'ok');
+    }
+    q('c').append(seg, makeBtn('Restart', null, start));
+    start();
+  }
+
+  /* 9L22: knock the next wall down, or keep it */
+  function mazeByHand(host) {
+    const { q, msg } = exBox(host, 'Try it: build a maze', "The next wall of E' is highlighted. Knock it down, or keep it because there is already a path between its two cells. Cells of one set share a color.",
+      '<div class="ex-controls" data-c></div><div class="ex-controls" data-act></div><div data-maze></div><p class="strip-name">S: the sets of connected cells</p><div data-sets></div>');
+    let g, sets, tint, removed, order, at, mz, timer, key = '9L23';
+    const p = SetsView.panel(q('sets'));
+    const next = () => (sets.length > 1 ? order[at] : null);
+    const draw = (hl = {}, ms = 420) => {
+      tint = L.dufTints(tint, sets);
+      p.render(sets, Object.assign({ tint }, hl), ms);
+      mz.setOpen(removed);
+      if (next()) mz.setWall(next(), 'cur'); else L.mazeWalls(6, 6).filter(x => !removed.includes(x)).forEach(x => mz.setWall(x, 'left'));
+      mz.setCells(SetsView.colorOf(sets, tint), next() ? next().split(',') : []);
+    };
+    const ask = () => `Next: (${next()}). Knock it down or keep it?`;
+    function start() {
+      clearTimeout(timer);
+      if (key === 'random') {
+        const all = L.mazeWalls(6, 6);
+        for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
+        g = { open: [], order: all, names: [] };
+      } else g = G[key];
+      const r = L.mazeRun(6, 6, [], g.open, g.names);
+      sets = r.sets; removed = g.open.slice(); order = g.order; at = 0; tint = null;
+      mz = SetsView.maze(q('maze'), { rows: 6, cols: 6, title: 'The maze being built' });
+      draw({}, 0);
+      say(msg, `${key === 'random' ? 'A new random shuffle of all 60 walls.' : 'The maze of 9L23; the first two walls are the slides\' picks.'} ${ask()}`);
+    }
+    const status = () => { const [x, y] = next().split(','); return { x, y, u: L.dufFind(sets, x), v: L.dufFind(sets, y) }; };
+    function apply() {
+      const { u, v } = status(), w = next(), take = u !== v;
+      let keep = null;
+      if (take) { const r = L.dufUnion(sets, u, v, g.names); sets = r.sets; keep = r.keep; removed = [...removed, w]; }
+      at++;
+      return { w, take, keep };
+    }
+    const done = () => `One set is left: the maze is done, with ${60 - removed.length} walls (green). ${removed.length} = 36 − 1 walls came down, so the cells form a tree.`;
+    function answer(knock, btn) {
+      clearTimeout(timer);
+      if (!next()) { say(msg, done()); return; }
+      const { x, y, u, v } = status(), right = u !== v;
+      if (knock !== right) {
+        shake(btn); draw({ find: [x, y], names: [u, v] });
+        say(msg, right ? `Find(${x}) = ${u} and Find(${y}) = ${v} differ: there is no path between ${x} and ${y} yet, so the wall comes down. Otherwise some cells could stay unreachable.`
+          : `Find(${x}) = Find(${y}) = ${u}: ${x} and ${y} are already connected. Removing the wall would make a cycle. Keep it.`, 'fail');
+        return;
+      }
+      const r = apply();
+      draw({ names: r.keep ? [r.keep] : [u] }, 700);
+      if (!r.take) { mz.setWall(r.w, 'keep'); timer = setTimeout(() => draw(), reduced() ? 0 : 1300); }
+      say(msg, `${r.take ? `Right: ${u} ≠ ${v}, so (${r.w}) comes down and Union(${u},${v}) gives one set named ${r.keep}.` : `Right: both cells are in the set ${u}, so (${r.w}) stays.`} ${next() ? ask() : done()}`, 'ok');
+    }
+    function skip() {
+      clearTimeout(timer);
+      if (!next()) { say(msg, done()); return; }
+      let n = 0;
+      while (next()) { const s = status(); if (s.u === s.v && n) break; apply(); n++; }
+      draw({}, 700);
+      say(msg, next() ? `The algorithm went through ${n} wall${n > 1 ? 's' : ''}. ${ask()}` : done(), next() ? '' : 'ok');
+    }
+    const sel = document.createElement('label');
+    sel.className = 'algo-field';
+    sel.innerHTML = 'Maze <select><option value="9L23">From slide 23</option><option value="random">A new random maze</option></select>';
+    sel.querySelector('select').addEventListener('change', e => { key = e.target.value; start(); });
+    q('act').append(makeBtn('Knock it down', 'mst-blue-btn', b => answer(true, b)), makeBtn('Keep it', 'mst-red-btn', b => answer(false, b)), makeBtn('Do the easy ones for me', null, skip));
+    q('c').append(sel, makeBtn('Restart', null, start));
+    start();
+  }
+
+  /* 9L31: answer both Finds, then add or skip the edge */
+  function kruskalFind(host, keys) {
+    const { q, msg } = exBox(host, 'Try it: Kruskal with Find and Union', 'For the next edge {i,j}, choose what Find(i) and Find(j) return. Then add the edge (and unite the sets), or skip it.',
+      '<div class="ex-controls" data-c></div><div class="kr-list" data-list></div><div class="ex-controls" data-act></div><div class="ex-graph"></div><p class="strip-name">The disjoint sets (names underlined)</p><div data-sets></div>');
+    const box = host.querySelector('.ex-graph'), p = SetsView.panel(q('sets'));
+    let key = keys[0], g, w, ids, run, step, gv, tint, timer, selI, selJ;
+    const nm = k => `{${w[k][0]},${w[k][1]}}`, now = () => run.steps[step], setsNow = () => (step ? run.steps[step - 1].sets : L.dufMake(ids));
+    const draw = (hl = {}, over = {}, ms = 420) => {
+      const sets = setsNow(); tint = L.dufTints(tint, sets);
+      p.render(sets, Object.assign({ tint }, hl), ms);
+      const st = Object.fromEntries(sets.flatMap(s => (tint[s.name] == null ? [] : s.members.map(x => [x, `g${(tint[s.name] % 4) + 1}`]))));
+      ids.forEach(v => gv.setNodeState(v, st[v] || ''));
+      w.forEach((e, k) => { const i = run.steps.findIndex(s => s.k === k); gv.setEdgeState(`e${k}`, over[k] || (i < step ? (run.steps[i].take ? 'mst-blue' : 'mst-red') : i === step ? 'active' : '')); });
+      q('list').innerHTML = run.sorted.map((k, i) => `<span class="seq-chip${i === step ? ' first' : ''}" data-state="${i < step ? (run.steps[i].take ? 'take' : 'skip') : ''}">${nm(k)}<small>${w[k][2]}</small></span>`).join('');
+    };
+    const fresh = () => {
+      const s = now();
+      q('act').innerHTML = '';
+      if (!s) return;
+      const field = x => { const l = document.createElement('label'); l.className = 'algo-field'; l.innerHTML = `Find(${x}) = <select><option value="">?</option>${ids.slice().sort().map(v => `<option>${v}</option>`).join('')}</select>`; q('act').append(l); return l.querySelector('select'); };
+      selI = field(s.i); selJ = field(s.j);
+      q('act').append(makeBtn('Add the edge, Union', 'mst-blue-btn', b => answer(true, b)), makeBtn('Skip the edge', 'mst-red-btn', b => answer(false, b)));
+    };
+    function start() {
+      clearTimeout(timer);
+      g = G[key]; w = wedgesOf(g); ids = idsOf(g); run = L.kruskalDuf(ids, w, null, g.prefer); step = 0; tint = null;
+      gv = gvWeighted(box, g); draw({}, {}, 0); fresh();
+      say(msg, `${g.title}. Every vertex is its own set. The first edge: ${nm(run.sorted[0])}.`);
+    }
+    function answer(take, btn) {
+      clearTimeout(timer);
+      const s = now();
+      for (const [sel, x, right] of [[selI, s.i, s.u], [selJ, s.j, s.v]]) {
+        if (!sel.value) { shake(sel); say(msg, `First choose what Find(${x}) returns.`, 'fail'); return; }
+        if (sel.value !== right) { shake(sel); draw({ find: [x] }); say(msg, `Find(${x}) is not ${sel.value}. Look for ${x} in the sets: its set is ${setStr(setsNow().find(t => t.name === right).members)}, and the name is the underlined member.`, 'fail'); return; }
+      }
+      const cyc = s.take ? null : L.pathOver(ids, w, run.steps[step].T, s.i, s.j), hot = cyc ? Object.fromEntries(cyc.edges.map(x => [x, 'mst-cyc'])) : {};
+      if (take !== s.take) {
+        shake(btn); draw({ find: [s.i, s.j], names: [s.u, s.v] }, hot);
+        say(msg, s.take ? `${s.u} ≠ ${s.v}: different sets, so ${nm(s.k)} closes no cycle. Add it and unite the sets.` : `${s.u} = ${s.v}: the same set. T already joins ${s.i} and ${s.j} by ${cyc.path.join('-')}, so ${nm(s.k)} would close a cycle. Skip it.`, 'fail');
+        return;
+      }
+      step++;
+      draw({ names: s.union ? [s.union.keep] : [s.u] }, hot, 700); fresh(); pop(gv.edgeEl(`e${s.k}`));
+      if (!s.take) timer = setTimeout(() => draw(), reduced() ? 0 : 1600);
+      const end = step === run.steps.length;
+      say(msg, `${s.take ? `Right: ${s.u} ≠ ${s.v}. ${nm(s.k)} joins T, and Union(${s.u},${s.v}) gives ${setStr(s.sets.find(t => t.name === s.union.keep).members)}, named ${s.union.keep}.` : `Right: both are in the set ${s.u}, so ${nm(s.k)} would close a cycle. Skipped.`} ${end ? `Done: T costs ${run.cost}, the cheapest of all spanning trees (${L.mstBrute(ids, w).cost}).` : `Next: ${nm(run.sorted[step])}.`}`, 'ok');
+    }
+    q('c').append(presetSelect(keys, k => { key = k; start(); }), makeBtn('Restart', null, start));
+    start();
+  }
+
+  /* 9L36: be Prim. Click the start vertex, then the cheapest edge of the cut, n − 1 times */
+  function primPick(host, keys) {
+    const { q, msg } = exBox(host, 'Try it: you are Prim', 'Click a vertex to start from. Then, again and again, click the next edge that Prim adds. When two edges tie, either is right.',
+      '<div class="ex-controls" data-c></div><div class="ex-graph"></div>');
+    const box = host.querySelector('.ex-graph');
+    let key = keys[0], g, w, ids, U, T, gv, timer;
+    const nm = k => `(${w[k][0]},${w[k][1]})`;
+    const paint = (over = {}) => { w.forEach((e, k) => gv.setEdgeState(`e${k}`, over[k] || (T.includes(k) ? 'mst-blue' : ''))); ids.forEach(v => gv.setNodeState(v, U.includes(v) ? 'g2' : '')); };
+    function start() { clearTimeout(timer); g = G[key]; w = wedgesOf(g); ids = idsOf(g); U = []; T = []; gv = gvWeighted(box, g); paint(); say(msg, `${g.title}. Click the vertex to start from.`); }
+    box.addEventListener('click', e => {
+      const nd = e.target.closest('.node'), eg = e.target.closest('.edge');
+      clearTimeout(timer);
+      if (nd) {
+        if (U.length) { shake(nd); say(msg, 'The run has started: click an edge. (Restart to choose another first vertex.)', 'fail'); return; }
+        U = [nd.dataset.id]; paint(); pop(nd);
+        say(msg, `The blue tree is {${U[0]}}, with no edges. Which edge does Prim add first?`, 'ok');
+        return;
+      }
+      if (!eg) return;
+      if (!U.length) { shake(eg); say(msg, 'First click the vertex to start from.', 'fail'); return; }
+      const k = +eg.dataset.id.slice(1);
+      if (U.length === ids.length) { say(msg, 'The tree already spans the graph. Press Restart to go again.'); return; }
+      if (T.includes(k)) { shake(eg); say(msg, `${nm(k)} is already in T.`, 'fail'); return; }
+      const cut = L.cutEdges(w, U), min = Math.min(...cut.map(x => w[x][2])), show = Object.fromEntries(cut.map(x => [x, 'mst-cut'])), [a, b, c] = w[k];
+      const bad = text => { shake(eg); paint(show); timer = setTimeout(() => paint(), reduced() ? 0 : 2600); say(msg, text, 'fail'); };
+      if (!cut.includes(k)) { bad(U.includes(a) ? `${a} and ${b} are both in the tree already, so ${nm(k)} would close a cycle. It does not cross the cut.` : `Neither ${a} nor ${b} is in the tree. Prim grows one tree, so the next edge must have exactly one endpoint in {${U.join(',')}} (dotted).`); return; }
+      if (c !== min) { bad(`${nm(k)} crosses the cut, but it costs ${c}. The cheapest edge of the cut costs ${min}. The edges of the cut are dotted.`); return; }
+      const v = U.includes(a) ? b : a, tied = cut.filter(x => x !== k && w[x][2] === min);
+      T.push(k); U.push(v); paint(); pop(eg); pop(gv.nodeEl(v));
+      const end = U.length === ids.length, cost = T.reduce((s, x) => s + w[x][2], 0);
+      say(msg, `Right: ${nm(k)}, cost ${c}, is the cheapest edge of the cut${tied.length ? ` (tied with ${tied.map(nm).join(', ')}; either choice is right)` : ''}. ${v} joins the tree. ${end ? `Done: n − 1 = ${T.length} edges, cost ${cost}, the cheapest of all spanning trees (${L.mstBrute(ids, w).cost}).` : `The cut is now induced by {${U.join(',')}}.`}`, 'ok');
+    });
+    q('c').append(presetSelect(keys, k => { key = k; start(); }), makeBtn('Restart', null, start));
+    start();
+  }
+
+  /* 9L43, 9L44: keep the best-edge array up to date when a vertex joins T */
+  function bestEdgeArray(host, keys) {
+    const { q, msg } = exBox(host, 'Try it: keep the best-edge array up to date', 'A vertex just joined T (orange). Go over its edges, one by one, and say what happens to the array.',
+      '<div class="ex-controls" data-c></div><div class="ex-graph"></div><div data-tab></div><div class="ex-controls" data-act></div>');
+    const box = host.querySelector('.ex-graph');
+    let key = keys[0], g, w, ids, run, round, at, best, gv;
+    const order = () => ids.slice().sort(), nm = k => `(${w[k][0]},${w[k][1]})`;
+    const inT = () => run.steps.slice(0, round + 1).map(s => s.u), cur = () => run.steps[round], scan = () => cur().scans[at];
+    const table = changed => {
+      const T = inT(), c = scan();
+      const cell = (v, f) => `<td class="${T.includes(v) ? 'in' : ''}${c && c.v === v ? ' now' : ''}${changed === v ? ' new' : ''}">${T.includes(v) ? '' : f(v)}</td>`;
+      q('tab').innerHTML = `<div class="tv-table-wrap"><table class="tv-codes be-table"><thead><tr><th scope="col"></th>${order().map(v => `<th scope="col">${v}</th>`).join('')}</tr></thead><tbody>
+        <tr><th scope="row">to</th>${order().map(v => cell(v, x => best[x].to || '-')).join('')}</tr><tr><th scope="row">cost</th>${order().map(v => cell(v, x => (best[x].cost === Infinity ? '∞' : best[x].cost))).join('')}</tr></tbody></table></div>`;
+      const n = changed && q('tab').querySelectorAll('td.new'); if (n) n.forEach(pop);
+    };
+    const paint = () => {
+      const T = inT(), c = scan();
+      w.forEach((e, k) => gv.setEdgeState(`e${k}`, ''));
+      ids.forEach(v => { gv.setNodeState(v, v === cur().u && c ? 'cur' : T.includes(v) ? 'g2' : ''); if (best[v].to) gv.setEdgeState(`e${best[v].k}`, T.includes(v) ? 'mst-blue' : 'mst-cyc'); });
+      if (c) { gv.setEdgeState(`e${c.k}`, 'active'); gv.setNodeState(c.v, 'target'); }
+    };
+    const ask = () => { const c = scan(), u = cur().u; return `${u} looks at ${c.v}: c(${u},${c.v}) = ${c.w}. What happens?`; };
+    function start() {
+      g = G[key]; w = wedgesOf(g); ids = idsOf(g); run = L.primPQ(ids, w, g.start, g.primEdge ? [g.primEdge[1]] : []); round = 0; at = 0;
+      best = Object.fromEntries(ids.map(v => [v, { to: null, cost: Infinity }])); best[g.start].cost = 0;
+      gv = gvWeighted(box, g); paint(); table();
+      say(msg, `${g.title}. ${g.start} is the first vertex of T. ${ask()}`);
+    }
+    function answer(what, btn) {
+      const c = scan();
+      if (!c) { say(msg, 'Every vertex is in T. Press Restart to go again.'); return; }
+      const u = cur().u, right = !c.inQ ? 'in' : c.update ? 'up' : 'no', old = c.old === Infinity ? '∞' : c.old;
+      const why = right === 'in' ? `${c.v} is already in T, so it has no entry to update` : right === 'up' ? `c(${u},${c.v}) = ${c.w} < ${old}, so (${u},${c.v}) is now the cheapest edge from ${c.v} to T` : `c(${u},${c.v}) = ${c.w} is not less than ${old}, so the entry of ${c.v} stays`;
+      if (what !== right) { shake(btn); say(msg, `Not so: ${why}.`, 'fail'); return; }
+      if (right === 'up') best[c.v] = { to: u, cost: c.w, k: c.k };
+      at++;
+      let text = `Right: ${why}.${right === 'up' ? ` to = ${u}, cost = ${c.w}. In the priority queue this is a decrease-key.` : ''}`;
+      if (!scan()) {
+        if (round + 1 < run.steps.length) { round++; at = 0; const n = cur().u; text += ` All edges of ${u} were checked. Now extract-min: ${n}, with cost ${best[n].cost}, joins T by the edge (${best[n].to},${n}). ${ask()}`; } else { const sum = ids.reduce((s, v) => s + best[v].cost, 0); text += ` All vertices are in T. The tree costs ${sum}, the cheapest of all spanning trees (${L.mstBrute(ids, w).cost}).`; }
+      } else text += ` ${ask()}`;
+      paint(); table(right === 'up' ? c.v : null);
+      say(msg, text, 'ok');
+    }
+    q('act').append(makeBtn('Update its entry', 'mst-blue-btn', b => answer('up', b)), makeBtn('Leave it: not cheaper', null, b => answer('no', b)), makeBtn('Leave it: already in T', null, b => answer('in', b)));
+    q('c').append(presetSelect(keys, k => { key = k; start(); }), makeBtn('Restart', null, start));
+    start();
+  }
+
+  /* 9L50: a cheap a–b path in G ⇒ the a–b path of every MST is cheap */
+  function cheapPath(host, keys) {
+    const { q, msg } = exBox(host, 'Try it: is the path in every MST cheap?', 'Click two vertices a and b. Then say whether the a–b path must consist of cheap edges in every MST.',
+      '<div class="ex-controls" data-c></div><div class="ex-graph"></div><div class="ex-controls" data-act></div>');
+    const box = host.querySelector('.ex-graph');
+    let key = keys[0], g, w, ids, gv, pick = [], limit, sel;
+    const limits = { '9R7': [10, 6, 4], '9L8': [3, 2] };
+    const cheap = k => w[k][2] < limit;
+    const paint = (over = {}) => { w.forEach((e, k) => gv.setEdgeState(`e${k}`, over[k] || (cheap(k) ? '' : 'gone'))); ids.forEach(v => gv.setNodeState(v, pick.includes(v) ? 'cur' : '')); };
+    function start() {
+      g = G[key]; w = wedgesOf(g); ids = idsOf(g); pick = []; gv = gvWeighted(box, g);
+      sel.innerHTML = limits[key].map(x => `<option>${x}</option>`).join(''); limit = limits[key][0]; paint();
+      say(msg, `${g.title}. An edge is cheap if its weight is less than ${limit}; the other edges are dashed. Click a and b.`);
+    }
+    box.addEventListener('click', e => {
+      const nd = e.target.closest('.node'); if (!nd) return;
+      const v = nd.dataset.id;
+      if (pick.length === 2) pick = [];
+      if (pick.includes(v)) { shake(nd); say(msg, 'b must be a different vertex.', 'fail'); return; }
+      pick.push(v); paint(); pop(nd);
+      say(msg, pick.length === 1 ? `a = ${v}. Now click b.` : `a = ${pick[0]}, b = ${v}. Is the a–b path cheap in every MST?`);
+    });
+    function answer(yes, btn) {
+      if (pick.length < 2) { shake(btn); say(msg, 'First click two vertices.', 'fail'); return; }
+      const [a, b] = pick, light = w.map((e, k) => k).filter(cheap), p = L.pathOver(ids, w, light, a, b), trees = L.mstBrute(ids, w).trees;
+      const inTree = trees.map(t => L.pathOver(ids, w, t, a, b)), allCheap = inTree.every(x => x.edges.every(cheap)), ok = yes === allCheap;
+      if (!ok) shake(btn);
+      paint(Object.fromEntries([...trees[0].map(k => [k, 'mst-blue']), ...inTree[0].edges.map(k => [k, 'mst-cyc'])]));
+      inTree[0].edges.forEach(k => pop(gv.edgeEl(`e${k}`)));
+      const paths = [...new Set(inTree.map(x => x.path.join('-')))].join(' or ');
+      say(msg, `${ok ? 'Right' : 'Not so'}: ${p.path ? `${p.path.join('-')} is a path of cheap edges in G, so after Kruskal considers all cheap edges, ${a} and ${b} are already connected` : `no path of cheap edges joins ${a} and ${b} in G, so every ${a}–${b} path, also in a tree, has an edge of weight at least ${limit}`}. The path in ${trees.length > 1 ? 'the MSTs' : 'the MST'}: ${paths} (highlighted${trees.length > 1 ? ' in one MST' : ''}), with weight${inTree[0].edges.length > 1 ? 's' : ''} ${inTree[0].edges.map(k => w[k][2]).join(', ')}.`, ok ? 'ok' : 'fail');
+    }
+    const lab = document.createElement('label');
+    lab.className = 'algo-field'; lab.innerHTML = 'Cheap means less than <select></select>';
+    sel = lab.querySelector('select');
+    sel.addEventListener('change', () => { limit = +sel.value; pick = []; paint(); say(msg, `An edge is now cheap if its weight is less than ${limit}. Click a and b.`); });
+    q('act').append(makeBtn('Yes, in every MST', null, b => answer(true, b)), makeBtn('No', null, b => answer(false, b)));
+    q('c').append(presetSelect(keys, k => { key = k; start(); }), lab, makeBtn('Restart', null, start));
+    start();
+  }
+
+  /* 9L54: predict how many edges of maximal weight every MST has */
+  function maxEdgeCount(host, keys) {
+    const { q, msg } = exBox(host, 'Try it: how many edges of weight α?', 'α is the maximal weight; its edges are dotted. How many edges of weight α does every MST have? Remove them in your head and count the components.',
+      '<div class="ex-controls" data-c></div><div class="ex-graph"></div><div class="ex-controls" data-act></div>');
+    const box = host.querySelector('.ex-graph');
+    let key = keys[0], g, w, ids, gv, r;
+    function start() {
+      g = G[key]; w = wedgesOf(g); ids = idsOf(g); r = L.maxWeightCount(ids, w); gv = gvWeighted(box, g);
+      w.forEach((e, k) => gv.setEdgeState(`e${k}`, e[2] === r.alpha ? 'mst-cut' : ''));
+      q('act').innerHTML = '<span class="ex-q">Every MST has</span>';
+      for (let i = 0; i <= 3; i++) q('act').append(makeBtn(String(i), null, b => answer(i, b)));
+      say(msg, `${g.title}. α = ${r.alpha}.`);
+    }
+    function answer(n, btn) {
+      const ok = n === r.answer;
+      if (!ok) shake(btn);
+      w.forEach((e, k) => gv.setEdgeState(`e${k}`, e[2] === r.alpha ? 'gone' : ''));
+      r.comps.forEach((c, i) => c.forEach(v => { gv.setNodeState(v, `g${(i % 4) + 1}`); pop(gv.nodeEl(v)); }));
+      const trees = L.mstBrute(ids, w).trees.length;
+      say(msg, `${ok ? 'Right' : 'Not so'}: without the edges of weight ${r.alpha} there ${r.x === 1 ? 'is 1 component' : `are x = ${r.x} components`} (colored): ${r.comps.map(setStr).join(', ')}. Joining them takes x − 1 = ${r.answer} edge${r.answer === 1 ? '' : 's'} of weight ${r.alpha}. ${trees === 1 ? 'The only MST has' : `All ${trees} MSTs have`} exactly that many.`, ok ? 'ok' : 'fail');
+    }
+    q('c').append(presetSelect(keys, k => { key = k; start(); }), makeBtn('Restart', null, start));
+    start();
+  }
+
+  /* Kruskal in your own order: click the edges one by one. goal 'yellow' (9R21: ties go to yellow
+     edges), 'tree' (9R34: steer the ties so that Kruskal finds the chosen MST), 'max' (9R55: the
+     order of w′ = C − w, so the heaviest edge first; the end shows E′ of 9R58). */
+  function orderRun(host, o) {
+    const { q, msg } = exBox(host, o.title, o.hint, '<div class="ex-controls" data-c></div><div class="ex-graph"></div><p class="strip-name">The order so far</p><div class="kr-list" data-list></div>');
+    const box = host.querySelector('.ex-graph');
+    let key = o.keys[0], target = 0, g, w, ids, gv, seen, T, yellow, all, timer, C, pickTree;
+    const nm = k => `(${w[k][0]},${w[k][1]})`, isY = k => yellow.includes(k), cost = t => t.reduce((s, k) => s + w[k][2], 0);
+    const base = k => { const x = seen.find(s => s.k === k); return x ? (x.take ? (isY(k) ? 'yel-in' : 'mst-blue') : isY(k) ? 'yel-out' : 'mst-red') : isY(k) ? 'yel' : ''; };
+    const paint = (over = {}) => { w.forEach((e, k) => gv.setEdgeState(`e${k}`, over[k] || base(k))); q('list').innerHTML = seen.map(s => `<span class="seq-chip${isY(s.k) ? ' yel' : ''}" data-state="${s.take ? 'take' : 'skip'}">${nm(s.k)}<small>${w[s.k][2]}${o.goal === 'max' ? ` · w′ ${C - w[s.k][2]}` : ''}</small></span>`).join('') || '<span class="tv-none">nothing yet</span>'; };
+    function start() {
+      clearTimeout(timer);
+      g = G[key]; w = wedgesOf(g); ids = idsOf(g); seen = []; T = []; all = L.mstBrute(ids, w); C = Math.max(...g.weights) + 1;
+      if (o.goal === 'tree') {
+        pickTree.innerHTML = all.trees.map((t, i) => `<option value="${i}">MST ${i + 1} of ${all.trees.length}</option>`).join('');
+        if (target >= all.trees.length) target = 0;
+        pickTree.value = target; yellow = all.trees[target];
+      } else yellow = o.goal === 'yellow' ? g.yellow.map(e => idx9(w, e)) : [];
+      gv = gvWeighted(box, g); paint();
+      say(msg, `${g.title}. ${o.goal === 'tree' ? `The yellow edges are the MST T = {${yellow.map(nm).join(', ')}}. Make Kruskal find it: click the edges in an order Kruskal may use.` : o.goal === 'max' ? `C = ${C}, w′(e) = ${C} − w(e). Click the edge Kruskal considers first on w′.` : 'Click the edge Kruskal considers first.'}`);
+    }
+    const finish = () => {
+      if (o.goal === 'yellow') { const n = t => t.filter(isY).length; return `Done: an MST of weight ${cost(T)} with ${n(T)} yellow edges, the most any MST of this graph has (${Math.max(...all.trees.map(n))}).`; }
+      if (o.goal === 'tree') return `Done: this run of Kruskal found exactly T, weight ${cost(T)}.`;
+      const rest = w.map((e, k) => k).filter(k => !T.includes(k)), total = g.weights.reduce((s, x) => s + x, 0);
+      return `Done: a maximum spanning tree, w(T) = ${cost(T)} (the heaviest of all spanning trees weighs ${L.maxSpanningBrute(ids, w).cost}). The edges left out are E′ = {${rest.map(nm).join(', ')}}, the lightest possible: w(E′) = ${total} − ${cost(T)} = ${total - cost(T)}.`;
+    };
+    box.addEventListener('click', e => {
+      const eg = e.target.closest('.edge'); if (!eg) return;
+      clearTimeout(timer);
+      const k = +eg.dataset.id.slice(1), left = w.map((x, i) => i).filter(i => !seen.some(s => s.k === i));
+      if (!left.length) { say(msg, `${finish()} Press Restart to go again.`); return; }
+      if (!left.includes(k)) { shake(eg); say(msg, `${nm(k)} was already considered.`, 'fail'); return; }
+      const key9 = i => (o.goal === 'max' ? C - w[i][2] : w[i][2]), min = Math.min(...left.map(key9)), tied = left.filter(i => key9(i) === min);
+      const bad = (text, hot = []) => { shake(eg); paint(Object.fromEntries(hot.map(x => [x, 'active']))); timer = setTimeout(() => paint(), reduced() ? 0 : 2400); say(msg, text, 'fail'); };
+      if (!tied.includes(k)) { bad(o.goal === 'max' ? `w′${nm(k)} = ${C - w[k][2]}, but an edge with w′ = ${min} (w = ${C - min}) is still waiting. Kruskal goes by increasing w′, so by decreasing w.` : `${nm(k)} weighs ${w[k][2]}, but an edge of weight ${min} is still waiting. Kruskal goes by increasing weight.`, tied); return; }
+      const cyc = L.pathOver(ids, w, T, w[k][0], w[k][1]), take = !cyc.path, ty = tied.filter(isY);
+      if (o.goal === 'yellow' && !isY(k) && ty.length) { bad(`A tie: ${ty.map(nm).join(', ')} also weigh${ty.length === 1 ? 's' : ''} ${min} and ${ty.length === 1 ? 'is' : 'are'} yellow. Ties are broken in favor of yellow edges.`, ty); return; }
+      if (o.goal === 'tree' && !isY(k) && take) { bad(`${nm(k)} is not in T, and it closes no cycle yet, so Kruskal would add it and miss T. First take the edge${ty.length > 1 ? 's' : ''} of T with the same weight: ${ty.map(nm).join(', ')}.`, ty); return; }
+      seen.push({ k, take }); if (take) T.push(k);
+      paint(take ? {} : Object.fromEntries(cyc.edges.map(x => [x, 'mst-cyc']))); pop(eg);
+      if (!take) timer = setTimeout(() => paint(), reduced() ? 0 : 1600);
+      const end = seen.length === w.length;
+      if (end && o.goal === 'max') timer = setTimeout(() => paint(Object.fromEntries(w.map((x, i) => i).filter(i => !T.includes(i)).map(i => [i, 'mst-cyc']))), reduced() ? 0 : 1600);
+      say(msg, `Right: ${nm(k)}, weight ${w[k][2]}${o.goal === 'max' ? `, w′ = ${C - w[k][2]}` : ''}. ${take ? 'It closes no cycle and joins T.' : `It closes the cycle ${[...cyc.path, cyc.path[0]].join('-')}, so Kruskal skips it.`} ${end ? finish() : ''}`.trim(), 'ok');
+    });
+    q('c').append(presetSelect(o.keys, k => { key = k; target = 0; start(); }));
+    if (o.goal === 'tree') {
+      const l = document.createElement('label'); l.className = 'algo-field'; l.innerHTML = 'T = <select></select>'; pickTree = l.querySelector('select');
+      pickTree.addEventListener('change', () => { target = +pickTree.value; start(); }); q('c').append(l);
+    }
+    q('c').append(makeBtn('Restart', null, start));
+    start();
+  }
+  const yellowPick = host => orderRun(host, { goal: 'yellow', keys: ['9R20', '9L8y'], title: 'Try it: the most yellow MST', hint: 'Click the edges in the order the algorithm considers them. Each one joins T unless it closes a cycle.' });
+  const orderForTree = host => orderRun(host, { goal: 'tree', keys: ['9L8', '9R20'], title: 'Try it: make Kruskal find this MST', hint: 'Edges of equal weight may come in any order. Choose the order so that Kruskal ends with the yellow tree.' });
+  const maxTree = host => orderRun(host, { goal: 'max', keys: ['9R7', '9L8'], title: 'Try it: build a maximum spanning tree', hint: 'Run Kruskal on w′ = C − w: click the edges by increasing w′. The edges show the original weights w.' });
+
+  /* 9R36: change w′ and see whether it still orders the edges as w does */
+  function weightOrder(host) {
+    const { q, msg } = exBox(host, 'Try it: does w′ keep the order of w?', 'Change the weights w′, then say whether the condition w(e₁) ≤ w(e₂) ⇔ w′(e₁) ≤ w′(e₂) holds for every two edges.',
+      '<div class="ex-controls" data-c></div><div class="mz-figs"><figure><div class="ex-graph" data-g1></div><figcaption>w</figcaption></figure><figure><div class="ex-graph" data-g2></div><figcaption>w′</figcaption></figure></div><div class="ex-controls" data-act></div>');
+    const g = G['9R36'], ids = idsOf(g), names = g.edges.map(e => e.join('')), w = wedgesOf(g);
+    const g1 = gvWeighted(q('g1'), g), g2 = gvWeighted(q('g2'), Object.assign({}, g, { weights: g.weights2 }));
+    const inputs = names.map((n, i) => {
+      const l = document.createElement('label'); l.className = 'algo-field';
+      l.innerHTML = `w′(${n}) <select>${Array.from({ length: 10 }, (_, k) => `<option>${k + 1}</option>`).join('')}</select>`;
+      const s = l.querySelector('select'); q('c').append(l);
+      s.addEventListener('change', () => { plain(); pop(g2.edgeEl(`e${i}`)); say(msg, `w′(${n}) = ${s.value}. Does the condition still hold?`); });
+      return s;
+    });
+    const cur = () => inputs.map(s => +s.value);
+    const plain = () => { cur().forEach((x, i) => { g2.setEdgeLabel(`e${i}`, x); g1.setEdgeState(`e${i}`, ''); g2.setEdgeState(`e${i}`, ''); }); };
+    function start() { inputs.forEach((s, i) => { s.value = g.weights2[i]; }); plain(); say(msg, 'The weights of 9R36: w(ab) ≤ w(ac) ≤ w(bc) and w′(ab) ≤ w′(ac) ≤ w′(bc). Does the condition hold?'); }
+    function answer(yes, btn) {
+      const w2 = cur(), r = L.sameWeightOrder(g.weights, w2), ok = yes === r.ok;
+      const t1 = L.mstBrute(ids, w).trees, t2 = L.mstBrute(ids, w.map(([a, b], i) => [a, b, w2[i]])).trees;
+      const str = t => `{${t.map(k => names[k]).join(', ')}}`, list = ts => ts.map(str).join(' and ');
+      plain(); t1[0].forEach(k => g1.setEdgeState(`e${k}`, 'mst-blue')); t2[0].forEach(k => g2.setEdgeState(`e${k}`, 'mst-blue'));
+      if (!ok) shake(btn);
+      const same = JSON.stringify(t1) === JSON.stringify(t2);
+      const rel = (x, i, j) => (x[i] < x[j] ? '<' : x[i] > x[j] ? '>' : '=');
+      say(msg, `${ok ? 'Right' : 'Not so'}: ${r.ok ? `w′ orders every two edges as w does. The MSTs are the same: ${list(t1)}.` : `w(${names[r.a]}) ${rel(g.weights, r.a, r.b)} w(${names[r.b]}), but w′(${names[r.a]}) ${rel(w2, r.a, r.b)} w′(${names[r.b]}). The MSTs of w: ${list(t1)}; of w′: ${list(t2)}${same ? '. They are the same here, but the exercise does not promise it.' : '.'}`}`, ok ? 'ok' : 'fail');
+    }
+    q('c').append(makeBtn('Back to the slide', null, start));
+    q('act').append(makeBtn('The condition holds', null, b => answer(true, b)), makeBtn('It is broken', null, b => answer(false, b)));
+    start();
+  }
+
   const whichTreeEx1 = host => whichTree(host, 'ex1');
   const whichTreeEx7 = host => whichTree(host, 'ex7');
 
@@ -5408,5 +5849,8 @@ window.Exercises = (function () {
     graphConditions, sparseBfs, fwFirstDrop, roundPaths, happyRoot,
     piTie, removeForTopo, eulerAddDirected, negFromSource, sinkhole, deBruijnStrong,
     spEveryOrSome, activityPick, supermarketPair, coinChange, jobOrder, vertexCoverPick, bfsEveryTree, bfsDfsSame, antRace,
-    huffmanBuild, huffmanBuildR, treeWalk, huffmanVerdict, fin22Table, blueRedPick, kruskalPick, kruskalPickR };
+    huffmanBuild, huffmanBuildR, treeWalk, huffmanVerdict, fin22Table, blueRedPick, kruskalPick, kruskalPickR,
+    dufByHand, mazeByHand, yellowPick, kruskalFind, primPick, bestEdgeArray, cheapPath, maxEdgeCount, orderRun,
+    kruskalFindL: h => kruskalFind(h, ['9L8']), kruskalFindR: h => kruskalFind(h, ['9R7', '9L8']), primPickL: h => primPick(h, ['9L8']), primPickR: h => primPick(h, ['9R7', '9L8']),
+    bestEdgeArrayL: h => bestEdgeArray(h, ['9L8', '9R7']), cheapPathL: h => cheapPath(h, ['9R7', '9L8']), maxEdgeCountL: h => maxEdgeCount(h, ['9L8', '9R7', '8L38']), orderForTree, maxTree, weightOrder };
 })();

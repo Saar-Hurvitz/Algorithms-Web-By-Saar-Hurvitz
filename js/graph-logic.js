@@ -1525,8 +1525,145 @@ window.GraphLogic = (function () {
     return { sorted, steps, T, cost: T.reduce((s, k) => s + wedges[k][2], 0), sortedOk: sorted.every((k, i) => i === 0 || wedges[sorted[i - 1]][2] <= wedges[k][2]) };
   }
 
+  /* ---------- Week 9: disjoint union-find, mazes, Prim, ties ---------- */
+  /* Disjoint sets (9L11): [{ name, members }]. The name is one of the members. */
+  const dufMake = ids => ids.map(v => ({ name: v, members: [v] }));
+  const dufFind = (sets, x) => { const s = sets.find(t => t.members.includes(x)); return s ? s.name : null; };
+  /* Union(u, v) (9L12): u and v are set NAMES. The larger set keeps its name, which fits every
+     Union on the slides (9L12, 9L24, 9L30); no slide states a rule. On a tie, a name listed in
+     `prefer` wins (the earlier in the list the stronger), otherwise u. Returns new sets. */
+  function dufUnion(sets, u, v, prefer = []) {
+    const a = sets.find(s => s.name === u), b = sets.find(s => s.name === v);
+    if (!a || !b || a === b) return { ok: false, sets };
+    const rank = x => (prefer.includes(x) ? prefer.indexOf(x) : Infinity);
+    const tie = a.members.length === b.members.length;
+    const keep = tie ? (rank(v) < rank(u) ? b : a) : a.members.length > b.members.length ? a : b;
+    const gone = keep === a ? b : a;
+    const merged = { name: keep.name, members: [...keep.members, ...gone.members] };
+    return { ok: true, tie, keep: keep.name, gone: gone.name, moved: gone.members.slice(), sets: sets.filter(s => s !== gone).map(s => (s === keep ? merged : s)) };
+  }
+  /* A color index for every set of more than one element, stable as sets merge: a set keeps the
+     index its name had; a new set gets the lowest index not in use. */
+  function dufTints(prev, sets) {
+    const out = {}, multi = sets.filter(s => s.members.length > 1);
+    multi.forEach(s => { if (prev && s.name in prev) out[s.name] = prev[s.name]; });
+    multi.forEach(s => { if (!(s.name in out)) { let i = 0; while (Object.values(out).includes(i)) i++; out[s.name] = i; } });
+    return out;
+  }
+  /* Kruskal with DU/F (9L31): per edge {i,j}, the two Finds, the decision and the sets after it */
+  function kruskalDuf(ids, wedges, order, prefer) {
+    const sorted = order || wedges.map((e, k) => k).sort((a, b) => wedges[a][2] - wedges[b][2] || a - b);
+    let sets = dufMake(ids);
+    const T = [], steps = [];
+    sorted.forEach(k => {
+      const [i, j] = wedges[k], u = dufFind(sets, i), v = dufFind(sets, j), take = u !== v, before = sets;
+      let un = null;
+      if (take) { un = dufUnion(sets, u, v, prefer); sets = un.sets; T.push(k); }
+      steps.push({ k, i, j, u, v, take, union: un, before, sets, T: T.slice() });
+    });
+    return { sorted, steps, T, sets, cost: T.reduce((s, k) => s + wedges[k][2], 0) };
+  }
+  /* The inner walls of a rows × cols maze (9L21), cells numbered 1.. row by row: ['1,2', '1,7', …] */
+  function mazeWalls(rows, cols) {
+    const out = [];
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const a = r * cols + c + 1;
+      if (c < cols - 1) out.push(`${a},${a + 1}`);
+      if (r < rows - 1) out.push(`${a},${a + cols}`);
+    }
+    return out;
+  }
+  /* The maze algorithm (9L22): goes through `order` (the shuffled walls) while there is more than
+     one set. `open` = walls already removed before the run starts. */
+  function mazeRun(rows, cols, order, open = [], prefer = []) {
+    let sets = dufMake(Array.from({ length: rows * cols }, (_, i) => String(i + 1)));
+    const join = w => { const [x, y] = w.split(','), r = dufUnion(sets, dufFind(sets, x), dufFind(sets, y), prefer); if (r.ok) sets = r.sets; return r; };
+    open.forEach(join);
+    const start = sets, removed = open.slice(), steps = [];
+    for (const w of order) {
+      if (sets.length === 1) break;
+      const [x, y] = w.split(','), u = dufFind(sets, x), v = dufFind(sets, y), take = u !== v, before = sets;
+      let un = null;
+      if (take) { un = join(w); removed.push(w); }
+      steps.push({ wall: w, x, y, u, v, take, union: un, before, sets, removed: removed.slice() });
+    }
+    return { start, steps, sets, removed, left: mazeWalls(rows, cols).filter(w => !removed.includes(w)) };
+  }
+  /* For every vertex outside the set `inT`: its cheapest edge to a vertex of inT (9L37, 9L43),
+     as { to, cost, k }, or null when no edge reaches inT. The first such edge in the list wins a tie. */
+  function bestEdges(ids, wedges, inT) {
+    const out = {};
+    ids.forEach(x => {
+      if (inT.includes(x)) return;
+      out[x] = null;
+      wedges.forEach(([a, b, w], k) => {
+        const to = a === x ? b : b === x ? a : null;
+        if (to != null && inT.includes(to) && (!out[x] || w < out[x].cost)) out[x] = { to, cost: w, k };
+      });
+    });
+    return out;
+  }
+  /* Prim (9L36): the cheapest edge of the cut induced by the vertices already in T, n − 1 times.
+     On a tie, an edge index listed in `prefer` is taken, otherwise the first in the list. */
+  function primRun(ids, wedges, start, prefer = []) {
+    const inT = [start], T = [], steps = [];
+    while (inT.length < ids.length) {
+      const cut = cutEdges(wedges, inT);
+      if (!cut.length) break;
+      const min = Math.min(...cut.map(k => wedges[k][2])), tied = cut.filter(k => wedges[k][2] === min);
+      const k = prefer.find(x => tied.includes(x)) ?? tied[0];
+      const [a, b] = wedges[k], u = inT.includes(a) ? a : b, v = u === a ? b : a;
+      steps.push({ k, from: u, joins: v, cut, tied, U: inT.slice() });
+      inT.push(v); T.push(k);
+    }
+    return { start, steps, T, order: inT, cost: T.reduce((s, k) => s + wedges[k][2], 0) };
+  }
+  /* Prim's pseudo-code (9L47), as written: keys in a min priority queue. `prefer` lists vertices
+     that win a tie in extract-min. Returns parent, cost and the order in which vertices leave Q. */
+  function primPQ(ids, wedges, r, prefer = []) {
+    const cost = Object.fromEntries(ids.map(v => [v, Infinity])), parent = Object.fromEntries(ids.map(v => [v, null]));
+    cost[r] = 0;
+    let Q = ids.slice();
+    const order = [], steps = [];
+    while (Q.length) {
+      const min = Math.min(...Q.map(v => cost[v])), tied = Q.filter(v => cost[v] === min);
+      const u = prefer.find(v => tied.includes(v)) ?? tied[0];
+      Q = Q.filter(v => v !== u); order.push(u);
+      const scans = [];
+      wedges.forEach(([a, b, w], k) => {
+        const v = a === u ? b : b === u ? a : null;
+        if (v == null) return;
+        const inQ = Q.includes(v), update = inQ && w < cost[v], old = cost[v];
+        if (update) { parent[v] = u; cost[v] = w; }
+        scans.push({ v, k, w, inQ, update, old });
+      });
+      steps.push({ u, tied, scans, Q: Q.slice(), cost: { ...cost }, parent: { ...parent } });
+    }
+    return { order, steps, cost, parent, total: ids.reduce((s, v) => s + cost[v], 0) };
+  }
+  /* The components left when only the edges of weight < limit are kept (9L51, 9L54) */
+  const lightComponents = (ids, wedges, limit) => components(ids, wedges.filter(e => e[2] < limit).map(([a, b]) => [a, b]), false);
+  /* Sample problem 2 (9L54): x − 1, where x = the components without the edges of maximal weight */
+  function maxWeightCount(ids, wedges) {
+    const alpha = Math.max(...wedges.map(e => e[2])), comps = lightComponents(ids, wedges, alpha);
+    return { alpha, comps, x: comps.length, answer: comps.length - 1 };
+  }
+  /* Most yellow MST (9R21): sort by weight, ties in favor of yellow edges (then list order) */
+  const yellowOrder = (wedges, yellow) => wedges.map((e, k) => k).sort((a, b) => wedges[a][2] - wedges[b][2] || yellow.includes(b) - yellow.includes(a) || a - b);
+  /* 9R36: do w and w′ order every two edges the same way? Returns the first pair that breaks it. */
+  function sameWeightOrder(w1, w2) {
+    for (let a = 0; a < w1.length; a++) for (let b = 0; b < w1.length; b++) if ((w1[a] <= w1[b]) !== (w2[a] <= w2[b])) return { ok: false, a, b };
+    return { ok: true };
+  }
+  /* Every spanning tree of maximum weight (the check of 9R55) */
+  function maxSpanningBrute(ids, wedges) {
+    const all = spanningTrees(ids, wedges.map(([a, b]) => [a, b])).map(t => ({ edges: t, cost: t.reduce((s, k) => s + wedges[k][2], 0) }));
+    const best = Math.max(...all.map(t => t.cost));
+    return { cost: best, trees: all.filter(t => t.cost === best).map(t => t.edges) };
+  }
 
   return {
+    dufMake, dufFind, dufUnion, dufTints, kruskalDuf, mazeWalls, mazeRun, bestEdges, primRun, primPQ, lightComponents, maxWeightCount, yellowOrder, sameWeightOrder, maxSpanningBrute,
     doughnutGreedy, doughnutBest, huffmanRun, pairIsMinimal, codeCost, encodeWord, codeTree, treeShape, huffmanCanProduce, dyadicFrequencies, decodeBits,
     mstBrute, pathOver, cutEdges, blueRuleApplies, redRuleApplies, canColorBlue, canColorRed, kruskalRun,
     allShortestPathsST, edgeOnEveryTest, edgeOnSomeTest, edgeOnPathsBrute, edgeDecreaseTest,

@@ -42,8 +42,8 @@ window.VisualCheck = (function () {
            the run differs: a dropdown (graph, word), mode buttons, and option switches. Each dropdown
            value × each mode is run; each switch option is run once on its own. */
         const sel = algo.querySelector('.algo-setup select'), modes = [...algo.querySelectorAll('[data-r=modes] button')].filter(b => !b.closest('[hidden]'));
-        const state = () => q('msg').textContent + '|' + [...algo.querySelectorAll('.dcell, .cell, .token, .fw-mat td, .code-line.active, .eu-cell, .ana-row, .gv7-item, .gv7-mark')].map(x => x.textContent + x.className + (x.dataset.state || '') + (x.classList.contains('gv7-item') ? x.style.left + x.style.top : '')).join(',') +
-          '|' + [...algo.querySelectorAll('.node, .edge')].map(n => n.dataset.state || '').join(',');
+        const state = () => q('msg').textContent + '|' + [...algo.querySelectorAll('.dcell, .cell, .token, .fw-mat td, .code-line.active, .eu-cell, .ana-row, .gv7-item, .gv7-mark, .sv-el, .sv-set, .seq-chip')].map(x => x.textContent + x.className + (x.dataset.state || '') + (x.classList.contains('gv7-item') ? x.style.left + x.style.top : '')).join(',') +
+          '|' + [...algo.querySelectorAll('.node, .edge, .mz-wall, .mz-cell')].map(n => (n.dataset.state || '') + (n.style.getPropertyValue('--tint') || '')).join(',');
         const runs = [];
         for (const p of sel ? [...sel.options].map(o => o.value) : ['']) for (const m of modes.length ? modes : [null]) runs.push({ p, m, sw: null });
         for (const b of algo.querySelectorAll('button[data-sw]')) runs.push({ p: sel ? sel.options[0].value : '', m: null, sw: b });
