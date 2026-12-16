@@ -83,7 +83,7 @@ const nums = s => (s.replace(/\{\{[^}]*\}\}/g, ' ').replace(/\b(Lecture|Recitati
 function render(html) {
   let h = html
     .replace(/data-lazy-(ex|algo)=/g, 'data-$1=')
-    .replace(/<div class="algo-mount"([^>]*)><\/div>/g, (_, a) => `<p>[ANIMATION${a.replace(/data-/g, ' ').replace(/"/g, '')}]</p>`)
+    .replace(/<div class="(?:algo|tv|gv)-mount(?: [\w-]+)?"([^>]*)><\/div>/g, (_, a) => `<p>[ANIMATION${a.replace(/data-/g, ' ').replace(/"/g, '')}]</p>`)
     .replace(/<div class="ex-mount"([^>]*)><\/div>/g, (_, a) => `<p>[EXERCISE${a.replace(/data-/g, ' ').replace(/"/g, '')}]</p>`)
     .replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, '$2').replace(/\[\[([^\]]+)\]\]/g, (_, id) => id.replace(/-/g, ' '))
     .replace(/==([^=]+)==/g, '$1').replace(/!!([^!]+)!!/g, '$1');

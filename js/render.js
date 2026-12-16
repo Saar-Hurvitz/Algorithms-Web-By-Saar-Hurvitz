@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
   for (const week of C.weeks) {
     const group = document.createElement('details');
     group.className = 'toc-week-group';
-    group.open = true;
+    group.open = C.weeks.length === 1;   // weeks start closed; an exam page has one group, its questions
     group.innerHTML = `<summary>${weekName(week)}: ${week.title}</summary>`;
     tocList.appendChild(group);
     tocGroups[week.n] = group;
@@ -513,7 +513,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const tocLinks = $$('.toc a[href^="#e-"]');
   const linkFor = id => tocLinks.find(a => a.getAttribute('href') === `#${id}`);
   if ('IntersectionObserver' in window) {
-    let activeGroup = null;
+    let activeGroup = null, autoGroup = null;   // autoGroup: the week opened by scrolling, not by hand
+    $$('.toc-week-group > summary').forEach(s => s.addEventListener('click', () => { if (s.parentElement === autoGroup) autoGroup = null; }));
     const io = new IntersectionObserver(items => {
       items.forEach(it => {
         if (!it.isIntersecting) return;
@@ -521,9 +522,14 @@ document.addEventListener('DOMContentLoaded', () => {
         const l = linkFor(it.target.id);
         if (!l) return;
         l.classList.add('active');
-        // Reading into a different week opens that week in the sidebar
+        // Reading into a different week opens that week in the sidebar, and closes the one
+        // that scrolling opened before. Weeks the reader opened by hand stay open.
         const group = l.closest('details');
-        if (group !== activeGroup) { activeGroup = group; group.open = true; }
+        if (group !== activeGroup) {
+          if (autoGroup) autoGroup.open = false;
+          autoGroup = group.open ? null : group;
+          activeGroup = group; group.open = true;
+        }
       });
     }, { rootMargin: '-20% 0px -70% 0px' });
     $$('.entry').forEach(s => io.observe(s));

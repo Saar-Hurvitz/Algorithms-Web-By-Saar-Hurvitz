@@ -1293,7 +1293,379 @@ window.GraphLogic = (function () {
     return { d: run.d, times, best, run };
   }
 
+
+  /* ---------- Week 8: doughnuts, Huffman coding, MST (blue/red rules, Kruskal) ---------- */
+
+  /* Doughnut distribution (8L6). w = doughnut weights, g = greediness of the kids.
+     Both are sorted from the largest down; kid 1 is the greediest, doughnut 1 the largest.
+     Returns every step: { kid, doughnut, take } (doughnut = the largest left) and the pairs. */
+  function doughnutGreedy(w, g) {
+    const W = w.map((x, j) => ({ j, x })).sort((a, b) => b.x - a.x || a.j - b.j);
+    const K = g.map((x, i) => ({ i, x })).sort((a, b) => b.x - a.x || a.i - b.i);
+    const steps = [], pairs = [];
+    let d = 0, k = 0;
+    while (k < K.length && d < W.length) {
+      const take = W[d].x >= K[k].x;
+      steps.push({ kid: k, doughnut: d, take, wk: W[d].x, gk: K[k].x });
+      if (take) { pairs.push([k, d]); d++; }
+      k++;
+    }
+    return { kids: K.map(o => o.x), doughnuts: W.map(o => o.x), steps, pairs, happy: pairs.length, leftKids: K.length - k, leftDoughnuts: W.length - d };
+  }
+  /* The most happy kids, by trying every assignment (the check) */
+  function doughnutBest(w, g) {
+    let best = 0;
+    (function go(k, used, happy) {
+      if (happy + (g.length - k) <= best) return;
+      if (k === g.length) { best = Math.max(best, happy); return; }
+      go(k + 1, used, happy);
+      w.forEach((x, j) => { if (!used.has(j) && x >= g[k]) { used.add(j); go(k + 1, used, happy + 1); used.delete(j); } });
+    })(0, new Set(), 0);
+    return best;
+  }
+
+  /* Huffman (8L25). chars = [{ id, p }] in the drawing's order. The forest is a list of roots;
+     each step merges the two roots with minimal p into a new vertex n1, n2, …, placed where the
+     earlier of the two stood, with the earlier one as its left child (0). `script` ([[left, right]…])
+     replaces the choice where the slide breaks a tie or a left/right differently; every scripted
+     step is checked to be a legal minimal pair (`legal`). */
+  function huffmanRun(chars, script) {
+    const nodes = {};
+    chars.forEach(c => { nodes[c.id] = { id: c.id, p: c.p, leaf: true }; });
+    let roots = chars.map(c => c.id);
+    const steps = [];
+    const twoSmallest = list => list.map(r => nodes[r].p).sort((a, b) => a - b).slice(0, 2);
+    for (let k = 1; roots.length > 1; k++) {
+      const before = roots.slice();
+      const order = roots.slice().sort((a, b) => nodes[a].p - nodes[b].p || roots.indexOf(a) - roots.indexOf(b));
+      let pair = script && script[k - 1] ? script[k - 1].slice() : order.slice(0, 2).sort((a, b) => roots.indexOf(a) - roots.indexOf(b));
+      const legal = pairIsMinimal(roots.map(r => nodes[r].p), nodes[pair[0]].p, nodes[pair[1]].p) && pair.every(x => roots.includes(x)) && pair[0] !== pair[1];
+      const id = `n${k}`, p = nodes[pair[0]].p + nodes[pair[1]].p;
+      nodes[id] = { id, p, left: pair[0], right: pair[1] };
+      const at = Math.min(roots.indexOf(pair[0]), roots.indexOf(pair[1]));
+      roots = roots.filter(r => r !== pair[0] && r !== pair[1]);
+      roots.splice(at, 0, id);
+      steps.push({ k, left: pair[0], right: pair[1], id, p, roots: before, after: roots.slice(), legal, smallest: twoSmallest(before) });
+    }
+    const root = roots[0];
+    const codes = {}, depth = {};
+    (function walk(v, code) {
+      const n = nodes[v];
+      depth[v] = code.length;
+      if (n.leaf) { codes[v] = code; return; }
+      walk(n.left, code + '0'); walk(n.right, code + '1');
+    })(root, '');
+    const cost = chars.reduce((s, c) => s + c.p * codes[c.id].length, 0);
+    return { nodes, root, steps, codes, depth, cost, legal: steps.every(s => s.legal) };
+  }
+  /* Is {a, b} the two smallest values of the list (ties allowed)? */
+  function pairIsMinimal(values, a, b) {
+    const [x, y] = values.slice().sort((m, n) => m - n);
+    return Math.min(a, b) === x && Math.max(a, b) === y;
+  }
+  /* Total length of the encoding, Σ p(a)·|code(a)| (8L20, 8L23) */
+  const codeCost = (chars, codes) => chars.reduce((s, c) => s + c.p * codes[c.id].length, 0);
+  const encodeWord = (codes, word) => [...word].map(ch => codes[ch]).join('');
+
+  /* The binary tree of a code (8L21): one vertex per prefix of a code word ('' is the root).
+     prefixFree is false when a code word is a prefix of another (the pair is reported);
+     full is false when some vertex has one child (8L31). */
+  function codeTree(codes) {
+    const letters = Object.keys(codes);
+    const prefixes = new Set(['']);
+    letters.forEach(a => { for (let i = 1; i <= codes[a].length; i++) prefixes.add(codes[a].slice(0, i)); });
+    const nodes = {};
+    [...prefixes].sort((a, b) => a.length - b.length || (a < b ? -1 : 1)).forEach(pre => {
+      nodes[pre] = { id: pre, letter: letters.find(a => codes[a] === pre) || null, left: prefixes.has(pre + '0') ? pre + '0' : null, right: prefixes.has(pre + '1') ? pre + '1' : null };
+    });
+    let prefixPair = null;
+    letters.forEach(a => letters.forEach(b => { if (!prefixPair && a !== b && codes[b].startsWith(codes[a])) prefixPair = [a, b]; }));
+    const unary = Object.values(nodes).filter(n => (n.left == null) !== (n.right == null)).map(n => n.id);
+    const dup = letters.find((a, i) => letters.some((b, j) => j > i && codes[a] === codes[b]));
+    return { nodes, root: '', prefixFree: !prefixPair && !dup, prefixPair, full: unary.length === 0, unary };
+  }
+  /* A canonical string for an unordered binary tree whose leaves are letters */
+  function treeShape(nodes, v, kids) {
+    const n = nodes[v], [l, r] = kids(n);
+    if (l == null && r == null) return n.letter != null ? n.letter : n.id;
+    const parts = [l, r].filter(x => x != null).map(x => treeShape(nodes, x, kids)).sort();
+    return `(${parts.join(',')})`;
+  }
+  /* Can Huffman's algorithm, breaking ties every possible way, build the tree of `codes`
+     (up to swapping 0 and 1 below a vertex) from the frequencies `chars`? Returns the script
+     of one run that does, or null. */
+  function huffmanCanProduce(chars, codes) {
+    const ct = codeTree(codes);
+    if (!ct.prefixFree || !ct.full) return null;
+    const want = treeShape(ct.nodes, '', n => [n.left, n.right]);
+    let found = null;
+    (function go(roots, made, script) {
+      if (found) return;
+      if (roots.length === 1) {
+        const run = huffmanRun(chars, script);
+        if (treeShape(run.nodes, run.root, n => [n.left, n.right]) === want) found = script;
+        return;
+      }
+      const ps = roots.map(r => r.p);
+      const seen = new Set();
+      for (let i = 0; i < roots.length; i++) for (let j = i + 1; j < roots.length; j++) {
+        if (!pairIsMinimal(ps, roots[i].p, roots[j].p)) continue;
+        const key = [roots[i].shape, roots[j].shape].sort().join('|');
+        if (seen.has(key)) continue;
+        seen.add(key);
+        const id = `n${made + 1}`;
+        const merged = { id, p: roots[i].p + roots[j].p, shape: `(${[roots[i].shape, roots[j].shape].sort().join(',')})` };
+        const at = i;
+        const next = roots.filter((_, x) => x !== i && x !== j);
+        next.splice(at, 0, merged);
+        go(next, made + 1, [...script, [roots[i].id, roots[j].id]]);
+        if (found) return;
+      }
+    })(chars.map(c => ({ id: c.id, p: c.p, shape: c.id })), 0, []);
+    return found;
+  }
+  /* Frequencies for which Huffman can build a given full tree: p = 2^(maxDepth − depth) */
+  function dyadicFrequencies(codes) {
+    const max = Math.max(...Object.values(codes).map(c => c.length));
+    return Object.keys(codes).map(a => ({ id: a, p: 2 ** (max - codes[a].length) }));
+  }
+  /* Decode a bit string with the tree (8L22): every step reads one bit from `node` */
+  function decodeBits(nodes, root, bits, kids = n => [n.left, n.right], isLeaf = n => kids(n).every(x => x == null)) {
+    const steps = [], letters = [];
+    let v = root, i = 0;
+    while (i < bits.length) {
+      const b = bits[i], next = kids(nodes[v])[b === '1' ? 1 : 0];
+      if (next == null) return { letters, steps, error: { at: i, node: v } };
+      steps.push({ i, bit: b, from: v, to: next });
+      v = next; i++;
+      if (isLeaf(nodes[v])) { letters.push(v); steps[steps.length - 1].leaf = v; v = root; }
+    }
+    return { letters, steps, rest: v === root ? '' : 'unfinished' };
+  }
+
+  /* MST. wedges = [[u, v, w]], undirected. */
+  /* Every spanning tree's cost, the cheapest first (the check of 8L39) */
+  function mstBrute(ids, wedges) {
+    const all = spanningTrees(ids, wedges.map(([a, b]) => [a, b])).map(t => ({ edges: t, cost: t.reduce((s, k) => s + wedges[k][2], 0) }));
+    all.sort((a, b) => a.cost - b.cost);
+    return { cost: all[0].cost, trees: all.filter(t => t.cost === all[0].cost).map(t => t.edges), count: all.length };
+  }
+  /* The vertices reachable from a along the given edge indices, and the path to b if any */
+  function pathOver(ids, wedges, allowed, a, b) {
+    const adj = Object.fromEntries(ids.map(v => [v, []]));
+    allowed.forEach(k => { const [x, y] = wedges[k]; adj[x].push([y, k]); adj[y].push([x, k]); });
+    const prev = { [a]: null }, queue = [a];
+    while (queue.length) {
+      const x = queue.shift();
+      adj[x].forEach(([y, k]) => { if (!(y in prev)) { prev[y] = [x, k]; queue.push(y); } });
+    }
+    const reach = Object.keys(prev);
+    if (!(b in prev)) return { reach, path: null, edges: null };
+    const path = [b], edges = [];
+    for (let c = b; prev[c]; c = prev[c][0]) { path.unshift(prev[c][0]); edges.unshift(prev[c][1]); }
+    return { reach, path, edges };
+  }
+  /* The cut-edges of the cut induced by U (8L43): indices of edges with one end in U */
+  const cutEdges = (wedges, U) => wedges.map((e, k) => k).filter(k => U.includes(wedges[k][0]) !== U.includes(wedges[k][1]));
+  /* The blue rule (8L45) applied as on a slide: the cut induced by U has no blue edge, and
+     edge k is the cheapest black edge in the cut. colors[k] ∈ 'black' | 'blue' | 'red'. */
+  function blueRuleApplies(wedges, colors, U, k) {
+    const cut = cutEdges(wedges, U), black = cut.filter(x => colors[x] === 'black');
+    const blueIn = cut.filter(x => colors[x] === 'blue');
+    const ok = !blueIn.length && cut.includes(k) && colors[k] === 'black' && black.every(x => wedges[x][2] >= wedges[k][2]);
+    return { ok, cut, black, blueIn };
+  }
+  /* The red rule (8L45) applied as on a slide: the cycle (vertices in order) has no red edge,
+     and edge k is the most expensive black edge on it */
+  function redRuleApplies(wedges, colors, cycle, k) {
+    const find = (a, b) => wedges.findIndex(([x, y]) => (x === a && y === b) || (x === b && y === a));
+    const ring = cycle.map((v, i) => find(v, cycle[(i + 1) % cycle.length]));
+    if (ring.includes(-1)) return { ok: false, ring, notCycle: true };
+    const redIn = ring.filter(x => colors[x] === 'red'), black = ring.filter(x => colors[x] === 'black');
+    const ok = !redIn.length && ring.includes(k) && colors[k] === 'black' && black.every(x => wedges[x][2] <= wedges[k][2]);
+    return { ok, ring, black, redIn };
+  }
+  /* Can edge k be colored blue now? Yes iff its ends are not joined by a path of blue edges and
+     black edges cheaper than it. Then the cut U = what that path reaches from u works; otherwise
+     the path crosses every cut that separates u and v, with a blue edge or a cheaper black one. */
+  function canColorBlue(ids, wedges, colors, k) {
+    if (colors[k] !== 'black') return { ok: false, colored: colors[k] };
+    const [u, v, w] = wedges[k];
+    const H = wedges.map((e, x) => x).filter(x => x !== k && (colors[x] === 'blue' || (colors[x] === 'black' && wedges[x][2] < w)));
+    const r = pathOver(ids, wedges, H, u, v);
+    return r.path ? { ok: false, path: r.path, edges: r.edges } : { ok: true, U: ids.filter(x => r.reach.includes(x)) };
+  }
+  /* Can edge k be colored red now? Yes iff its ends are joined by a path of blue edges and
+     black edges not more expensive than it: with k, that path is a cycle with no red edge on
+     which k is the most expensive black edge. */
+  function canColorRed(ids, wedges, colors, k) {
+    if (colors[k] !== 'black') return { ok: false, colored: colors[k] };
+    const [u, v, w] = wedges[k];
+    const H = wedges.map((e, x) => x).filter(x => x !== k && (colors[x] === 'blue' || (colors[x] === 'black' && wedges[x][2] <= w)));
+    const r = pathOver(ids, wedges, H, u, v);
+    if (r.path) return { ok: true, cycle: r.path, edges: r.edges };
+    /* Why not: no such path. Say what the cheapest other route needs (a red edge or a dearer black one). */
+    const any = pathOver(ids, wedges, wedges.map((e, x) => x).filter(x => x !== k), u, v);
+    return { ok: false, reach: r.reach, anyPath: any.path, anyEdges: any.edges };
+  }
+  /* Kruskal (8L72): `order` = the sorted edge indices (default: by cost, ties in list order).
+     Each step says whether e closes a cycle, and with which path of T. */
+  function kruskalRun(ids, wedges, order) {
+    const sorted = order || wedges.map((e, k) => k).sort((a, b) => wedges[a][2] - wedges[b][2] || a - b);
+    const T = [], steps = [];
+    const comp = Object.fromEntries(ids.map(v => [v, v]));
+    const find = x => (comp[x] === x ? x : (comp[x] = find(comp[x])));
+    sorted.forEach(k => {
+      const [u, v] = wedges[k];
+      const cycle = find(u) === find(v) ? pathOver(ids, wedges, T, u, v) : null;
+      if (!cycle) { T.push(k); comp[find(u)] = find(v); }
+      steps.push({ k, take: !cycle, cyclePath: cycle && cycle.path, cycleEdges: cycle && cycle.edges, T: T.slice(),
+        comps: components(ids, T.map(x => [wedges[x][0], wedges[x][1]]), false) });
+    });
+    return { sorted, steps, T, cost: T.reduce((s, k) => s + wedges[k][2], 0), sortedOk: sorted.every((k, i) => i === 0 || wedges[sorted[i - 1]][2] <= wedges[k][2]) };
+  }
+
+  /* ---------- Week 9: disjoint union-find, mazes, Prim, ties ---------- */
+  /* Disjoint sets (9L11): [{ name, members }]. The name is one of the members. */
+  const dufMake = ids => ids.map(v => ({ name: v, members: [v] }));
+  const dufFind = (sets, x) => { const s = sets.find(t => t.members.includes(x)); return s ? s.name : null; };
+  /* Union(u, v) (9L12): u and v are set NAMES. The larger set keeps its name, which fits every
+     Union on the slides (9L12, 9L24, 9L30); no slide states a rule. On a tie, a name listed in
+     `prefer` wins (the earlier in the list the stronger), otherwise u. Returns new sets. */
+  function dufUnion(sets, u, v, prefer = []) {
+    const a = sets.find(s => s.name === u), b = sets.find(s => s.name === v);
+    if (!a || !b || a === b) return { ok: false, sets };
+    const rank = x => (prefer.includes(x) ? prefer.indexOf(x) : Infinity);
+    const tie = a.members.length === b.members.length;
+    const keep = tie ? (rank(v) < rank(u) ? b : a) : a.members.length > b.members.length ? a : b;
+    const gone = keep === a ? b : a;
+    const merged = { name: keep.name, members: [...keep.members, ...gone.members] };
+    return { ok: true, tie, keep: keep.name, gone: gone.name, moved: gone.members.slice(), sets: sets.filter(s => s !== gone).map(s => (s === keep ? merged : s)) };
+  }
+  /* A color index for every set of more than one element, stable as sets merge: a set keeps the
+     index its name had; a new set gets the lowest index not in use. */
+  function dufTints(prev, sets) {
+    const out = {}, multi = sets.filter(s => s.members.length > 1);
+    multi.forEach(s => { if (prev && s.name in prev) out[s.name] = prev[s.name]; });
+    multi.forEach(s => { if (!(s.name in out)) { let i = 0; while (Object.values(out).includes(i)) i++; out[s.name] = i; } });
+    return out;
+  }
+  /* Kruskal with DU/F (9L31): per edge {i,j}, the two Finds, the decision and the sets after it */
+  function kruskalDuf(ids, wedges, order, prefer) {
+    const sorted = order || wedges.map((e, k) => k).sort((a, b) => wedges[a][2] - wedges[b][2] || a - b);
+    let sets = dufMake(ids);
+    const T = [], steps = [];
+    sorted.forEach(k => {
+      const [i, j] = wedges[k], u = dufFind(sets, i), v = dufFind(sets, j), take = u !== v, before = sets;
+      let un = null;
+      if (take) { un = dufUnion(sets, u, v, prefer); sets = un.sets; T.push(k); }
+      steps.push({ k, i, j, u, v, take, union: un, before, sets, T: T.slice() });
+    });
+    return { sorted, steps, T, sets, cost: T.reduce((s, k) => s + wedges[k][2], 0) };
+  }
+  /* The inner walls of a rows × cols maze (9L21), cells numbered 1.. row by row: ['1,2', '1,7', …] */
+  function mazeWalls(rows, cols) {
+    const out = [];
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const a = r * cols + c + 1;
+      if (c < cols - 1) out.push(`${a},${a + 1}`);
+      if (r < rows - 1) out.push(`${a},${a + cols}`);
+    }
+    return out;
+  }
+  /* The maze algorithm (9L22): goes through `order` (the shuffled walls) while there is more than
+     one set. `open` = walls already removed before the run starts. */
+  function mazeRun(rows, cols, order, open = [], prefer = []) {
+    let sets = dufMake(Array.from({ length: rows * cols }, (_, i) => String(i + 1)));
+    const join = w => { const [x, y] = w.split(','), r = dufUnion(sets, dufFind(sets, x), dufFind(sets, y), prefer); if (r.ok) sets = r.sets; return r; };
+    open.forEach(join);
+    const start = sets, removed = open.slice(), steps = [];
+    for (const w of order) {
+      if (sets.length === 1) break;
+      const [x, y] = w.split(','), u = dufFind(sets, x), v = dufFind(sets, y), take = u !== v, before = sets;
+      let un = null;
+      if (take) { un = join(w); removed.push(w); }
+      steps.push({ wall: w, x, y, u, v, take, union: un, before, sets, removed: removed.slice() });
+    }
+    return { start, steps, sets, removed, left: mazeWalls(rows, cols).filter(w => !removed.includes(w)) };
+  }
+  /* For every vertex outside the set `inT`: its cheapest edge to a vertex of inT (9L37, 9L43),
+     as { to, cost, k }, or null when no edge reaches inT. The first such edge in the list wins a tie. */
+  function bestEdges(ids, wedges, inT) {
+    const out = {};
+    ids.forEach(x => {
+      if (inT.includes(x)) return;
+      out[x] = null;
+      wedges.forEach(([a, b, w], k) => {
+        const to = a === x ? b : b === x ? a : null;
+        if (to != null && inT.includes(to) && (!out[x] || w < out[x].cost)) out[x] = { to, cost: w, k };
+      });
+    });
+    return out;
+  }
+  /* Prim (9L36): the cheapest edge of the cut induced by the vertices already in T, n − 1 times.
+     On a tie, an edge index listed in `prefer` is taken, otherwise the first in the list. */
+  function primRun(ids, wedges, start, prefer = []) {
+    const inT = [start], T = [], steps = [];
+    while (inT.length < ids.length) {
+      const cut = cutEdges(wedges, inT);
+      if (!cut.length) break;
+      const min = Math.min(...cut.map(k => wedges[k][2])), tied = cut.filter(k => wedges[k][2] === min);
+      const k = prefer.find(x => tied.includes(x)) ?? tied[0];
+      const [a, b] = wedges[k], u = inT.includes(a) ? a : b, v = u === a ? b : a;
+      steps.push({ k, from: u, joins: v, cut, tied, U: inT.slice() });
+      inT.push(v); T.push(k);
+    }
+    return { start, steps, T, order: inT, cost: T.reduce((s, k) => s + wedges[k][2], 0) };
+  }
+  /* Prim's pseudo-code (9L47), as written: keys in a min priority queue. `prefer` lists vertices
+     that win a tie in extract-min. Returns parent, cost and the order in which vertices leave Q. */
+  function primPQ(ids, wedges, r, prefer = []) {
+    const cost = Object.fromEntries(ids.map(v => [v, Infinity])), parent = Object.fromEntries(ids.map(v => [v, null]));
+    cost[r] = 0;
+    let Q = ids.slice();
+    const order = [], steps = [];
+    while (Q.length) {
+      const min = Math.min(...Q.map(v => cost[v])), tied = Q.filter(v => cost[v] === min);
+      const u = prefer.find(v => tied.includes(v)) ?? tied[0];
+      Q = Q.filter(v => v !== u); order.push(u);
+      const scans = [];
+      wedges.forEach(([a, b, w], k) => {
+        const v = a === u ? b : b === u ? a : null;
+        if (v == null) return;
+        const inQ = Q.includes(v), update = inQ && w < cost[v], old = cost[v];
+        if (update) { parent[v] = u; cost[v] = w; }
+        scans.push({ v, k, w, inQ, update, old });
+      });
+      steps.push({ u, tied, scans, Q: Q.slice(), cost: { ...cost }, parent: { ...parent } });
+    }
+    return { order, steps, cost, parent, total: ids.reduce((s, v) => s + cost[v], 0) };
+  }
+  /* The components left when only the edges of weight < limit are kept (9L51, 9L54) */
+  const lightComponents = (ids, wedges, limit) => components(ids, wedges.filter(e => e[2] < limit).map(([a, b]) => [a, b]), false);
+  /* Sample problem 2 (9L54): x − 1, where x = the components without the edges of maximal weight */
+  function maxWeightCount(ids, wedges) {
+    const alpha = Math.max(...wedges.map(e => e[2])), comps = lightComponents(ids, wedges, alpha);
+    return { alpha, comps, x: comps.length, answer: comps.length - 1 };
+  }
+  /* Most yellow MST (9R21): sort by weight, ties in favor of yellow edges (then list order) */
+  const yellowOrder = (wedges, yellow) => wedges.map((e, k) => k).sort((a, b) => wedges[a][2] - wedges[b][2] || yellow.includes(b) - yellow.includes(a) || a - b);
+  /* 9R36: do w and w′ order every two edges the same way? Returns the first pair that breaks it. */
+  function sameWeightOrder(w1, w2) {
+    for (let a = 0; a < w1.length; a++) for (let b = 0; b < w1.length; b++) if ((w1[a] <= w1[b]) !== (w2[a] <= w2[b])) return { ok: false, a, b };
+    return { ok: true };
+  }
+  /* Every spanning tree of maximum weight (the check of 9R55) */
+  function maxSpanningBrute(ids, wedges) {
+    const all = spanningTrees(ids, wedges.map(([a, b]) => [a, b])).map(t => ({ edges: t, cost: t.reduce((s, k) => s + wedges[k][2], 0) }));
+    const best = Math.max(...all.map(t => t.cost));
+    return { cost: best, trees: all.filter(t => t.cost === best).map(t => t.edges) };
+  }
+
   return {
+    dufMake, dufFind, dufUnion, dufTints, kruskalDuf, mazeWalls, mazeRun, bestEdges, primRun, primPQ, lightComponents, maxWeightCount, yellowOrder, sameWeightOrder, maxSpanningBrute,
+    doughnutGreedy, doughnutBest, huffmanRun, pairIsMinimal, codeCost, encodeWord, codeTree, treeShape, huffmanCanProduce, dyadicFrequencies, decodeBits,
+    mstBrute, pathOver, cutEdges, blueRuleApplies, redRuleApplies, canColorBlue, canColorRed, kruskalRun,
     allShortestPathsST, edgeOnEveryTest, edgeOnSomeTest, edgeOnPathsBrute, edgeDecreaseTest,
     compatible, activityGreedy, activityBest, pairCost, supermarketGreedy, allPairings, cashier, fewestCoins,
     completionTimes, sptOrder, allOrders, isVertexCover, minVertexCover, treeVertexCover, gasGreedy, gasFewest,
