@@ -1071,3 +1071,32 @@ svg.graph .edge[data-state="yel-out"] line:not(.hit) { stroke: var(--yel); strok
 .be-table td.in { color: var(--ink-faint); background: var(--paper); }
 @media (max-width: 1180px) { .sv-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "stage" "side" "code"; } }
 .mz-tree { stroke: var(--pen); stroke-width: 4; stroke-linecap: round; opacity: .75; }
+
+/* Week 10: flow networks and residual graphs */
+:root { --fl-in: #8E3FC4; --fl-go: #15803D; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --fl-in: #C99BF0; --fl-go: #5BD68A; } }
+:root[data-theme="dark"] { --fl-in: #C99BF0; --fl-go: #5BD68A; }
+.fl-grid { display: grid; gap: .8rem 1rem; align-items: start; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "net res" "code side"; }
+.fl-grid .fl-net { grid-area: net; min-width: 0; }
+.fl-grid .fl-res { grid-area: res; min-width: 0; }
+.fl-grid .algo-code { grid-area: code; }
+.fl-grid .sv-side { grid-area: side; }
+.fl-single .fl-grid { grid-template-areas: "code net" "code side"; grid-template-rows: auto 1fr; }
+.fl-pair { display: grid; gap: .6rem 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.fl-pair > div { min-width: 0; }
+.fig-center { max-width: 480px; margin: 1rem auto; }
+svg.graph.fl .node text { user-select: none; }
+svg.graph.fl .edge[data-state="fl-path"] :is(line, path.curve):not(.hit) { stroke: var(--fl-go); stroke-width: 4.5; }
+svg.graph.fl .edge[data-state="fl-path"] .arrow { fill: var(--fl-go); }
+svg.graph.fl .edge[data-state="fl-back"] :is(line, path.curve):not(.hit) { stroke: var(--fl-in); stroke-width: 4.5; stroke-dasharray: 8 5; }
+svg.graph.fl .edge[data-state="fl-back"] .arrow { fill: var(--fl-in); }
+svg.graph.fl .edge[data-state="fl-out"] :is(line, path.curve):not(.hit) { stroke: var(--hot); stroke-width: 4.5; }
+svg.graph.fl .edge[data-state="fl-out"] .arrow { fill: var(--hot); }
+svg.graph.fl .edge[data-state="fl-in"] :is(line, path.curve):not(.hit) { stroke: var(--fl-in); stroke-width: 4.5; }
+svg.graph.fl .edge[data-state="fl-in"] .arrow { fill: var(--fl-in); }
+svg.graph.fl .edge[data-state="fl-rev"] :is(line, path.curve):not(.hit) { stroke: var(--pen); }
+svg.graph.fl .edge[data-state="fl-rev"] .arrow { fill: var(--pen); }
+svg.graph.fl .edge .elabel { transform-box: fill-box; transform-origin: center; font-weight: 600; }
+.fl-key { font-family: var(--font-ui); font-size: .92rem; color: var(--ink-soft); }
+.fl-key b.go { color: var(--fl-go); } .fl-key b.in { color: var(--fl-in); } .fl-key b.out { color: var(--hot); } .fl-key b.rev { color: var(--pen); }
+@media (max-width: 860px) { .fl-grid, .fl-single .fl-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "net" "res" "side" "code"; grid-template-rows: none; } .fl-single .fl-grid { grid-template-areas: "net" "side" "code"; } }

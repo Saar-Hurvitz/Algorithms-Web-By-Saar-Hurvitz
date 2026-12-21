@@ -5836,6 +5836,260 @@ window.Exercises = (function () {
     start();
   }
 
+  /* ------------------------------------------------------------------------
+     Week 10: flow networks. `weights` are the capacities; `flows` holds the flows a slide draws.
+     A bend curves an edge only where the drawing needs it. paths = the slides' augmenting paths.
+     ------------------------------------------------------------------------ */
+  const net12 = { directed: true, nodes: nodes('s,40,145 a,175,45 b,315,45 c,175,145 d,315,145 e,175,245 f,315,245 t,460,145'),
+    edges: pairs(['s-a', 's-c', 's-e', 'a-b', 'a-d', 'c-d', 'c-f', 'e-f', 'f-d', 'b-t', 'd-t', 'f-t']), weights: [5, 7, 6, 4, 3, 4, 1, 5, 4, 3, 7, 6] };
+  const net30 = { directed: true, nodes: nodes('s,40,145 b,170,50 d,330,50 a,170,240 c,330,240 t,460,145'), edges: pairs(['s-b', 's-a', 'b-d', 'b-c', 'a-c', 'd-t', 'c-t']) };
+  const net22 = { directed: true, nodes: nodes('s,40,145 a,170,50 b,330,50 c,170,240 d,330,240 t,460,145'), edges: pairs(['s-a', 's-c', 'a-b', 'a-c', 'a-d', 'c-d', 'd-b', 'b-t', 'd-t']) };
+  const capsR22 = [10, 10, 4, 2, 8, 9, 6, 10, 10], capsR42 = [12, 19, 9, 3, 12, 20, 3, 23, 12];
+  Object.assign(G, {
+    '10L12': { ...net12, title: 'The network of slide 12' },
+    '10L14': { ...net12, title: 'The legal flow of slide 14', flow: [5, 3, 4, 3, 2, 2, 1, 4, 3, 3, 7, 2] },
+    '10L18': { ...net12, title: 'The flow of slide 18', flow: [5, 3, 5, 3, 2, 2, 1, 5, 3, 3, 7, 3] },
+    '10L29': { ...net12, title: 'The flow of slide 29', labels: { a: ' ', b: ' ', c: 'w', d: 'u', e: ' ', f: 'v' }, flow: [5, 3, 5, 3, 2, 2, 1, 5, 3, 3, 7, 3], after: [5, 5, 5, 3, 2, 4, 1, 5, 1, 3, 7, 5], paths: [['s', 'c', 'd', 'f', 't']] },
+    '10L30': { ...net30, title: 'The network of slides 30–32', weights: [4, 3, 8, 3, 5, 5, 2], paths: ['sbct', 'sbdt', 'sacbdt'].map(p => p.split('')),
+      flows: [[2, 0, 0, 2, 0, 0, 2], [4, 0, 2, 2, 0, 2, 2], [4, 2, 4, 0, 2, 4, 2]] },
+    '10L36': { ...net30, title: 'The lecture example (slides 36–40)', weights: [5, 3, 9, 3, 5, 6, 2], paths: ['sbct', 'sbdt', 'sacbdt'].map(p => p.split('')),
+      flows: [[2, 0, 0, 2, 0, 0, 2], [5, 0, 3, 2, 0, 3, 2], [5, 2, 5, 0, 2, 5, 2]] },
+    /* M is a letter on the slide; the site takes M = 3 (added) */
+    '10L45': { directed: true, title: 'The bad example of slide 45, with M = 3 (added)', nodes: nodes('s,60,145 a,250,40 b,250,250 t,440,145'), edges: pairs(['s-a', 's-b', 'b-a', 'a-t', 'b-t']), weights: [3, 3, 1, 3, 3],
+      paths: [0, 1, 2].flatMap(() => [['s', 'b', 'a', 't'], ['s', 'a', 'b', 't']]) },
+    '10R22': { ...net22, title: 'The network of slide 22', weights: capsR22 },
+    '10R23': { ...net22, title: 'The flow of slide 23', weights: capsR22, flow: [8, 0, 0, 0, 8, 0, 0, 0, 8] },
+    '10R26': { ...net22, title: 'The flow of slide 26', weights: capsR42, flow: [8, 7, 4, 2, 2, 9, 3, 7, 8] },
+    '10R27': { ...net22, title: 'The flow of slides 27–36', weights: capsR22, flow: [10, 9, 3, 0, 7, 9, 6, 9, 10] },
+    '10R38': { directed: true, title: 'The flow of slide 38', nodes: nodes('s,60,145 u,250,40 v,250,250 t,440,145'), edges: pairs(['s-u', 's-v', 'u-v', 'u-t', 'v-t']), weights: [20, 10, 30, 10, 20], flow: [15, 5, 15, 0, 20] },
+    '10R42': { ...net22, title: 'Exercise 3 (slides 42–52)', weights: capsR42, paths: ['sadt', 'scdabt', 'scdbt'].map(p => p.split('')),
+      flows: [[12, 0, 0, 0, 12, 0, 0, 0, 12], [12, 9, 9, 0, 3, 9, 0, 9, 12], [12, 12, 9, 0, 3, 12, 3, 12, 12]] },
+    /* 10R17 names no vertices and gives no weights: both are added. tree = the edges of T, fresh = the new edge of G′ */
+    '10R17': { directed: false, title: 'The example of slide 17 (names and weights added)', nodes: nodes('1,180,45 2,370,70 3,410,190 4,195,255 5,85,160'),
+      edges: pairs(['1-2', '1-3', '1-4', '1-5', '2-3', '2-4', '2-5', '3-4', '4-5', '3-5']), weights: [7, 8, 6, 2, 4, 4, 9, 3, 5, 1], tree: pairs(['1-5', '4-5', '3-4', '2-3']), fresh: pairs(['3-5']) },
+  });
+
+  /* ------------------------------------------------------------------------
+     Week 10: legal flows, cuts, residual graphs, Ford-Fulkerson by hand, "in some MST"
+     ------------------------------------------------------------------------ */
+  const numField = (label, onEnter) => {
+    const l = document.createElement('label'); l.className = 'algo-field';
+    l.innerHTML = `${label} <input class="ex-num" type="number" inputmode="numeric" min="0" step="1">`;
+    const input = l.querySelector('input');
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') onEnter(); });
+    return { el: l, input, get: () => (input.value.trim() === '' ? null : +input.value), set: v => { input.value = v; } };
+  };
+  const edgeName = (g, k) => `(${g.edges[k][0]},${g.edges[k][1]})`;
+  const plusList = list => (list.length ? list.join(' + ') : '0');
+
+  /* 10L14: is this flow legal, and if not, which condition breaks? */
+  function flowLegal(host, keys) {
+    const { q, msg } = exBox(host, 'Try it: is this flow legal?', 'Every edge shows f/c. Decide, then press an answer. You can also change the flow yourself: click an edge to change it by 1.',
+      '<div class="ex-controls" data-c></div><div class="ex-graph"></div><div class="ex-controls" data-act></div>');
+    const box = host.querySelector('.ex-graph');
+    let key = keys[0], g, ids, f, view, n = 0, up = true;
+    /* The flows offered, in turn: the slide's; one edge changed alone; one path pushed past its
+       room; one path pushed exactly to its room; one edge pushed alone past its capacity */
+    const variants = () => {
+      const base = g.flow, c = g.weights, open = L.residualPaths(L.residual(g.edges, c.map(() => 1e6), base).filter(x => x.dir > 0));
+      const path = p => p.slice(1).map((v, i) => g.edges.findIndex(([a, b]) => a === p[i] && b === v));
+      const all = open.map(path), room = p => Math.min(...p.map(k => c[k] - base[k])), push = (p, d) => base.map((x, k) => x + (p.includes(k) ? d : 0));
+      const inner = g.edges.findIndex(([a, b], k) => a !== 's' && b !== 't' && base[k] < c[k]), full = g.edges.findIndex(([a, b], k) => a !== 's' && b !== 't' && base[k] === c[k]);
+      const roomy = all.find(p => room(p) > 0), tight = all.find(p => room(p) === 0) || all[0];
+      return [base, base.map((x, k) => x + (k === inner)), push(tight, room(tight) + 1), ...(roomy ? [push(roomy, room(roomy))] : []), base.map((x, k) => x + (k === full))];
+    };
+    const paint = (r = { badEdges: [], badVerts: [] }) => view.show(f, Object.fromEntries(r.badEdges.map(k => [k, 'fl-out'])), Object.fromEntries(r.badVerts.map(x => [x.v, 'bad'])));
+    function start() { g = G[key]; ids = idsOf(g); n = 0; f = g.flow.slice(); view = FlowView.network(box, g); paint(); say(msg, `${g.title}. Is it legal?`); }
+    function next() { const v = variants(); n = (n + 1) % v.length; f = v[n].slice(); paint(); g.edges.forEach((e, k) => { if (f[k] !== g.flow[k]) view.pop(k); }); say(msg, 'A new assignment of numbers to the edges. Is it a legal flow?'); }
+    box.addEventListener('click', e => {
+      const eg = e.target.closest('.edge'); if (!eg) return;
+      const k = +eg.dataset.id.slice(1), old = f[k];
+      f[k] += up ? 1 : -1; paint(); view.pop(k);
+      say(msg, `f${edgeName(g, k)} changed from ${old} to ${f[k]}. Is the flow legal now?`);
+    });
+    function answer(kind, btn) {
+      const r = L.flowCheck(ids, g.edges, g.weights, f), truth = r.ok ? 'legal' : r.badEdges.length && r.badVerts.length ? 'both' : r.badEdges.length ? 'edge' : 'vertex', ok = kind === truth;
+      if (!ok) shake(btn);
+      paint(r); r.badVerts.forEach(x => pop(view.gv.nodeEl(x.v)));
+      const why = r.ok ? `every edge has 0 ≤ f ≤ c, and at every vertex except s and t the flow in equals the flow out. The flow is legal, with value ${L.flowValue(g.edges, f)}.`
+        : [r.badEdges.length ? `edge condition broken: ${r.badEdges.map(k => `${edgeName(g, k)} has f = ${f[k]}, ${f[k] < 0 ? 'below 0' : `above its capacity ${g.weights[k]}`}`).join('; ')}.` : 'every edge has 0 ≤ f ≤ c.',
+          r.badVerts.length ? `Vertex condition broken: ${r.badVerts.map(x => `${x.in} in and ${x.out} out at ${x.v}`).join('; ')}.` : 'Every vertex except s and t has equal flow in and out.'].join(' ');
+      say(msg, `${ok ? 'Right' : 'Not so'}: ${why}`, ok ? 'ok' : 'fail');
+    }
+    const dir = makeBtn('Edge clicks: +1', null, b => { up = !up; b.textContent = `Edge clicks: ${up ? '+1' : '−1'}`; say(msg, `Clicking an edge now ${up ? 'adds 1 to' : 'takes 1 from'} its flow.`); });
+    q('c').append(presetSelect(keys, k => { key = k; start(); }), makeBtn('Another one', null, next), dir, makeBtn('Restart', null, start));
+    q('act').append(makeBtn('Legal', null, b => answer('legal', b)), makeBtn('An edge condition breaks', null, b => answer('edge', b)), makeBtn('A vertex condition breaks', null, b => answer('vertex', b)), makeBtn('Both break', null, b => answer('both', b)));
+    start();
+  }
+
+  /* 10L15–10L22: choose S, then give out(S), in(S) and the capacity */
+  function cutPick(host, keys) {
+    const { q, msg } = exBox(host, 'Try it: choose an s-t cut', 'Click vertices to move them in and out of S (green). Then fill in the three numbers and press Check.',
+      '<div class="ex-controls" data-c></div><div class="ex-graph"></div><div class="ex-controls" data-act></div>');
+    const box = host.querySelector('.ex-graph');
+    let key = keys[0], g, ids, S, view, tried;
+    const setS = () => `{${ids.filter(v => S.includes(v)).join(',')}}`;
+    const paint = c => view.show(g.flow, c ? { ...Object.fromEntries(c.out.map(k => [k, 'fl-out'])), ...Object.fromEntries(c.in.map(k => [k, 'fl-in'])) } : {}, Object.fromEntries(S.map(v => [v, 'g3'])));
+    const clear = () => [cap, fout, fin].forEach(x => x.set(''));
+    function start() { g = G[key]; ids = idsOf(g); S = ['s']; tried = Infinity; view = FlowView.network(box, g); clear(); paint(); say(msg, `${g.title}. S = {s}. Its value is F = ${L.flowValue(g.edges, g.flow)}. Click vertices to change S.`); }
+    box.addEventListener('click', e => {
+      const nd = e.target.closest('.node'); if (!nd) return;
+      const v = nd.dataset.id, was = S.includes(v);
+      S = was ? S.filter(x => x !== v) : [...S, v]; clear(); paint(); pop(nd);
+      say(msg, `${v} ${was ? 'left' : 'joined'} S. Now S = ${setS()}.`);
+    });
+    function check(btn) {
+      const c = L.stCut(g.edges, g.weights, g.flow, S);
+      if (!c.legal) { shake(btn); paint(); say(msg, `${setS()} is not a legal s-t cut: ${S.includes('s') ? 't must not be in S' : S.includes('t') ? 's must be in S, and t must not' : 's must be in S'}.`, 'fail'); return; }
+      if ([cap, fout, fin].some(x => x.get() == null)) { shake(btn); say(msg, 'Fill in all three numbers. If no edge enters S, the flow on in(S) is 0.', 'fail'); return; }
+      const want = [[cap, c.capacity, 'c(S)', c.out.map(k => g.weights[k])], [fout, c.flowOut, 'the flow on out(S)', c.out.map(k => g.flow[k])], [fin, c.flowIn, 'the flow on in(S)', c.in.map(k => g.flow[k])]];
+      const bad = want.filter(([x, n]) => x.get() !== n);
+      paint(c); [...c.out, ...c.in].forEach(k => view.pop(k));
+      if (bad.length) { shake(btn); say(msg, `Not yet: ${bad.map(([x, , name]) => `${name} is not ${x.get()}`).join(', and ')}. out(S) is orange and in(S) is purple. ${bad.some(b => b[2] === 'c(S)') && c.in.length ? 'Only edges of out(S) count for the capacity.' : ''}`.trim(), 'fail'); return; }
+      const min = L.minCutBrute(ids, g.edges, g.weights).capacity;
+      tried = Math.min(tried, c.capacity);
+      say(msg, `Right: c(S) = ${plusList(want[0][3])} = ${c.capacity}. The net flow is ${c.flowOut} − ${c.flowIn} = ${c.net}, the value of the flow, as at every cut. ${c.capacity === min ? `No s-t cut has a smaller capacity${c.capacity === c.net ? ', and it equals F, so this flow is maximum' : ''}.` : tried === min ? `You already found a smaller one, with the minimum capacity ${min}.` : `The smallest cut you found so far has capacity ${tried}; a smaller one exists.`}`, 'ok');
+    }
+    const go = () => check(btn), cap = numField('c(S) =', go), fout = numField('flow on out(S) =', go), fin = numField('flow on in(S) =', go), btn = makeBtn('Check', 'primary', check);
+    q('c').append(presetSelect(keys, k => { key = k; start(); }), makeBtn('Restart', null, start));
+    q('act').append(cap.el, fout.el, fin.el, btn);
+    start();
+  }
+
+  /* The network and its residual graph side by side, for the two exercises below */
+  const pairHtml = '<div class="ex-controls" data-c></div><div class="fl-pair"><div><p class="strip-name">The network, f/c</p><div class="ex-graph" data-net></div></div><div><p class="strip-name">The residual graph R<sub>f</sub></p><div class="ex-graph" data-res></div></div></div>';
+
+  /* 10L34: build R_f, one edge of G at a time. keys = 'graph:i' for the flow after i iterations, or 'graph' */
+  function residualBuild(host, keys) {
+    const { q, msg } = exBox(host, 'Try it: build the residual graph', 'For the highlighted edge (u,v), give the capacity of the forward edge (u,v) and of the backward edge (v,u) in R_f. Write 0 if the edge is not there.', pairHtml + '<div class="ex-controls" data-act></div>');
+    let g, f, at, done, net, res, id = 0;
+    const flowOf = ([k, i]) => (i == null ? G[k].flow : G[k].flows[i - 1]);
+    const paint = () => {
+      net.show(f, at < f.length ? { [at]: 'fl-out' } : {});
+      res.show(f, {}, {}, done);
+      if (at < f.length) { const [u, v] = g.edges[at]; fwd.el.firstChild.textContent = `forward (${u},${v}) `; bwd.el.firstChild.textContent = `backward (${v},${u}) `; }
+    };
+    function start() {
+      const o = keys[id]; g = G[o.at[0]]; f = flowOf(o.at); at = 0; done = [];
+      net = FlowView.network(q('net'), g); res = FlowView.residual(q('res'), g); fwd.set(''); bwd.set(''); paint();
+      say(msg, `${o.title}. First edge: ${edgeName(g, 0)}, with f/c = ${f[0]}/${g.weights[0]}.`);
+    }
+    function add() { done.push(`${at}f`, `${at}b`); at++; fwd.set(''); bwd.set(''); paint(); res.pop(`${at - 1}f`); res.pop(`${at - 1}b`); }
+    const finish = () => { const b = L.residualBfs(idsOf(g), L.residual(g.edges, g.weights, f)); res.show(f, {}, Object.fromEntries(b.reach.map(v => [v, 'g3']))); return b.path ? `R_f is complete. It has a path from s to t, for example ${b.path.join('-')}, so this flow is not maximum.` : `R_f is complete. From s only {${b.reach.join(',')}} can be reached, so there is no augmenting path and the flow is maximum.`; };
+    function check(btn) {
+      if (at >= f.length) { say(msg, `${finish()} Press Restart to go again.`); return; }
+      const [u, v] = g.edges[at], x = fwd.get(), y = bwd.get(), c = g.weights[at], a = c - f[at], b = f[at];
+      if (x == null || y == null) { shake(btn); say(msg, 'Fill in both numbers. 0 means the edge is not in R_f.', 'fail'); return; }
+      if (x !== a || y !== b) {
+        shake(btn);
+        say(msg, x === b && y === a && a !== b ? `Swapped. The forward edge gets the slack, the backward edge gets the flow that can be taken back.` : `${x !== a ? `Forward: how much more fits into (${u},${v}), with ${b} of ${c} used?` : `Forward is right.`} ${y !== b ? `Backward: how much flow on (${u},${v}) can be taken back?` : 'Backward is right.'}`, 'fail');
+        return;
+      }
+      add();
+      const what = `Right: forward ${c} − ${b} = ${a}${a ? '' : ', so there is no forward edge (the edge is full)'}, backward f = ${b}${b ? '' : ', so there is no backward edge'}.`;
+      say(msg, `${what} ${at < f.length ? `Next: ${edgeName(g, at)}, ${f[at]}/${g.weights[at]}.` : finish()}`, 'ok');
+    }
+    const go = () => check(btn), fwd = numField('forward', go), bwd = numField('backward', go), btn = makeBtn('Check', 'primary', check);
+    q('act').append(fwd.el, bwd.el, btn, makeBtn('Fill in the rest', null, () => { while (at < f.length) add(); say(msg, finish()); }));
+    const sel = document.createElement('label'); sel.className = 'algo-field';
+    sel.innerHTML = `Flow <select>${keys.map((k, i) => `<option value="${i}">${k.title}</option>`).join('')}</select>`;
+    sel.querySelector('select').addEventListener('change', e => { id = +e.target.value; start(); });
+    q('c').append(sel, makeBtn('Restart', null, start));
+    start();
+  }
+
+  /* 10L35: Ford-Fulkerson by hand. Click a path in R_f, give δ, repeat, then mark the minimum cut */
+  function ffByHand(host, keys) {
+    const { q, msg } = exBox(host, 'Try it: run Ford-Fulkerson', 'In the residual graph, click the vertices of a path from s to t, one by one. Then give δ. When no path is left, say so and mark the minimum cut. Any path is right.',
+      pairHtml + '<div class="ex-controls" data-act></div><p class="strip-name">Augmenting paths</p><div class="kr-list" data-list></div>');
+    let key = keys[0], g, ids, f, R, p, phase, S, log, net, res;
+    const steps = () => L.residualPath(R, p) || [];
+    const paint = () => {
+      const on = steps();
+      net.show(f, Object.fromEntries(on.map(x => [x.k, x.dir > 0 ? 'fl-path' : 'fl-back'])), phase === 'cut' || phase === 'end' ? Object.fromEntries(S.map(v => [v, 'g3'])) : {});
+      res.show(f, Object.fromEntries(on.map(x => [`${x.k}${x.dir > 0 ? 'f' : 'b'}`, 'fl-path'])), phase === 'cut' || phase === 'end' ? Object.fromEntries(S.map(v => [v, 'g3'])) : Object.fromEntries(p.map((v, i) => [v, i === p.length - 1 ? 'cur' : 'ready'])));
+      delta.el.hidden = push.hidden = phase !== 'delta'; none.hidden = undo.hidden = phase !== 'path'; cutBtn.hidden = phase !== 'cut';
+      q('list').innerHTML = log.map(x => `<span class="seq-chip" data-state="take">${x.path.join('-')}<small>δ = ${x.d}</small></span>`).join('') || '<span class="tv-none">none yet</span>';
+    };
+    const value = () => L.flowValue(g.edges, f);
+    function start() { g = G[key]; ids = idsOf(g); f = g.edges.map(() => 0); R = L.residual(g.edges, g.weights, f); p = ['s']; phase = 'path'; S = ['s']; log = []; net = FlowView.network(q('net'), g); res = FlowView.residual(q('res'), g); paint(); say(msg, `${g.title}. The flow is 0, so R_f = G. The path starts at s: click its next vertex.`); }
+    q('res').addEventListener('click', e => {
+      const nd = e.target.closest('.node'); if (!nd) return;
+      const v = nd.dataset.id;
+      if (phase === 'end') { say(msg, `Finished with F = ${value()}. Press Restart to go again.`); return; }
+      if (phase === 'cut') {
+        if (v === 's') { shake(nd); say(msg, 's is always in S.', 'fail'); return; }
+        const was = S.includes(v); S = was ? S.filter(x => x !== v) : [...S, v]; paint(); pop(nd); say(msg, `${v} ${was ? 'left' : 'joined'} S. S = {${ids.filter(x => S.includes(x)).join(',')}}.`); return;
+      }
+      if (phase === 'delta') { say(msg, `The path ${p.join('-')} is complete. Give δ.`); return; }
+      const u = p[p.length - 1];
+      if (p.includes(v)) { shake(nd); say(msg, `${v} is already on the path. Use Undo to go back.`, 'fail'); return; }
+      const x = R.find(r => r.from === u && r.to === v);
+      if (!x) {
+        shake(nd);
+        const fwd = g.edges.findIndex(([a, b]) => a === u && b === v), bwd = g.edges.findIndex(([a, b]) => a === v && b === u);
+        say(msg, `R_f has no edge (${u},${v}): ${fwd >= 0 ? `${edgeName(g, fwd)} is full` : bwd >= 0 ? `${edgeName(g, bwd)} carries no flow, so there is nothing to take back` : `G has no edge between ${u} and ${v}`}.`, 'fail'); return;
+      }
+      p.push(v); if (v === 't') { phase = 'delta'; delta.set(''); }
+      paint(); pop(nd);
+      say(msg, `(${u},${v}) is ${x.dir > 0 ? `a forward edge with capacity ${x.cap}` : `a backward edge: ${x.cap} unit${x.cap === 1 ? '' : 's'} on (${v},${u}) can be taken back`}. ${v === 't' ? `The path ${p.join('-')} reached t. What is δ?` : 'Click the next vertex.'}`);
+    });
+    function augment(btn) {
+      const on = steps(), d = L.pathDelta(on), x = delta.get();
+      if (x == null) { shake(btn); say(msg, 'Write δ, the smallest capacity on the path.', 'fail'); return; }
+      if (x !== d) { shake(btn); say(msg, `δ is not ${x}. The capacities on the path in R_f are ${on.map(s => s.cap).join(', ')}; ${x > d ? 'pushing that much would exceed one of them' : 'more can be pushed'}.`, 'fail'); return; }
+      const old = f; f = L.augmentFlow(f, on, d); log.push({ path: p, d }); R = L.residual(g.edges, g.weights, f); p = ['s']; phase = 'path'; paint(); on.forEach(s => net.pop(s.k));
+      say(msg, `Right, δ = ${d}. ${on.map(s => `f${edgeName(g, s.k)}: ${old[s.k]} → ${f[s.k]}`).join(', ')}. Now F = ${value()}, and R_f is updated. Find the next path from s, or say that none is left.`, 'ok');
+    }
+    function noPath(btn) {
+      const b = L.residualBfs(ids, R);
+      if (b.path) { shake(btn); say(msg, `There is still a path from s to t in R_f, with ${b.path.length - 1} edges. Look again, also at the backward edges.`, 'fail'); return; }
+      phase = 'cut'; p = ['s']; S = ['s']; paint();
+      say(msg, `Right: t cannot be reached, so the flow is maximum, F = ${value()}. Now mark S, all the vertices that s can reach in R_f, and press "This is the cut".`, 'ok');
+    }
+    function cut(btn) {
+      const reach = L.residualBfs(ids, R).reach, c = L.stCut(g.edges, g.weights, f, S), miss = reach.filter(v => !S.includes(v)), extra = S.filter(v => !reach.includes(v));
+      if (S.includes('t')) { shake(btn); say(msg, 't cannot be in S.', 'fail'); return; }
+      if (miss.length || extra.length) { shake(btn); say(msg, `${miss.length ? `s can also reach ${miss.join(', ')} in R_f.` : ''} ${extra.length ? `s cannot reach ${extra.join(', ')} in R_f.` : ''}${c.capacity === value() ? ' (Your S is a minimum cut too, but not the set of vertices reachable from s.)' : ''}`.trim(), 'fail'); return; }
+      phase = 'end'; paint();
+      net.show(f, { ...Object.fromEntries(c.out.map(k => [k, 'fl-out'])), ...Object.fromEntries(c.in.map(k => [k, 'fl-in'])) }, Object.fromEntries(S.map(v => [v, 'g3'])));
+      say(msg, `Right: c(S) = ${plusList(c.out.map(k => g.weights[k]))} = ${c.capacity} = F. Every edge leaving S is full${c.in.length ? ' and every edge entering S carries 0' : ''}. You used ${log.length} augmenting path${log.length === 1 ? '' : 's'}.`, 'ok');
+    }
+    const go = () => augment(push), delta = numField('δ =', go), push = makeBtn('Augment', 'primary', augment), none = makeBtn('No path is left', null, noPath), cutBtn = makeBtn('This is the cut', 'primary', cut);
+    const undo = makeBtn('Undo', null, b => { if (p.length < 2) { shake(b); say(msg, 'The path has only s.', 'fail'); return; } const v = p.pop(); paint(); say(msg, `${v} is off the path. It is now ${p.join('-')}.`); });
+    q('act').append(delta.el, push, none, undo, cutBtn);
+    q('c').append(presetSelect(keys, k => { key = k; start(); }), makeBtn('Restart', null, start));
+    start();
+  }
+
+  /* 10R6: click an edge and say whether some MST contains it */
+  function edgeInSomeMst(host, keys) {
+    const { q, msg } = exBox(host, 'Try it: is e in some MST?', 'Click an edge e = (a,b). Then decide: keep only the edges that are lighter than e. Are a and b connected?',
+      '<div class="ex-controls" data-c></div><div class="ex-graph"></div><div class="ex-controls" data-act></div>');
+    const box = host.querySelector('.ex-graph');
+    let key = keys[0], g, w, ids, gv, pick;
+    const paint = (over = {}, nodesOn = {}) => { w.forEach((e, k) => gv.setEdgeState(`e${k}`, over[k] || (k === pick ? 'active' : ''))); ids.forEach(v => gv.setNodeState(v, nodesOn[v] || '')); };
+    function start() { g = G[key]; w = wedgesOf(g); ids = idsOf(g); pick = null; gv = gvWeighted(box, g); say(msg, `${g.title}. Click an edge.`); }
+    box.addEventListener('click', e => {
+      const eg = e.target.closest('.edge'); if (!eg) return;
+      pick = +eg.dataset.id.slice(1); paint(); pop(eg);
+      say(msg, `e = ${edgeName(g, pick)}, weight ${w[pick][2]}. Does some MST contain it?`);
+    });
+    function answer(yes, btn) {
+      if (pick == null) { shake(btn); say(msg, 'First click an edge.', 'fail'); return; }
+      const [a, b, we] = w[pick], r = L.inSomeMst(ids, w, pick), ok = yes === r.answer, light = w.map((e, k) => k).filter(k => w[k][2] < we);
+      if (!ok) shake(btn);
+      const path = r.answer ? null : L.pathOver(ids, w, light, a, b);
+      paint({ ...Object.fromEntries(w.map((e, k) => k).filter(k => !light.includes(k) && k !== pick).map(k => [k, 'gone'])), ...(path ? Object.fromEntries(path.edges.map(k => [k, 'mst-cyc'])) : {}), [pick]: r.answer ? 'mst-blue' : 'mst-red' }, Object.fromEntries(r.comp.map(v => [v, 'g3'])));
+      say(msg, `${ok ? 'Right' : 'Not so'}: ${r.answer ? `without the edges of weight ${we} or more (dashed), ${a} does not reach ${b}. So if Kruskal considers ${edgeName(g, pick)} first among the edges of weight ${we}, it closes no cycle and enters the MST.` : `${path.path.join('-')} connects ${a} and ${b} with edges lighter than ${we}. So ${edgeName(g, pick)} always closes a cycle, and no MST contains it.`}`, ok ? 'ok' : 'fail');
+    }
+    q('act').append(makeBtn('Yes, some MST contains e', null, b => answer(true, b)), makeBtn('No MST contains e', null, b => answer(false, b)));
+    q('c').append(presetSelect(keys, k => { key = k; start(); }), makeBtn('Restart', null, start));
+    start();
+  }
+  const resL = [['10L36', 1, 'Slide 37: after one iteration'], ['10L36', 2, 'Slide 38: after two iterations'], ['10L36', 3, 'Slide 39: after three iterations']].map(([k, i, title]) => ({ at: [k, i], title }));
+  const resR = [['10R38', 'The flow of slide 38'], ['10R27', 'The flow of slide 39']].map(([k, title]) => ({ at: [k], title }));
+
   const whichTreeEx1 = host => whichTree(host, 'ex1');
   const whichTreeEx7 = host => whichTree(host, 'ex7');
 
@@ -5852,5 +6106,9 @@ window.Exercises = (function () {
     huffmanBuild, huffmanBuildR, treeWalk, huffmanVerdict, fin22Table, blueRedPick, kruskalPick, kruskalPickR,
     dufByHand, mazeByHand, yellowPick, kruskalFind, primPick, bestEdgeArray, cheapPath, maxEdgeCount, orderRun,
     kruskalFindL: h => kruskalFind(h, ['9L8']), kruskalFindR: h => kruskalFind(h, ['9R7', '9L8']), primPickL: h => primPick(h, ['9L8']), primPickR: h => primPick(h, ['9R7', '9L8']),
-    bestEdgeArrayL: h => bestEdgeArray(h, ['9L8', '9R7']), cheapPathL: h => cheapPath(h, ['9R7', '9L8']), maxEdgeCountL: h => maxEdgeCount(h, ['9L8', '9R7', '8L38']), orderForTree, maxTree, weightOrder };
+    bestEdgeArrayL: h => bestEdgeArray(h, ['9L8', '9R7']), cheapPathL: h => cheapPath(h, ['9R7', '9L8']), maxEdgeCountL: h => maxEdgeCount(h, ['9L8', '9R7', '8L38']), orderForTree, maxTree, weightOrder,
+    flowLegal, cutPick, residualBuild, ffByHand, edgeInSomeMst,
+    flowLegalL: h => flowLegal(h, ['10L14', '10L18']), cutPickL: h => cutPick(h, ['10L18', '10L14']), cutPickR: h => cutPick(h, ['10R27', '10R26']),
+    residualBuildL: h => residualBuild(h, resL), residualBuildR: h => residualBuild(h, resR),
+    ffByHandL: h => ffByHand(h, ['10L36', '10L30']), ffByHandR: h => ffByHand(h, ['10R42', '10R22']), edgeInSomeMstR: h => edgeInSomeMst(h, ['9R7', '9L8']) };
 })();
