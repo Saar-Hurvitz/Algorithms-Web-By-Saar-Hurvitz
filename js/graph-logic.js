@@ -1662,7 +1662,95 @@ window.GraphLogic = (function () {
     return { cost: best, trees: all.filter(t => t.cost === best).map(t => t.edges) };
   }
 
+  /* ------------------------------------------------------------------------
+     Week 10: flows. edges = [[u,v],…] with cap[k] and f[k] for edge k; no two edges are opposite.
+     A residual step is { k, dir: 1 (forward) | -1 (backward), from, to, cap }.
+     ------------------------------------------------------------------------ */
+  const sumOf = list => list.reduce((s, x) => s + x, 0);
+  const inEdges = (edges, v) => edges.map((e, k) => k).filter(k => edges[k][1] === v);
+  const outEdges = (edges, v) => edges.map((e, k) => k).filter(k => edges[k][0] === v);
+  /* 10L14: every edge and every vertex (except s, t) that breaks its condition */
+  function flowCheck(ids, edges, cap, f, s = 's', t = 't') {
+    const badEdges = edges.map((e, k) => k).filter(k => f[k] < 0 || f[k] > cap[k]);
+    const badVerts = ids.filter(v => v !== s && v !== t).map(v => ({ v, in: sumOf(inEdges(edges, v).map(k => f[k])), out: sumOf(outEdges(edges, v).map(k => f[k])) })).filter(x => x.in !== x.out);
+    return { ok: !badEdges.length && !badVerts.length, badEdges, badVerts };
+  }
+  /* 10L17: flow leaving s minus flow entering s */
+  const flowValue = (edges, f, s = 's') => sumOf(outEdges(edges, s).map(k => f[k])) - sumOf(inEdges(edges, s).map(k => f[k]));
+  /* 10L15, 10L17, 10L22: out(S), in(S), the capacity and the net flow of a cut. legal = s in S, t not in S */
+  function stCut(edges, cap, f, S, s = 's', t = 't') {
+    const out = [], into = [];
+    edges.forEach(([a, b], k) => { if (S.includes(a) && !S.includes(b)) out.push(k); else if (!S.includes(a) && S.includes(b)) into.push(k); });
+    const flowOut = f ? sumOf(out.map(k => f[k])) : null, flowIn = f ? sumOf(into.map(k => f[k])) : null;
+    return { legal: S.includes(s) && !S.includes(t), out, in: into, capacity: sumOf(out.map(k => cap[k])), flowOut, flowIn, net: f ? flowOut - flowIn : null };
+  }
+  /* Every s-t cut, tried one by one: the minimum capacity and all the cuts that reach it */
+  function minCutBrute(ids, edges, cap, s = 's', t = 't') {
+    const rest = ids.filter(v => v !== s && v !== t), all = [];
+    for (let m = 0; m < 1 << rest.length; m++) { const S = [s, ...rest.filter((v, i) => m >> i & 1)]; all.push({ S, capacity: stCut(edges, cap, null, S, s, t).capacity }); }
+    const best = Math.min(...all.map(c => c.capacity));
+    return { capacity: best, cuts: all.filter(c => c.capacity === best).map(c => c.S), count: all.length };
+  }
+  /* 10L34: the residual graph R_f. Edges of capacity 0 are not in it */
+  function residual(edges, cap, f) {
+    return edges.flatMap(([u, v], k) => [{ k, dir: 1, from: u, to: v, cap: cap[k] - f[k] }, { k, dir: -1, from: v, to: u, cap: f[k] }]).filter(x => x.cap > 0);
+  }
+  /* The steps of a vertex path in R_f, or null if one of them is not an edge of R_f */
+  function residualPath(res, path) {
+    const steps = path.slice(1).map((v, i) => res.find(x => x.from === path[i] && x.to === v));
+    return steps.every(Boolean) ? steps : null;
+  }
+  const pathDelta = steps => Math.min(...steps.map(x => x.cap));
+  /* 10L32: forward edges gain δ, backward edges lose δ */
+  const augmentFlow = (f, steps, d) => { const g = f.slice(); steps.forEach(x => { g[x.k] += x.dir * d; }); return g; };
+  /* BFS in R_f from s (10L47): the levels, and a shortest path to t if there is one */
+  function residualBfs(ids, res, s = 's', t = 't') {
+    const from = { [s]: null }, levels = [[s]];
+    for (let cur = [s]; cur.length;) {
+      const next = [];
+      cur.forEach(u => ids.forEach(v => { if (!(v in from) && res.some(x => x.from === u && x.to === v)) { from[v] = u; next.push(v); } }));
+      if (next.length) levels.push(next);
+      cur = next;
+    }
+    const reach = levels.flat();
+    if (!(t in from)) return { levels, reach, path: null };
+    const path = [t]; while (from[path[0]] != null) path.unshift(from[path[0]]);
+    return { levels, reach, path };
+  }
+  /* Every simple s-t path of R_f (the graphs here are small) */
+  function residualPaths(res, s = 's', t = 't') {
+    const out = [];
+    (function go(p) { const u = p[p.length - 1]; if (u === t) { out.push(p); return; } res.filter(x => x.from === u && !p.includes(x.to)).forEach(x => go([...p, x.to])); })([s]);
+    return out;
+  }
+  /* 10L48: a path with the largest δ (ties: fewer edges, then the first one found) */
+  function widestPath(res, s = 's', t = 't') {
+    return residualPaths(res, s, t).map(path => ({ path, d: pathDelta(residualPath(res, path)) })).sort((a, b) => b.d - a.d || a.path.length - b.path.length)[0] || null;
+  }
+  /* 10L35: Ford-Fulkerson. rule: 'given' (the slides' paths, in order), 'bfs' (10L47), 'widest' (10L48).
+     When the given paths run out, it goes on with BFS paths. */
+  function fordFulkerson(ids, edges, cap, { rule = 'given', paths = [], start, s = 's', t = 't' } = {}) {
+    let f = start ? start.slice() : edges.map(() => 0);
+    const steps = [];
+    for (;;) {
+      const res = residual(edges, cap, f), bfs = residualBfs(ids, res, s, t);
+      if (!bfs.path) return { steps, f, res, S: ids.filter(v => bfs.reach.includes(v)), levels: bfs.levels, value: flowValue(edges, f, s) };
+      const given = rule === 'given' && paths[steps.length];
+      const path = given || (rule === 'widest' ? widestPath(res, s, t).path : bfs.path), on = residualPath(res, path);
+      if (!on) throw new Error(`${path.join('-')} is not a path of the residual graph`);
+      const d = pathDelta(on), next = augmentFlow(f, on, d);
+      steps.push({ f, res, path, on, d, next, levels: bfs.levels, value: flowValue(edges, next, s) });
+      f = next;
+    }
+  }
+  /* 10R11: is edge e in some MST? Keep only the edges lighter than w(e); YES iff its ends are not connected */
+  function inSomeMst(ids, wedges, k) {
+    const [a, b, w] = wedges[k], comps = lightComponents(ids, wedges, w), comp = comps.find(c => c.includes(a));
+    return { comps, comp, answer: !comp.includes(b) };
+  }
+
   return {
+    flowCheck, flowValue, stCut, minCutBrute, residual, residualPath, pathDelta, augmentFlow, residualBfs, residualPaths, widestPath, fordFulkerson, inSomeMst,
     dufMake, dufFind, dufUnion, dufTints, kruskalDuf, mazeWalls, mazeRun, bestEdges, primRun, primPQ, lightComponents, maxWeightCount, yellowOrder, sameWeightOrder, maxSpanningBrute,
     doughnutGreedy, doughnutBest, huffmanRun, pairIsMinimal, codeCost, encodeWord, codeTree, treeShape, huffmanCanProduce, dyadicFrequencies, decodeBits,
     mstBrute, pathOver, cutEdges, blueRuleApplies, redRuleApplies, canColorBlue, canColorRed, kruskalRun,

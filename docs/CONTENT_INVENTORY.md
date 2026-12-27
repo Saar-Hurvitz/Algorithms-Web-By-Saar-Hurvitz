@@ -504,3 +504,52 @@ No checklist yet; connect it with /connect-checklist 8. Slides 8L1 and 8R1 (titl
 
 
 No checklist yet; connect it with /connect-checklist 9. Slides 9L1 and 9R1 (titles), 9L9 and 9L49 ("Quiz Time"), 9L45 (a cartoon titled "Evaluation of Prim"), 9R2 and 9R3 (last week, this week) have no content. 9L2–9L8 review Lecture 8.
+
+## Week 10: Maximum Flow (Part 1): Ford-Fulkerson
+
+### Part A: Lecture 10
+
+| # | Entry | Slides | Type | Checklist |
+|---|---|---|---|---|
+| 282 | Review of Lecture 9: MST, Kruskal and Prim | 10L2 10L3 10L4 10L5 | recap |  |
+| 283 | An important property of MST (sample problem 1) | 10L6 | recap |  |
+| 284 | Sample problem 2: the number of edges of weight α | 10L7 10L8 10L9 10L10 | recap |  |
+| 285 | The maximum flow problem | 10L12 10L13 |  |  |
+| 286 | A legal flow: the edge and vertex conditions | 10L14 | exercise |  |
+| 287 | s-t cuts, out(S) and in(S) | 10L15 10L16 |  |  |
+| 288 | The value of a flow, measured at any cut | 10L17 10L18 | exercise |  |
+| 289 | Proof: every cut measures the same value | 10L19 10L20 10L21 |  |  |
+| 290 | The capacity of a cut bounds every flow | 10L22 |  |  |
+| 291 | The max-flow min-cut theorem | 10L23 |  |  |
+| 292 | Discussion: is this a max flow? | 10L24 10L25 10L26 10L27 | algorithm |  |
+| 293 | Augmenting paths: forward and backward edges | 10L28 10L29 | algorithm |  |
+| 294 | Improving greedily gets stuck; an augmenting path fixes it | 10L30 10L31 10L32 | algorithm |  |
+| 295 | The Ford-Fulkerson idea and the residual graph | 10L33 10L34 | exercise |  |
+| 296 | The Ford-Fulkerson method, step by step | 10L35 10L36 10L37 10L38 10L39 10L40 | algorithm |  |
+| 297 | Run Ford-Fulkerson yourself | 10L36 10L37 10L38 10L39 10L40 | exercise |  |
+| 298 | Proof: the flow after each iteration is legal | 10L41 10L42 |  |  |
+| 299 | Proof: a flow is maximum iff it has no augmenting path | 10L43 10L44 |  |  |
+| 300 | The running time of Ford-Fulkerson | 10L45 10L46 | algorithm |  |
+| 301 | The Edmonds-Karp algorithm | 10L47 | algorithm |  |
+| 302 | Greedy selection: the widest augmenting path | 10L48 | algorithm |  |
+
+### Part B: Recitation 10
+
+| # | Entry | Slides | Type | Checklist |
+|---|---|---|---|---|
+| 303 | Reminder: the MST rules, Kruskal and Prim | 10R4 10R5 | recap |  |
+| 304 | Exercise 1: is e in some MST? Solution 1, with a yellow edge | 10R6 10R7 10R8 10R9 |  |  |
+| 305 | Exercise 1, solution 2: one BFS or DFS, in O(m) | 10R10 10R11 10R12 10R13 10R14 10R15 | algorithm, exercise |  |
+| 306 | Exercise 2: the MST after adding at most 2|V| edges | 10R16 10R17 10R18 10R19 10R20 10R21 | algorithm |  |
+| 307 | Flow: the input, the flow function, the value | 10R22 10R23 10R24 | recap |  |
+| 308 | s-t cuts and the claim about F | 10R25 10R26 | recap |  |
+| 309 | The MinCut theorem and computing cut capacities | 10R27 10R28 10R29 10R30 10R31 10R32 10R33 10R34 10R35 10R36 | exercise |  |
+| 310 | The residual graph: two examples | 10R37 10R38 10R39 | exercise, recap |  |
+| 311 | Ford-Fulkerson: the recitation code and the time | 10R40 10R41 | recap |  |
+| 312 | Exercise 3: a full Ford-Fulkerson run | 10R42 10R43 10R44 10R45 10R46 10R47 10R48 10R49 10R50 10R51 10R52 | algorithm, exercise |  |
+
+### Week 10 checklist
+
+
+
+No checklist yet; connect it with /connect-checklist 10. Slides 10L1, 10L11 and 10R1 (titles), 10R2 and 10R3 (last week, this week) have no content. 10L2–10L5 review Lecture 9, and 10L7–10L10 repeat 9L53–9L56.

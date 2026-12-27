@@ -1,6 +1,6 @@
 # Algorithms Study Guide
 
-An interactive website that teaches a university Algorithms course week by week (weeks 1–9 so far). You watch each algorithm run line by line, then solve exercises that check your answer by computing it.
+An interactive website that teaches a university Algorithms course week by week (weeks 1–10 so far). You watch each algorithm run line by line, then solve exercises that check your answer by computing it.
 
 **[Open the live site](https://saar-hurvitz.github.io/Algorithms-Web-By-Saar-Hurvitz/)** · [Midterm guide](https://saar-hurvitz.github.io/Algorithms-Web-By-Saar-Hurvitz/midterm/) · [Past exams (Hebrew)](https://saar-hurvitz.github.io/Algorithms-Web-By-Saar-Hurvitz/past-exams/)
 
@@ -50,7 +50,7 @@ node tools/check-answers.js
 | [`js/player.js`](js/player.js), [`js/algo-view.js`](js/algo-view.js) | Animation playback and drawing |
 | [`js/graph-logic.js`](js/graph-logic.js) | The graph computations behind the exercises |
 | [`js/exercises.js`](js/exercises.js) | The interactive exercises |
-| [`js/weeks/`](js/weeks) | Course content, weeks 1–9 |
+| [`js/weeks/`](js/weeks) | Course content, weeks 1–10 |
 | [`tools/checks/`](tools/checks) | The answer checks |
 
 Lecture slides and exam pages are course material and belong to their authors.

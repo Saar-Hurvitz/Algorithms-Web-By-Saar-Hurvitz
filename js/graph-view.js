@@ -3,7 +3,7 @@
 
    GraphView.create(container, {
      nodes: [{ id, x, y, label, labelSide }], // x/y in viewBox units
-     edges: [{ id, from, to, label, bend }],   // bend = curve; from === to = self-loop
+     edges: [{ id, from, to, label, bend, gap }],   // bend = curve; from === to = self-loop; gap = label distance from a straight edge
      width, height,                          // viewBox size
      directed: false,                        // arrowheads (fade in/out smoothly)
      nodeLabels: true, edgeLabels: false,
@@ -59,7 +59,7 @@
     const x2 = b.x - ux * (r + 2), y2 = b.y - uy * (r + 2);
     return {
       x1: a.x + ux * r, y1: a.y + uy * r, x2, y2, tipX: x2, tipY: y2, ux, uy,
-      labelX: (a.x + b.x) / 2 - uy * 14, labelY: (a.y + b.y) / 2 + ux * 14,
+      labelX: (a.x + b.x) / 2 - uy * (e.gap || 14), labelY: (a.y + b.y) / 2 + ux * (e.gap || 14),
     };
   }
 
