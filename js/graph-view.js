@@ -3,7 +3,8 @@
 
    GraphView.create(container, {
      nodes: [{ id, x, y, label, labelSide }], // x/y in viewBox units
-     edges: [{ id, from, to, label, bend, gap }],   // bend = curve; from === to = self-loop; gap = label distance from a straight edge
+     edges: [{ id, from, to, label, bend, gap, at }], // bend = curve; from === to = self-loop; gap = label distance from a straight edge;
+                                             // at = where along the edge the label stands (0–1, default the middle)
      width, height,                          // viewBox size
      directed: false,                        // arrowheads (fade in/out smoothly)
      nodeLabels: true, edgeLabels: false,
@@ -41,7 +42,7 @@
       };
     }
     const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
-    const ux = dx / len, uy = dy / len;
+    const ux = dx / len, uy = dy / len, at = e.at || .5;
     if (e.bend) {
       const cx = (a.x + b.x) / 2 - uy * e.bend * 2, cy = (a.y + b.y) / 2 + ux * e.bend * 2;
       const toward = (from, off) => {
@@ -53,13 +54,13 @@
       return {
         d: `M${x1},${y1} Q${cx},${cy} ${x2},${y2}`,
         tipX: x2, tipY: y2, ux: (x2 - cx) / el2, uy: (y2 - cy) / el2,
-        labelX: (a.x + b.x) / 2 - uy * (e.bend + 14 * Math.sign(e.bend)), labelY: (a.y + b.y) / 2 + ux * (e.bend + 14 * Math.sign(e.bend)),
+        labelX: a.x + dx * at - uy * (4 * at * (1 - at) * e.bend + 14 * Math.sign(e.bend)), labelY: a.y + dy * at + ux * (4 * at * (1 - at) * e.bend + 14 * Math.sign(e.bend)),
       };
     }
     const x2 = b.x - ux * (r + 2), y2 = b.y - uy * (r + 2);
     return {
       x1: a.x + ux * r, y1: a.y + uy * r, x2, y2, tipX: x2, tipY: y2, ux, uy,
-      labelX: (a.x + b.x) / 2 - uy * (e.gap || 14), labelY: (a.y + b.y) / 2 + ux * (e.gap || 14),
+      labelX: a.x + dx * at - uy * (e.gap || 14), labelY: a.y + dy * at + ux * (e.gap || 14),
     };
   }
 

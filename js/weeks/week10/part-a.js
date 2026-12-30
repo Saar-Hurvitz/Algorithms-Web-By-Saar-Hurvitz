@@ -35,6 +35,9 @@ window.E = window.E || {};
   <p>For ==!!any!! value $C$==, and any two [[vertex|vertices]] $a, b$: if the [[undirected-graph|graph]] includes a [[path]] connecting $a$ and $b$ whose [[edge|edges]] are all of cost ==at most $C$==, then in ==!!every!! [[mst|MST]]==, $a$ and $b$ are connected by a path whose edges are all of cost at most $C$.</p>
 </div>
 <p><strong>Proof idea</strong> {{10L6}}: we showed that $a$ and $b$ belong to the same [[connected-component|connected component]] after [[kruskal|Kruskal]] considers all edges of cost at most $C$.</p>
+<h3>An example {{added}}</h3>
+<p>The [[graph]] of week 9 {{9L8}} has exactly two MSTs. Take $a = 2$, $b = 4$ and $C = 4$. In the graph, 2-3-4 costs 3 and 4, so it is a path within $C$. ==The edge (3,4) is in neither MST, and still both MSTs join 2 and 4 within $C$==, each by its own path. {{added}}</p>
+<div class="ex-mount" data-ex="mstProperty"></div>
 <p>This is <a href="#e-w9-sample1">sample problem 1 of week 9</a>, which has the full proof and an exercise. There "cheap" meant less than 10; here the bound is any $C$. The same proof works for "at most $C$" and for "less than $C$". {{added}}</p>`,
   };
 
@@ -50,7 +53,10 @@ window.E = window.E || {};
   <li>==Return $x - 1$==.</li>
 </ol>
 <p><strong>Correctness</strong> {{10L9}}: run [[kruskal|Kruskal]] and stop after all edges of weight less than $\alpha$ were considered. The number of [[duf|Union/Find]] sets is $x$, because any two vertices connected by edges lighter than $\alpha$ are in the same component (by <a href="#e-w10-property">sample problem 1</a>). These components are the same for any run of Kruskal, and therefore for any MST. At the end there is a single component, so ==$x - 1$ edges of weight $\alpha$ must be added==.</p>
-<p><strong>Complexity</strong> {{10L10}}, with [[adjacency-list|adjacency lists]]: step 1 scans the lists, $O(|E|)$; step 2 is a DFS or BFS with marking, $O(|E|)$; step 3 is $O(1)$. All together ==$O(|E|)$==.</p>`,
+<p><strong>Complexity</strong> {{10L10}}, with [[adjacency-list|adjacency lists]]: step 1 scans the lists, $O(|E|)$; step 2 is a DFS or BFS with marking, $O(|E|)$; step 3 is $O(1)$. All together ==$O(|E|)$==.</p>
+<h3>An example {{added}}</h3>
+<p>This [[graph]] has $\alpha = 9$, on five edges. Without them there are $x = 3$ components, so every MST takes $x - 1 = 2$ edges of weight 9. There are five MSTs. ==They take different edges of weight 9, but always exactly two of them.== {{added}}</p>
+<div class="ex-mount" data-ex="sameAlphaCount"></div>`,
   };
 
   E.w10Problem = {
@@ -150,7 +156,7 @@ window.E = window.E || {};
   };
 
   E.w10ValueProof = {
-    id: 'w10-value-proof', title: 'Proof: every cut measures the same value', slides: ['10L19', '10L20', '10L21'],
+    id: 'w10-value-proof', title: 'Proof: every cut measures the same value', algo: true, slides: ['10L18', '10L19', '10L20', '10L21'],
     html: String.raw`
 <p>We prove the claim $F = \sum_{e \in out(S)} f(e) - \sum_{e \in in(S)} f(e)$ for every [[st-cut|s-t cut]] $(S, V \setminus S)$.</p>
 <details class="proof" open><summary>Proof {{10L19}} {{10L20}} {{10L21}}</summary>
@@ -165,10 +171,15 @@ window.E = window.E || {};
 </ol>
 <p><strong>Altogether</strong> {{10L21}}, the right-hand side consists of the flow on the edges in $out(S)$ minus the flow on the edges in $in(S)$ ([[cut-out-in|definitions]]), as required. $\blacksquare$</p>
 </details>
+<h3>The proof on an example, step by step {{added}}</h3>
+<p>The same proof with numbers, on the flow of {{10L18}} and the two cuts drawn there. Each row of the table is the equation of one [[vertex]] of $S$, with one term for every [[edge]] that touches it: plus if the edge goes out of it, minus if the edge enters it. ==Watch which terms cancel, and which have nothing to cancel them.== {{added}}</p>
+<p class="fl-key">The colors are those of {{10L19}}: <b class="off">both ends outside S</b>, <b class="rev">both ends in S</b>, <b class="out">out(S)</b>, <b class="in">in(S)</b>.</p>
+<div class="algo-mount sv-mount" data-fv="flowProof"></div>
 <aside class="callout caution">
   <span class="callout-title">Where s ∈ S and t ∉ S are used {{added}}</span>
   <p>$F$ appears in the sum only because $s \in S$. And the vertex condition was used for every other vertex of $S$, which is allowed because $t$, the other exception, is not in $S$.</p>
 </aside>`,
+    init: mountFlow,
   };
 
   E.w10CutCap = {

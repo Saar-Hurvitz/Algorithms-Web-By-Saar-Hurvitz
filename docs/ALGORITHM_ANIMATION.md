@@ -8,7 +8,7 @@ Every algorithm on the site uses the same three pieces. A new animation normally
 | Player | `js/player.js` | play, pause, step, scrub, speed, keyboard |
 | View | `js/algo-view.js` | drawing a frame: code, graph, D[], lists, Q/S, output |
 
-Some algorithms need another picture and have their own view, with the same Player and code panel: `js/greedy-view.js`, `js/tree-view.js`, `js/sets-view.js` (disjoint sets beside a maze or graph) and `js/flow-view.js` (a flow network beside its residual graph). The frame format of each is at the top of its file.
+Some algorithms need another picture and have their own view, with the same Player and code panel: `js/greedy-view.js`, `js/tree-view.js`, `js/sets-view.js` (disjoint sets beside a maze or graph) and `js/flow-view.js` (a flow network beside its residual graph, or a problem's graph beside the network N built from it). The frame format of each is at the top of its file.
 
 ## 1. Copy the pseudo-code exactly
 Use the slide's code line for line in a `code` array: `{ n, text }`. If the slides have no code for a step, add the step's wording from the slide that describes it and say so in the entry. Don't reword lines.

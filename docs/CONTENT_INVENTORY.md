@@ -518,7 +518,7 @@ No checklist yet; connect it with /connect-checklist 9. Slides 9L1 and 9R1 (titl
 | 286 | A legal flow: the edge and vertex conditions | 10L14 | exercise |  |
 | 287 | s-t cuts, out(S) and in(S) | 10L15 10L16 |  |  |
 | 288 | The value of a flow, measured at any cut | 10L17 10L18 | exercise |  |
-| 289 | Proof: every cut measures the same value | 10L19 10L20 10L21 |  |  |
+| 289 | Proof: every cut measures the same value | 10L18 10L19 10L20 10L21 | algorithm |  |
 | 290 | The capacity of a cut bounds every flow | 10L22 |  |  |
 | 291 | The max-flow min-cut theorem | 10L23 |  |  |
 | 292 | Discussion: is this a max flow? | 10L24 10L25 10L26 10L27 | algorithm |  |
@@ -553,3 +553,45 @@ No checklist yet; connect it with /connect-checklist 9. Slides 9L1 and 9R1 (titl
 
 
 No checklist yet; connect it with /connect-checklist 10. Slides 10L1, 10L11 and 10R1 (titles), 10R2 and 10R3 (last week, this week) have no content. 10L2–10L5 review Lecture 9, and 10L7–10L10 repeat 9L53–9L56.
+
+## Week 11: Maximum Flow (Part 2): Applications
+
+### Part A: Lecture 11
+
+| # | Entry | Slides | Type | Checklist |
+|---|---|---|---|---|
+| 313 | Review of Lecture 10: flows, cuts and Ford-Fulkerson | 11L2 11L3 11L4 11L5 11L6 11L7 | recap |  |
+| 314 | A full Ford-Fulkerson run | 11L8 11L9 11L10 11L11 11L12 11L13 11L14 11L15 11L16 11L17 11L18 11L19 11L20 | algorithm, exercise |  |
+| 315 | Proof of the Ford-Fulkerson method | 11L21 11L22 11L23 11L24 | recap |  |
+| 316 | Running time, Edmonds-Karp and the widest path | 11L25 11L26 11L27 11L28 | recap |  |
+| 317 | Summing up: which max-flow algorithm, at what cost | 11L29 |  |  |
+| 318 | Applications of max-flow and the min-cut theorem | 11L30 |  |  |
+| 319 | Matching | 11L31 | exercise |  |
+| 320 | Bipartite matching: maximal, maximum, perfect, full | 11L32 11L33 11L34 11L35 | exercise |  |
+| 321 | Using flow for bipartite matching | 11L36 11L37 | algorithm |  |
+| 322 | Bipartite matching: proof and running time | 11L38 11L39 11L40 |  |  |
+| 323 | Video on demand | 11L41 11L42 | algorithm |  |
+| 324 | Other network flow problems | 11L43 11L44 |  |  |
+| 325 | Sample problem 1: a flow having a specific value | 11L45 11L46 11L47 | algorithm |  |
+| 326 | Sample problem 2: network connectivity | 11L48 11L49 11L50 | algorithm, exercise |  |
+| 327 | Sample problem 3: vertex-disjoint paths | 11L51 11L52 | exercise |  |
+| 328 | Vertex-disjoint paths: split every vertex | 11L53 | algorithm |  |
+| 329 | Vertex-disjoint paths: proof and running time | 11L54 11L55 11L56 |  |  |
+
+### Part B: Recitation 11
+
+| # | Entry | Slides | Type | Checklist |
+|---|---|---|---|---|
+| 330 | Reminder: max flow and Ford-Fulkerson | 11R4 11R5 | recap |  |
+| 331 | Exercise 1: capacities rounded up to a multiple of k | 11R6 11R7 11R8 11R9 11R10 | exercise |  |
+| 332 | Exercise 2: several sources and several targets | 11R11 11R12 11R13 | algorithm |  |
+| 333 | Exercise 3: upward critical edges, the naive solution | 11R14 11R15 11R16 | algorithm |  |
+| 334 | Exercise 3: upward critical edges with one max flow | 11R17 11R18 11R19 11R20 | algorithm, exercise |  |
+| 335 | Exercise 4.1: monkeys and bananas | 11R21 11R22 11R23 11R24 11R25 11R26 | algorithm, exercise |  |
+| 336 | Exercise 4.2: where can a new monkey go? | 11R27 11R28 11R29 | algorithm, exercise |  |
+
+### Week 11 checklist
+
+
+
+No checklist yet; connect it with /connect-checklist 11. Slides 11L1 and 11R1 (titles), 11R2 and 11R3 (last week, this week) have no content. 11L2–11L7 review Lecture 10, 11L21–11L28 repeat 10L41–10L48, and 11L51 is the Hebrew copy of 11L52.
