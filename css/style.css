@@ -1088,6 +1088,11 @@ svg.graph .edge[data-state="yel-out"] line:not(.hit) { stroke: var(--yel); strok
 .mp-cap { margin: .2rem 0 .5rem; text-align: center; font-size: .92rem; }
 .fig-center { max-width: 480px; margin: 1rem auto; }
 svg.graph.fl .node text { user-select: none; }
+svg.graph.fl .node { transition: opacity .35s; }
+svg.graph.fl .node[data-state="removed"] { opacity: 0; pointer-events: none; }
+svg.graph.fl .edge[data-state="removed"] { pointer-events: none; }
+svg.graph.fl .edge[data-state="fl-new"] :is(line, path.curve):not(.hit) { stroke: var(--pen); stroke-width: 4; }
+svg.graph.fl .edge[data-state="fl-new"] .arrow { fill: var(--pen); }
 svg.graph.fl .edge[data-state="fl-path"] :is(line, path.curve):not(.hit) { stroke: var(--fl-go); stroke-width: 4.5; }
 svg.graph.fl .edge[data-state="fl-path"] .arrow { fill: var(--fl-go); }
 svg.graph.fl .edge[data-state="fl-back"] :is(line, path.curve):not(.hit) { stroke: var(--fl-in); stroke-width: 4.5; stroke-dasharray: 8 5; }

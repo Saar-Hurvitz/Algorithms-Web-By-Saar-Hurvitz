@@ -5873,6 +5873,61 @@ window.Exercises = (function () {
   });
 
   /* ------------------------------------------------------------------------
+     Week 11: flow applications. A graph and the network N built from it are two entries: '11L37' and '11L37N'.
+     In N, the edges of G come first, in the same order. src, dst = the source and target when they are not s, t.
+     The slides leave the vertices of 11L34–11L42 and four vertices of 11R21 unnamed; the names are added.
+     ------------------------------------------------------------------------ */
+  const subs = n => String(n).replace(/\d/g, d => '₀₁₂₃₄₅₆₇₈₉'[d]);
+  const inf = (n, w = Infinity) => Array(n).fill(w);
+  const column = (p, x, ys) => ys.map((y, i) => [`${p}${i + 1}`, x, y]);
+  const named = (...ps) => Object.fromEntries(ps.flatMap(([p, n, show]) => Array.from({ length: n }, (_, i) => [`${p}${i + 1}`, `${show || p}${subs(i + 1)}`])));
+  const four = [40, 110, 180, 250], bip = ['u1-v2', 'u2-v2', 'u3-v1', 'u3-v3', 'u3-v4', 'u4-v4'];
+  const bipG = { directed: false, nodes: [...column('u', 150, four), ...column('v', 350, four)], labels: named(['u', 4], ['v', 4]), edges: pairs(bip) };
+  const net8 = { directed: true, edges: pairs(['s-2', 's-3', '2-3', '2-4', '2-5', '3-5', '5-4', '4-t', '5-t']), weights: [10, 10, 2, 4, 8, 9, 6, 10, 10], flip: [2, 6] };
+  const disj = { directed: true, nodes: nodes('s,40,135 a,220,50 b,165,240 c,320,145 t,460,140'), edges: pairs(['s-a', 's-b', 'b-a', 'b-c', 'a-c', 'a-t', 'c-t', 'b-t']) };
+  const vod = ['m1-d2', 'm1-d3', 'm2-d2', 'm3-d1', 'm3-d3', 'm3-d4', 'm4-d4'];
+  const jungle = ['M1-p', 'M1-B1', 'p-B2', 'p-q', 'B1-q', 'M2-B2', 'M2-q', 'q-w', 'w-M2', 'B2-r', 'r-B3', 'B3-w'];
+  const jungleAt = 'p,120,45 M1,250,45 B1,380,45 B2,120,145 M2,250,145 q,380,145 r,120,245 B3,250,245 w,380,245';
+  const jungleNames = named(['M', 2], ['B', 3]);
+  const withB = B => ({ ...net8, nodes: nodes('s,35,235 2,135,55 3,135,235 4,280,55 5,280,235 t,380,235 t′,465,120'), edges: [...net8.edges, ['t', 't′']], weights: [...net8.weights, B], dst: 't′' });
+  Object.assign(G, {
+    '11L2': { ...net12, title: 'The flow of slides 2–4', flow: [5, 3, 5, 3, 2, 2, 1, 5, 3, 3, 7, 3] },
+    '11L8': { ...net8, title: 'The network of slide 8', nodes: nodes('s,40,225 2,165,55 3,165,225 4,335,55 5,335,225 t,460,225'), paths: ['s25t', 's235t', 's354t', 's324t', 's3524t'].map(p => p.split('')),
+      flows: [[8, 0, 0, 0, 8, 0, 0, 0, 8], [10, 0, 2, 0, 8, 2, 0, 0, 10], [10, 6, 2, 0, 8, 8, 6, 6, 10], [10, 8, 0, 2, 8, 8, 6, 8, 10], [10, 9, 0, 3, 7, 9, 6, 9, 10]] },
+    '11L31': { directed: false, title: 'The graph of slide 31', nodes: nodes('a,130,140 b,230,45 c,400,90 d,380,215 e,205,245'), edges: pairs(['a-b', 'a-d', 'a-e', 'b-c', 'b-d', 'b-e', 'c-d']) },
+    '11L34': { ...bipG, title: 'The graph of slide 34', slideM: [[2, 5], [0, 4], [0, 2, 5]] },
+    '11L35': { ...bipG, title: 'The graph of slide 35', nodes: [...column('u', 150, [30, 87, 144, 201]), ...column('v', 350, [30, 87, 144, 201, 258])], labels: named(['u', 4], ['v', 5]), edges: pairs(['u1-v2', 'u1-v5', 'u2-v2', 'u3-v1', 'u3-v3', 'u3-v4', 'u4-v4']), slideM: [[1, 2, 3, 6]] },
+    '11L37': { ...bipG, title: 'The graph of slide 37' },
+    /* The slide states no run; the paths are chosen so that the second flow is the maximal matching of 11L34 */
+    '11L37N': { directed: true, title: 'The network N of slide 37', nodes: [['s', 35, 145], ...column('u', 160, four), ...column('v', 340, four), ['t', 465, 145]], labels: named(['u', 4], ['v', 4]),
+      edges: pairs([...bip, 's-u1', 's-u2', 's-u3', 's-u4', 'v1-t', 'v2-t', 'v3-t', 'v4-t']), weights: inf(14, 1), at: { 1: .28, 2: .22 }, paths: ['s u1 v2 t', 's u3 v4 t', 's u4 v4 u3 v1 t'].map(p => p.split(' ')) },
+    /* r_j and b_i are added: the slide gives only the letters */
+    '11L42': { directed: true, title: 'The movies and disks of slide 42', nodes: [...column('m', 150, four), ...column('d', 350, four)], labels: named(['m', 4, 'M'], ['d', 4, 'D']), edges: pairs(vod), r: [3, 2, 4, 2], b: [2, 3, 3, 2] },
+    '11L42N': { directed: true, title: 'The network of slide 42', nodes: [['s', 35, 145], ...column('m', 160, four), ...column('d', 340, four), ['t', 465, 145]], labels: named(['m', 4, 'M'], ['d', 4, 'D']),
+      edges: pairs([...vod, 's-m1', 's-m2', 's-m3', 's-m4', 'd1-t', 'd2-t', 'd3-t', 'd4-t']), weights: [...inf(7), 3, 2, 4, 2, 2, 3, 3, 2], at: { 1: .8, 2: .28, 3: .22 } },
+    /* 11L46 on the network of 11L8; the values of B are added */
+    '11L46a': { ...withB(12), title: 'G′ for B = 12' },
+    '11L46b': { ...withB(25), title: 'G′ for B = 25' },
+    '11L52': { ...disj, title: 'The graph of slide 52', from: ['s'], to: ['t'] },
+    /* 11L48 draws no graph: 11L52's, with s, t shown as u, v */
+    '11L48': { ...disj, title: 'The graph of slide 52, with u and v', labels: { s: 'u', t: 'v' }, from: ['s'], to: ['t'] },
+    '11L48N': { ...disj, title: 'The same graph with c(e) = 1', labels: { s: 'u', t: 'v' }, weights: inf(8, 1) },
+    '11L53N': { directed: true, title: 'The network N of slide 53', nodes: nodes('s,30,150 a_in,120,55 a_out,230,55 b_in,110,245 b_out,220,245 c_in,300,150 c_out,385,150 t,470,150'),
+      labels: Object.fromEntries(['a', 'b', 'c'].flatMap(v => [[`${v}_in`, `${v}ᵢₙ`], [`${v}_out`, `${v}ₒᵤₜ`]])),
+      edges: pairs(['s-a_in', 's-b_in', 'b_out-a_in', 'b_out-c_in', 'a_out-c_in', 'a_out-t', 'c_out-t', 'b_out-t', 'a_in-a_out', 'b_in-b_out', 'c_in-c_out']), weights: inf(11, 1),
+      paths: ['s a_in a_out c_in c_out t', 's b_in b_out t'].map(p => p.split(' ')) },
+    '11R10': { directed: true, title: 'The network of slide 10', nodes: nodes('s,80,145 a,250,145 t,420,145'), edges: pairs(['s-a', 'a-t']), weights: [3, 5] },
+    /* Added: slides 11R11–11R13 draw only the new edges, not a network */
+    '11R11': { directed: true, title: 'Two sources, two targets (added)', nodes: nodes('s1,60,60 s2,60,230 a,200,60 b,200,230 t1,420,60 t2,420,230'), labels: named(['s', 2], ['t', 2]), edges: pairs(['s1-a', 's1-b', 's2-b', 'a-t1', 'b-t1', 'b-t2']), weights: [5, 2, 6, 3, 2, 4] },
+    '11R11N': { directed: true, title: 'G′ with s′ and t′', nodes: nodes('s′,30,145 s1,115,60 s2,115,230 a,215,60 b,215,230 t1,375,60 t2,375,230 t′,470,145'), labels: named(['s', 2], ['t', 2]), src: 's′', dst: 't′',
+      edges: pairs(['s1-a', 's1-b', 's2-b', 'a-t1', 'b-t1', 'b-t2', 's′-s1', 's′-s2', 't1-t′', 't2-t′']), weights: [5, 2, 6, 3, 2, 4, ...inf(4)] },
+    '11R15': { directed: true, title: 'The path of slide 15', nodes: nodes('s,80,145 a,250,145 t,420,145'), edges: pairs(['s-a', 'a-t']), weights: [3, 3] },
+    '11R18': { directed: true, title: 'The network of slide 18', nodes: nodes('s,60,145 b,250,45 c,250,245 t,440,145'), edges: pairs(['s-b', 's-c', 'b-t', 'c-t']), weights: [2, 3, 3, 1], flow: [2, 1, 2, 1] },
+    '11R21': { directed: true, title: 'The graph of slide 21', nodes: nodes(jungleAt), labels: jungleNames, edges: pairs(jungle), from: ['M1', 'M2'], to: ['B1', 'B2', 'B3'], slideCut: [0, 1, 5] },
+    '11R22N': { directed: true, title: 'The network N of slide 22', nodes: nodes('s,30,175 p,130,45 M1,255,45 B1,385,45 B2,130,175 M2,255,175 q,385,175 r,130,305 B3,255,305 w,385,305 t,470,175'), labels: jungleNames, edges: pairs([...jungle, 's-M1', 's-M2', 'B1-t', 'B2-t', 'B3-t']), weights: [...inf(12, 1), ...inf(5)], bends: { 13: 50, 15: -50 }, height: 350, flip: [7], at: { 3: .3, 7: .4, 8: .4, 9: .68, 12: .22, 13: .25, 15: .42, 16: .8 } },
+  });
+
+  /* ------------------------------------------------------------------------
      Week 10: legal flows, cuts, residual graphs, Ford-Fulkerson by hand, "in some MST"
      ------------------------------------------------------------------------ */
   const numField = (label, onEnter) => {
@@ -6162,6 +6217,193 @@ window.Exercises = (function () {
   const resL = [['10L36', 1, 'Slide 37: after one iteration'], ['10L36', 2, 'Slide 38: after two iterations'], ['10L36', 3, 'Slide 39: after three iterations']].map(([k, i, title]) => ({ at: [k, i], title }));
   const resR = [['10R38', 'The flow of slide 38'], ['10R27', 'The flow of slide 39']].map(([k, title]) => ({ at: [k], title }));
 
+  /* ------------------------------------------------------------------------
+     Week 11: matchings, rounding capacities, upward critical edges, separating vertices, disjoint paths
+     ------------------------------------------------------------------------ */
+  const vName = (g, v) => (g.labels && g.labels[v]) || v;
+  const eName = (g, k) => `(${g.edges[k].map(v => vName(g, v)).join(',')})`;
+  const eList = (g, list) => (list.length ? list.map(k => eName(g, k)).join(', ') : 'none');
+  const st11 = (list, st) => Object.fromEntries(list.map(x => [x, st]));
+
+  /* 11L31, 11L34, 11L35: click edges in and out of M, then say what M is */
+  function matchPick(host, keys) {
+    const { q, msg } = exBox(host, 'Try it: matching, maximal, maximum', 'Click edges to put them in M (green) or take them out. Then say what M is.',
+      '<div class="ex-controls" data-c></div><div class="ex-graph"></div><div class="ex-controls" data-act></div>');
+    const box = host.querySelector('.ex-graph');
+    let key = keys[0], g, ids, M, view, drawn = -1;
+    const info = () => L.matchingCheck(ids, g.edges, M);
+    const paint = () => { const over = info().over; view.show(null, st11(M, 'fl-path'), { ...st11(M.flatMap(k => g.edges[k]), 'g3'), ...st11(over, 'bad') }); };
+    const load = (list, text) => { M = list.slice(); paint(); say(msg, text); };
+    function start() { g = G[key]; ids = idsOf(g); view = FlowView.network(box, g); drawn = -1; slideBtn.hidden = !g.slideM; load([], `${g.title}. M is empty. Click edges to add them.`); }
+    box.addEventListener('click', e => {
+      const eg = e.target.closest('.edge'); if (!eg) return;
+      const k = +eg.dataset.id.slice(1), was = M.includes(k);
+      M = was ? M.filter(x => x !== k) : [...M, k]; paint(); g.edges[k].forEach(v => pop(view.gv.nodeEl(v)));
+      const r = info();
+      say(msg, `${eName(g, k)} ${was ? 'left' : 'joined'} M, so |M| = ${M.length}. ${r.ok ? 'Every vertex has degree 0 or 1 in M.' : `${r.over.map(v => vName(g, v)).join(' and ')} (red) now ${r.over.length > 1 ? 'have' : 'has'} degree 2 or more in M.`}`);
+    });
+    const slideBtn = makeBtn('Load a matching from the slide', null, () => { drawn = (drawn + 1) % g.slideM.length; load(g.slideM[drawn], `${g.slideM.length > 1 ? `Drawing ${drawn + 1} of ${g.slideM.length} on the slide` : 'The matching drawn on the slide'}: M = ${eList(g, g.slideM[drawn])}. What is it?`); });
+    function answer(kind, btn) {
+      const r = info(), max = L.maxMatchingBrute(ids, g.edges), truth = !r.ok ? 'not' : M.length === max.length ? 'maximum' : r.maximal ? 'maximal' : 'extend', ok = kind === truth;
+      if (!ok) shake(btn);
+      const why = { not: `${r.over.map(v => vName(g, v)).join(' and ')} ${r.over.length > 1 ? 'have' : 'has'} degree 2 or more in M, so M is not a matching.`,
+        extend: r.free.length ? `M is a matching, and ${eName(g, r.free[0])} can still be added, so it is not maximal.` : '',
+        maximal: `no edge can be added, so M is maximal. But it is not maximum: |M| = ${M.length}, and ${eList(g, max)} is a matching of size ${max.length}.`,
+        maximum: `M is a matching of size ${M.length}, and no matching of this graph is larger. (A maximum matching is always maximal too.)` }[truth];
+      if (truth === 'extend') pop(view.gv.edgeEl(`e${r.free[0]}`));
+      const V1 = ids.filter(v => v[0] === 'u').length, V2 = ids.filter(v => v[0] === 'v').length;
+      const full = truth === 'maximum' && g.slideM && M.length === V1 ? (V1 === V2 ? ' It is a perfect matching.' : ' Every vertex of V₁ is matched: a full matching for V₁.') : '';
+      say(msg, `${ok ? 'Right' : 'Not so'}: ${why}${full}`, ok ? 'ok' : 'fail');
+    }
+    q('act').append(makeBtn('Not a matching', null, b => answer('not', b)), makeBtn('A matching, not maximal', null, b => answer('extend', b)), makeBtn('Maximal, not maximum', null, b => answer('maximal', b)), makeBtn('Maximum', null, b => answer('maximum', b)));
+    q('c').append(presetSelect(keys, k => { key = k; start(); }), slideBtn, makeBtn('Clear', null, start));
+    start();
+  }
+
+  /* 11L48, 11R21: remove as few edges as possible so that no path is left from g.from to g.to */
+  function separatePick(host, keys) {
+    const { q, msg } = exBox(host, 'Try it: remove as few edges as you can', 'Click edges to remove them (dashed) or to put them back. Then press Check.',
+      '<div class="ex-controls" data-c></div><div class="ex-graph"></div>');
+    const box = host.querySelector('.ex-graph');
+    let key = keys[0], g, R, view, min;
+    const ends = () => ({ ...st11(g.from, g.from.length > 1 ? 'g2' : 'g3'), ...st11(g.to, 'g4') });
+    const who = () => (g.from.length > 1 ? ['a monkey', 'a banana'] : [vName(g, g.from[0]), vName(g, g.to[0])]);
+    const paint = (on = {}) => view.show(null, { ...st11(R, 'gone'), ...on }, ends());
+    function start() { g = G[key]; R = []; view = FlowView.network(box, g); min = L.separateBrute(g.edges, g.from, g.to); paint(); say(msg, `${g.title}. Remove edges until ${who()[0]} cannot reach ${who()[1]}.`); }
+    box.addEventListener('click', e => {
+      const eg = e.target.closest('.edge'); if (!eg) return;
+      const k = +eg.dataset.id.slice(1), was = R.includes(k);
+      R = was ? R.filter(x => x !== k) : [...R, k]; paint(); pop(eg);
+      say(msg, `${eName(g, k)} is ${was ? 'back' : 'removed'}. Removed so far: ${R.length}.`);
+    });
+    function check(btn) {
+      const p = L.pathWithout(g.edges, R, g.from, g.to);
+      if (p) {
+        shake(btn); paint(st11(p.slice(1).map((v, i) => g.edges.findIndex(([a, b]) => a === p[i] && b === v)), 'fl-out'));
+        say(msg, `Not yet: the path ${p.map(v => vName(g, v)).join('-')} (orange) still leads from ${who()[0]} to ${who()[1]}.`, 'fail'); return;
+      }
+      if (R.length > min.length) { shake(btn); say(msg, `No path is left, but you removed ${R.length} edges. Fewer are enough.`, 'fail'); return; }
+      say(msg, `Right: no path is left, and ${R.length} is the minimum. It is the maximum flow when every edge has capacity 1${g.from.length > 1 ? ' and s, t are joined to the monkeys and bananas with capacity ∞' : ''}.`, 'ok');
+    }
+    q('c').append(presetSelect(keys, k => { key = k; start(); }), makeBtn('Check', 'primary', check), makeBtn('Restart', null, start));
+    if (keys.length < 2) q('c').querySelector('select').closest('label').hidden = true;
+    start();
+  }
+
+  /* 11L52: build vertex-disjoint s-t paths, vertex by vertex */
+  function disjointPick(host, keys) {
+    const { q, msg } = exBox(host, 'Try it: vertex-disjoint paths', 'Click the vertices of a path from s to t, one by one. Then start another path that shares no inner vertex with it. Find as many as you can.',
+      '<div class="ex-controls" data-c></div><div class="ex-graph"></div><p class="strip-name">Your paths</p><div class="kr-list" data-list></div>');
+    const box = host.querySelector('.ex-graph'), g = G[keys[0]];
+    let paths, p, view;
+    const on = path => path.slice(1).map((v, i) => g.edges.findIndex(([a, b]) => a === path[i] && b === v));
+    const paint = () => {
+      view.show(null, { ...st11(paths.flatMap(on), 'fl-path'), ...st11(on(p), 'fl-new') }, { ...st11(paths.flatMap(x => x.slice(1, -1)), 'g3'), ...st11(p, 'ready'), [p[p.length - 1]]: 'cur' });
+      q('list').innerHTML = paths.map(x => `<span class="seq-chip" data-state="take">${x.join('-')}</span>`).join('') || '<span class="tv-none">none yet</span>';
+    };
+    function start() { paths = []; p = ['s']; view = FlowView.network(box, g); paint(); say(msg, 'The path starts at s. Click its next vertex.'); }
+    box.addEventListener('click', e => {
+      const nd = e.target.closest('.node'); if (!nd) return;
+      const v = nd.dataset.id, u = p[p.length - 1], owner = paths.find(x => x.slice(1, -1).includes(v));
+      if (p.includes(v)) { shake(nd); say(msg, `${v} is already on this path. Use Undo to go back.`, 'fail'); return; }
+      if (!g.edges.some(([a, b]) => a === u && b === v)) { shake(nd); say(msg, `G has no edge (${u},${v}).`, 'fail'); return; }
+      if (owner) { shake(nd); say(msg, `${v} is already an inner vertex of ${owner.join('-')}, so the two paths would not be vertex-disjoint.`, 'fail'); return; }
+      if (v === 't' && u === 's' && paths.some(x => x.length === 2)) { shake(nd); say(msg, 'You already have this path.', 'fail'); return; }
+      p.push(v);
+      if (v === 't') { const done = p; paths.push(done); p = ['s']; paint(); say(msg, `The path ${done.join('-')} is complete: ${paths.length} so far. Start another one from s, or press "No more paths fit".`, 'ok'); return; }
+      paint(); pop(nd); say(msg, `${v} joined the path: ${p.join('-')}. Click the next vertex.`);
+    });
+    function stop(btn) {
+      const best = L.disjointBrute(g.edges), n = paths.length;
+      if (n === best.length) { say(msg, `Right: ${n} is the maximal number of vertex-disjoint paths in this graph.`, 'ok'); return; }
+      shake(btn); say(msg, `This graph has ${best.length} vertex-disjoint paths, and you have ${n}. ${n ? 'Your choice of paths may block the others: delete one and try again.' : 'Click the vertices of a first path.'}`, 'fail');
+    }
+    q('c').append(makeBtn('No more paths fit', 'primary', stop),
+      makeBtn('Undo', null, b => { if (p.length > 1) { const v = p.pop(); paint(); say(msg, `${v} is off the path. It is now ${p.join('-')}.`); } else if (paths.length) { const x = paths.pop(); paint(); say(msg, `The path ${x.join('-')} is deleted. Its vertices are free again.`); } else { shake(b); say(msg, 'There is nothing to undo.', 'fail'); } }),
+      makeBtn('Restart', null, start));
+    start();
+  }
+
+  /* 11R6–11R10: round the capacities up to a multiple of k and compare the two maximum flows */
+  function roundCaps(host, keys) {
+    const { q, msg } = exBox(host, 'Try it: round the capacities up', 'Choose a network and k. Every capacity is rounded up to a multiple of k. Give the maximum flow before (F) and after (F′).',
+      '<div class="ex-controls" data-c></div><div class="fl-pair"><div><p class="strip-name">Before: c</p><div class="ex-graph" data-one></div></div><div><p class="strip-name">After: c′</p><div class="ex-graph" data-two></div></div></div><div class="ex-controls" data-act></div>');
+    let key = keys[0], k = 3, g, one, two, caps;
+    const best = c => L.fordFulkerson(idsOf(g), g.edges, c, { rule: 'bfs' });
+    const paint = (a, b) => { one.show(null, a ? st11(a, 'fl-out') : {}); two.show(null, b ? st11(b, 'fl-out') : {}, {}, caps); };
+    function start() {
+      g = G[key]; caps = g.weights.map(c => L.roundUpTo(c, k)); one = FlowView.network(q('one'), g); two = FlowView.network(q('two'), g); fIn.set(''); gIn.set(''); paint();
+      const ch = g.edges.map((e, i) => i).filter(i => caps[i] !== g.weights[i]); ch.forEach(two.pop);
+      say(msg, `k = ${k}: ${ch.length ? ch.map(i => `c${eName(g, i)}: ${g.weights[i]} → ${caps[i]}`).join(', ') : 'no capacity changes, because all of them are already multiples of k'}. What are F and F′?`);
+    }
+    function check(btn) {
+      const a = best(g.weights), b = best(caps), x = fIn.get(), y = gIn.get();
+      if (x == null || y == null) { shake(btn); say(msg, 'Fill in both F and F′.', 'fail'); return; }
+      const ca = L.stCut(g.edges, g.weights, a.f, a.S), cb = L.stCut(g.edges, caps, b.f, b.S), bad = [x !== a.value && `F is not ${x}`, y !== b.value && `F′ is not ${y}`].filter(Boolean);
+      paint(ca.out, cb.out);
+      if (bad.length) { shake(btn); say(msg, `Not yet: ${bad.join(', and ')}. A minimum cut of each network is orange: add up its capacities.`, 'fail'); return; }
+      const all = g.weights.every(c => c % k === 0), total = l => (l.length > 1 ? `${l.join(' + ')} = ${l.reduce((m, c) => m + c, 0)}` : l[0]);
+      say(msg, `Right: F = ${total(ca.out.map(i => g.weights[i]))} and F′ = ${total(cb.out.map(i => caps[i]))}, a multiple of ${k}. ${a.value !== b.value ? 'Here F ≠ F′.' : all ? 'F = F′, and here all the capacities were multiples of k.' : 'F = F′, although not all the capacities were multiples of k: a counterexample to claim 2.'}`, 'ok');
+    }
+    const go = () => check(btn), fIn = numField('F =', go), gIn = numField('F′ =', go), btn = makeBtn('Check', 'primary', check);
+    const sel = document.createElement('label'); sel.className = 'algo-field'; sel.innerHTML = `k <select>${[2, 3, 4, 5].map(x => `<option${x === k ? ' selected' : ''}>${x}</option>`).join('')}</select>`;
+    sel.querySelector('select').addEventListener('change', e => { k = +e.target.value; start(); });
+    q('c').append(presetSelect(keys, x => { key = x; start(); }), sel);
+    q('act').append(fIn.el, gIn.el, btn);
+    start();
+  }
+
+  /* 11R14–11R18: mark the upward critical edges */
+  function criticalPick(host, keys) {
+    const { q, msg } = exBox(host, 'Try it: which edges are upward critical?', 'The network carries a maximum flow. Click the edges that are upward critical (orange), then press Check. There may be none.',
+      '<div class="ex-controls" data-c></div><div class="ex-graph"></div>');
+    const box = host.querySelector('.ex-graph');
+    let key = keys[0], g, ids, u, pick, view, r;
+    const paint = nodesOn => view.show(u.run.f, st11(pick, 'fl-out'), nodesOn || {});
+    function start() { g = G[key]; ids = idsOf(g); u = L.upwardCritical(ids, g.edges, g.weights); r = L.raiseEach(ids, g.edges, g.weights); pick = []; view = FlowView.network(box, g); paint(); say(msg, `${g.title}, with a maximum flow of value ${r.base}. Which edges are upward critical?`); }
+    box.addEventListener('click', e => {
+      const eg = e.target.closest('.edge'); if (!eg) return;
+      const k = +eg.dataset.id.slice(1), was = pick.includes(k);
+      pick = was ? pick.filter(x => x !== k) : [...pick, k]; paint(); view.pop(k);
+      say(msg, `${eName(g, k)} is ${was ? 'no longer marked' : 'marked'}. Its flow is ${u.run.f[k]} of ${g.weights[k]}.`);
+    });
+    function check(btn) {
+      const extra = pick.filter(k => !u.critical.includes(k)), miss = u.critical.filter(k => !pick.includes(k));
+      if (extra.length) { const k = extra[0]; shake(btn); view.pop(k); say(msg, `${eName(g, k)} is not upward critical: with capacity ${g.weights[k] + 1} the maximum flow is still ${r.base}. ${u.run.f[k] < g.weights[k] ? 'It is not even full.' : 'It is full, but another full edge blocks the way too.'}`, 'fail'); return; }
+      if (miss.length) { shake(btn); say(msg, `${pick.length ? 'What you marked is right, but an edge is missing' : 'This network does have an upward critical edge'}. Look for a full edge (u,v) such that s reaches u and v reaches t in the residual graph.`, 'fail'); return; }
+      paint({ ...st11(u.S, 'g3'), ...st11(u.T, 'g4') });
+      say(msg, u.critical.length ? `Right: ${eList(g, u.critical)}. Raising any one of them by 1 raises the maximum flow to ${r.base + 1}. S is green and T is yellow.` : 'Right: no edge is upward critical. Raising one edge alone never helps here. S is green and T is yellow, and no edge goes from S to T.', 'ok');
+    }
+    q('c').append(presetSelect(keys, k => { key = k; start(); }), makeBtn('Check', 'primary', check), makeBtn('Restart', null, start));
+    start();
+  }
+
+  /* 11R27: where can a new monkey be placed so that the answer stays the same? */
+  function monkeyPlace(host) {
+    const g = G['11R21'], ids = idsOf(g), m = L.monkeySpots(ids, g.edges, g.from, g.to);
+    const { q, msg } = exBox(host, 'Try it: place a new monkey', `The answer to question 1 is ${m.value}. Click a vertex where a new monkey does not change it. Each vertex is tried alone. When you have found them all, say so.`,
+      '<div class="ex-controls" data-c></div><div class="ex-graph"></div>');
+    const view = FlowView.network(host.querySelector('.ex-graph'), g), base = { ...st11(g.from, 'g2'), ...st11(g.to, 'g4') };
+    let good, bad;
+    const paint = (edgesOn = []) => view.show(null, st11(edgesOn, 'gone'), { ...base, ...st11(good, 'g3'), ...st11(bad, 'bad') });
+    function start() { good = []; bad = []; paint(); say(msg, 'Monkeys are at M₁, M₂ and bananas at B₁, B₂, B₃. Click one of the other vertices.'); }
+    host.querySelector('.ex-graph').addEventListener('click', e => {
+      const nd = e.target.closest('.node'); if (!nd) return;
+      const v = nd.dataset.id;
+      if (g.from.includes(v) || g.to.includes(v)) { shake(nd); say(msg, `${vName(g, v)} already has a ${g.from.includes(v) ? 'monkey' : 'banana'}.`, 'fail'); return; }
+      const cut = L.separateBrute(g.edges, [...g.from, v], g.to);
+      if (m.spots.includes(v)) { if (!good.includes(v)) good.push(v); paint(cut); pop(nd); say(msg, `Right: with a monkey at ${v}, removing ${eList(g, cut)} (dashed) is enough. Still ${cut.length}.`, 'ok'); return; }
+      if (!bad.includes(v)) bad.push(v); paint(cut); shake(nd);
+      say(msg, `Not ${v}: with a monkey there, ${cut.length} edges must be removed, for example ${eList(g, cut)} (dashed). ${v} reaches t in the last residual graph.`, 'fail');
+    });
+    q('c').append(makeBtn('That is all of them', 'primary', b => {
+      const miss = m.spots.length - good.length; paint();
+      if (miss) { shake(b); say(msg, `Not yet: ${miss} more ${miss === 1 ? 'vertex' : 'vertices'} would work.`, 'fail'); return; }
+      say(msg, `Right: ${m.spots.join(', ')}. This is V ∖ (M ∪ B ∪ T).`, 'ok');
+    }), makeBtn('Restart', null, start));
+    start();
+  }
+
   const whichTreeEx1 = host => whichTree(host, 'ex1');
   const whichTreeEx7 = host => whichTree(host, 'ex7');
 
@@ -6182,5 +6424,8 @@ window.Exercises = (function () {
     flowLegal, cutPick, residualBuild, ffByHand, edgeInSomeMst,
     flowLegalL: h => flowLegal(h, ['10L14', '10L18']), cutPickL: h => cutPick(h, ['10L18', '10L14']), cutPickR: h => cutPick(h, ['10R27', '10R26']),
     residualBuildL: h => residualBuild(h, resL), residualBuildR: h => residualBuild(h, resR),
-    ffByHandL: h => ffByHand(h, ['10L36', '10L30']), ffByHandR: h => ffByHand(h, ['10R42', '10R22']), edgeInSomeMstR: h => edgeInSomeMst(h, ['9R7', '9L8']) };
+    ffByHandL: h => ffByHand(h, ['10L36', '10L30']), matchPick, separatePick, disjointPick, roundCaps, criticalPick, monkeyPlace,
+    ffByHandL11: h => ffByHand(h, ['11L8']), matchPickG: h => matchPick(h, ['11L31']), matchPickB: h => matchPick(h, ['11L34', '11L35']), separateUV: h => separatePick(h, ['11L48']), separateMB: h => separatePick(h, ['11R21']),
+    disjointPickL: h => disjointPick(h, ['11L52']), roundCapsR: h => roundCaps(h, ['11R10', '11L8']), criticalPickR: h => criticalPick(h, ['11R18', '11R15', '11L8']),
+    ffByHandR: h => ffByHand(h, ['10R42', '10R22']), edgeInSomeMstR: h => edgeInSomeMst(h, ['9R7', '9L8']) };
 })();

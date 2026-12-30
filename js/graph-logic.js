@@ -1768,7 +1768,79 @@ window.GraphLogic = (function () {
     return { comps, comp, answer: !comp.includes(b) };
   }
 
+  /* ------------------------------------------------------------------------
+     Week 11: flow applications. Capacities may be Infinity (11L42, 11R12, 11R23).
+     ------------------------------------------------------------------------ */
+  /* 11L31: M (edge indices) is a matching iff every vertex has degree 0 or 1 in (V,M).
+     over = the vertices with a larger degree; free = the edges that could still be added */
+  function matchingCheck(ids, edges, M) {
+    const deg = Object.fromEntries(ids.map(v => [v, 0]));
+    M.forEach(k => edges[k].forEach(v => { deg[v]++; }));
+    const over = ids.filter(v => deg[v] > 1), free = edges.map((e, k) => k).filter(k => !M.includes(k) && edges[k].every(v => deg[v] === 0));
+    return { ok: !over.length, over, free, maximal: !over.length && !free.length };
+  }
+  /* 11L34: the largest matching, by trying every subset of the edges */
+  function maxMatchingBrute(ids, edges) {
+    let best = [];
+    for (let m = 0; m < 1 << edges.length; m++) {
+      const M = edges.map((e, k) => k).filter(k => m >> k & 1);
+      if (M.length > best.length && matchingCheck(ids, edges, M).ok) best = M;
+    }
+    return best;
+  }
+  /* 11R17, 11R28: BFS from t on R_f with reversed edges: the vertices with a path to t */
+  function residualToT(ids, res, t = 't') {
+    return residualBfs(ids, res.map(x => ({ ...x, from: x.to, to: x.from })), t, null).reach;
+  }
+  /* 11R17: S = reachable from s, T = reaches t in the last R_f; the edges from S to T are upward critical */
+  function upwardCritical(ids, edges, cap, s = 's', t = 't') {
+    const run = fordFulkerson(ids, edges, cap, { rule: 'bfs', s, t }), T = residualToT(ids, run.res, t);
+    return { run, S: run.S, T: ids.filter(v => T.includes(v)), critical: edges.map((e, k) => k).filter(k => run.S.includes(edges[k][0]) && T.includes(edges[k][1])) };
+  }
+  /* 11R16: the naive way. The max flow after adding 1 to the capacity of each edge alone */
+  function raiseEach(ids, edges, cap, s = 's', t = 't') {
+    const best = c => fordFulkerson(ids, edges, c, { rule: 'bfs', s, t }).value, base = best(cap);
+    return { base, after: edges.map((e, k) => best(cap.map((c, j) => c + (j === k ? 1 : 0)))) };
+  }
+  /* 11L50, 11R21: a path from a vertex of `from` to a vertex of `to` without the removed edges, or null */
+  function pathWithout(edges, removed, from, to) {
+    const prev = Object.fromEntries(from.map(v => [v, null])), q = from.slice();
+    while (q.length) {
+      const u = q.shift();
+      if (to.includes(u)) { const path = [u]; while (prev[path[0]] != null) path.unshift(prev[path[0]]); return path; }
+      edges.forEach(([a, b], k) => { if (a === u && !removed.includes(k) && !(b in prev)) { prev[b] = u; q.push(b); } });
+    }
+    return null;
+  }
+  /* The fewest edges whose removal leaves no such path, by trying every subset (small graphs) */
+  function separateBrute(edges, from, to) {
+    let best = null;
+    for (let m = 0; m < 1 << edges.length; m++) {
+      const R = edges.map((e, k) => k).filter(k => m >> k & 1);
+      if ((!best || R.length < best.length) && !pathWithout(edges, R, from, to)) best = R;
+    }
+    return best;
+  }
+  /* 11R23: N for the monkeys M and the bananas B; the new edges come after those of G */
+  function monkeyNetwork(ids, edges, M, B) {
+    return { ids: ['s', ...ids, 't'], edges: [...edges, ...M.map(v => ['s', v]), ...B.map(v => [v, 't'])], cap: [...edges.map(() => 1), ...[...M, ...B].map(() => Infinity)] };
+  }
+  /* 11R28: V \ (M ∪ B ∪ T), where a new monkey does not change the answer */
+  function monkeySpots(ids, edges, M, B) {
+    const n = monkeyNetwork(ids, edges, M, B), run = fordFulkerson(n.ids, n.edges, n.cap, { rule: 'bfs' }), T = residualToT(n.ids, run.res);
+    return { value: run.value, T: ids.filter(v => T.includes(v)), spots: ids.filter(v => !M.includes(v) && !B.includes(v) && !T.includes(v)) };
+  }
+  /* 11L52: the most s-t paths that share no internal vertex, by trying every set of simple paths */
+  function disjointBrute(edges, s = 's', t = 't') {
+    const all = residualPaths(edges.map(([a, b], k) => ({ k, dir: 1, from: a, to: b, cap: 1 })), s, t);
+    const go = (i, used) => (i === all.length ? [] : [go(i + 1, used), ...(all[i].slice(1, -1).some(v => used.includes(v)) ? [] : [[all[i], ...go(i + 1, [...used, ...all[i].slice(1, -1)])]])].sort((a, b) => b.length - a.length)[0]);
+    return go(0, []);
+  }
+  /* 11R6: the capacity rounded up to a multiple of k */
+  const roundUpTo = (c, k) => Math.ceil(c / k) * k;
+
   return {
+    matchingCheck, maxMatchingBrute, residualToT, upwardCritical, raiseEach, pathWithout, separateBrute, monkeyNetwork, monkeySpots, disjointBrute, roundUpTo,
     flowCheck, flowValue, stCut, minCutBrute, residual, residualPath, pathDelta, augmentFlow, residualBfs, residualPaths, widestPath, fordFulkerson, inSomeMst,
     dufMake, dufFind, dufUnion, dufTints, kruskalDuf, mazeWalls, mazeRun, bestEdges, primRun, primPQ, lightComponents, maxWeightCount, yellowOrder, sameWeightOrder, maxSpanningBrute,
     doughnutGreedy, doughnutBest, huffmanRun, pairIsMinimal, codeCost, encodeWord, codeTree, treeShape, huffmanCanProduce, dyadicFrequencies, decodeBits,
