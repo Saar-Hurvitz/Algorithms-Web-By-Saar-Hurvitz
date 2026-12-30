@@ -25,6 +25,70 @@ window.Algorithms = window.Algorithms || {};
   }
 
   /* ------------------------------------------------------------------------
+     The proof that every cut measures F (10L19–10L21), on the flow of 10L18 and one cut S.
+     Row v of the ledger is the equation of v: + for an edge leaving v, − for an edge entering it.
+     ------------------------------------------------------------------------ */
+  function buildFlowProof(presetId) {
+    const { key, S } = Algorithms.flowProof.presets[presetId], g = G[key], T = flowTools(g), f = g.flow, F = L.flowValue(g.edges, f), cut = L.stCut(g.edges, g.weights, f, S);
+    const inS = v => S.includes(v), all = g.edges.map((_, k) => k), list = ks => ks.map(T.edge).join(', '), set = `{${S.join(', ')}}`;
+    const outOf = v => all.filter(k => g.edges[k][0] === v), into = v => all.filter(k => g.edges[k][1] === v), plus = ks => ks.map(k => f[k]).join(' + ');
+    const none = all.filter(k => !inS(g.edges[k][0]) && !inS(g.edges[k][1])), both = all.filter(k => inS(g.edges[k][0]) && inS(g.edges[k][1]));
+    const rows = S.map(v => ({ id: v, name: v, lhs: v === 's' ? 'F' : '0', terms: [...outOf(v).map(k => ({ id: `${k}+`, text: `+${f[k]}`, sub: T.edge(k) })), ...into(v).map(k => ({ id: `${k}-`, text: `−${f[k]}`, sub: T.edge(k) }))] }));
+    const code = [
+      { n: 1, text: 'By definition, for the source s, F = Σ[e∈out(s)] f(e) − Σ[e∈in(s)] f(e).' },
+      { n: 2, text: 'Also, for every vertex v∈S-{s}, 0 = Σ[e∈out(v)] f(e) − Σ[e∈in(v)] f(e).' },
+      { n: 3, text: 'Summing up, F = Σ[v∈S] ( Σ[e∈out(v)] f(e) − Σ[e∈in(v)] f(e) )' },
+      { n: 4, text: 'There are four classes of edges.' },
+      { n: 5, text: 'Consider an edge (x,y)' },
+      { n: 6, text: '1. If x∉S and y∉S then f(e) does not appear on the r.h.s. at all.' },
+      { n: 7, text: '2. If x∈S and y∈S, then f(e) appears on the r.h.s. once positively, in the equation for x, and once negatively, in the equation for y. Thus, in the summation it is canceled out.' },
+      { n: 8, text: '3. If x∈S and y∉S, that is e∈out(S), then f(e) appears positively on the r.h.s. of the equation for x.' },
+      { n: 9, text: '4. If x∉S and y∈S, that is e∈in(S), then f(e) appears negatively on the r.h.s. of the equation for y.' },
+      { n: 10, text: 'Altogether, the r.h.s consists of the flow on edges in out(S) minus the flow on edges in in(S), as required.' },
+      { n: 11, text: 'Formally, for every cut S, F = Σ[e∈out(S)] f(e) − Σ[e∈in(S)] f(e).' },
+    ];
+    const frames = [], counts = {}, shown = [], terms = {}, edges = {}, nodes = Object.fromEntries(S.map(v => [v, 'g4']));
+    let total = '';
+    const snap = (line, msg, { focus = {}, cur, pop = [], ...extra } = {}) => {
+      if (line != null) counts[line] = (counts[line] || 0) + 1;
+      frames.push({ line, msg, counts: { ...counts }, f, netStates: { ...edges, ...focus }, nodeStates: { ...nodes, ...(cur ? { [cur]: 'cur' } : {}) }, ledger: { shown: [...shown], cur, terms: { ...terms }, total, pop }, vars: [`S = ${set}`, `F = ${F}`], ...extra });
+    };
+    const mark = (ks, state) => Object.fromEntries(ks.map(k => [k, state]));
+    snap(null, `The flow of slide 18, with value F = ${F}. The vertices of S = ${set} are yellow. We show that this cut also measures ${F}.`);
+    S.forEach(v => {
+      const o = outOf(v), i = into(v);
+      shown.push(v);
+      snap(v === 's' ? 1 : 2, v === 's' ? `The equation of s: ${plus(o)} leaves s and ${i.length ? `${plus(i)} enters it` : 'nothing enters it'}, so F = ${F}.`
+        : `The equation of ${v}: ${plus(o)} leaves and ${plus(i)} enters. By the vertex condition they are equal, so the difference is 0.`, { cur: v, focus: mark([...o, ...i], 'fl-path') });
+    });
+    total = `F = the sum of all ${S.length} rows`;
+    snap(3, 'Add up the rows. On the left only F is left, because the other rows are 0. On the right are all the terms of the table.');
+    snap(4, `Now go over the ${all.length} edges and see what each one adds to the right-hand side. There are four classes.`);
+    snap(5, 'An edge (x,y) goes from x to y. Its class depends only on which of its two ends are in S.');
+    Object.assign(edges, mark(none, 'fl-off'));
+    snap(6, `Class 1, both ends outside S: ${list(none)}. ${none.length > 1 ? 'They are' : 'It is'} in no row, because only the vertices of S have a row.`);
+    both.forEach(k => {
+      const [x, y] = g.edges[k];
+      edges[k] = 'fl-both'; terms[`${x}:${k}+`] = terms[`${y}:${k}-`] = 'cancel';
+      snap(7, `Class 2, both ends in S: ${T.edge(k)} is +${f[k]} in the row of ${x} and −${f[k]} in the row of ${y}. Together they add 0.`, { pop: [`${x}:${k}+`, `${y}:${k}-`] });
+    });
+    const side = (ks, state, end, sign) => { Object.assign(edges, mark(ks, state)); return ks.map(k => { const id = `${g.edges[k][end]}:${k}${sign}`; terms[id] = state === 'fl-out' ? 'out' : 'in'; return id; }); };
+    let ids = side(cut.out, 'fl-out', 0, '+');
+    snap(8, `Class 3, out(S): ${list(cut.out)}. Each one appears once, with a plus, in the row of the vertex it leaves. Its other end is outside S and has no row, so nothing cancels it.`, { pop: ids });
+    ids = side(cut.in, 'fl-in', 1, '-');
+    snap(9, `Class 4, in(S): ${list(cut.in)}. ${cut.in.length > 1 ? 'Each one appears' : 'It appears'} once, with a minus, in the row of the vertex it enters.`, { pop: ids });
+    total = `F = <b class="out">(${plus(cut.out)})</b> − <b class="in">(${plus(cut.in)})</b> = ${cut.flowOut} − ${cut.flowIn} = ${cut.net}`;
+    const left = rows.flatMap(r => r.terms.map(t => `${r.id}:${t.id}`)).filter(id => terms[id] !== 'cancel').length;
+    snap(10, `Only out(S) and in(S) are left: ${cut.flowOut} − ${cut.flowIn} = ${cut.net} = F.`);
+    snap(11, `This cut measures F = ${cut.net}. The steps used only the vertex condition and the four classes, so they work for every flow and every s-t cut.`, { result: { ok: cut.net === F && left === cut.out.length + cut.in.length && none.length + both.length + left === all.length } });
+    return { key, single: true, frames, code, list: [], ledger: { rows, name: 'One equation for every vertex of S' }, sections: [{ id: 'a', title: 'The equations', slide: '10L19', from: 1, to: 2 }, { id: 'b', title: 'Sum them up', slide: '10L19', from: 3, to: 4 }, { id: 'c', title: 'Four classes of edges', slide: '10L20', from: 5, to: 9 }, { id: 'd', title: 'What is left', slide: '10L21', from: 10, to: 11 }] };
+  }
+  Algorithms.flowProof = {
+    presets: { sabd: { title: 'S = {s, a, b, d}', key: '10L18', S: ['s', 'a', 'b', 'd'] }, sacde: { title: 'S = {s, a, c, d, e}', key: '10L18', S: ['s', 'a', 'c', 'd', 'e'] } },
+    defaultPreset: 'sabd', presetLabel: 'The cut (slide 18)', build: buildFlowProof,
+  };
+
+  /* ------------------------------------------------------------------------
      Improving a flow, on the network alone (10L24–10L32)
      ------------------------------------------------------------------------ */
   function buildFlowSteps(presetId) {

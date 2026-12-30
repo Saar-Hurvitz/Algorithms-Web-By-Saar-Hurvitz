@@ -5846,6 +5846,9 @@ window.Exercises = (function () {
   const net22 = { directed: true, nodes: nodes('s,40,145 a,170,50 b,330,50 c,170,240 d,330,240 t,460,145'), edges: pairs(['s-a', 's-c', 'a-b', 'a-c', 'a-d', 'c-d', 'd-b', 'b-t', 'd-t']) };
   const capsR22 = [10, 10, 4, 2, 8, 9, 6, 10, 10], capsR42 = [12, 19, 9, 3, 12, 20, 3, 23, 12];
   Object.assign(G, {
+    /* Added: no slide draws an example of sample problem 2. Without the edges of weight 9 it has three components; (2,3) lies inside one */
+    '10L7add': { directed: false, title: 'An example graph (added)', nodes: nodes('1,60,75 2,185,45 3,120,175 4,335,45 5,445,110 6,245,250 7,390,235'),
+      edges: pairs(['1-2', '1-3', '4-5', '6-7', '2-3', '2-4', '3-4', '3-6', '5-7']), weights: [2, 3, 1, 4, 9, 9, 9, 9, 9] },
     '10L12': { ...net12, title: 'The network of slide 12' },
     '10L14': { ...net12, title: 'The legal flow of slide 14', flow: [5, 3, 4, 3, 2, 2, 1, 4, 3, 3, 7, 2] },
     '10L18': { ...net12, title: 'The flow of slide 18', flow: [5, 3, 5, 3, 2, 2, 1, 5, 3, 3, 7, 3] },
@@ -5881,6 +5884,75 @@ window.Exercises = (function () {
   };
   const edgeName = (g, k) => `(${g.edges[k][0]},${g.edges[k][1]})`;
   const plusList = list => (list.length ? list.join(' + ') : '0');
+
+  /* 10L6: the property on one graph. A path in G within C, and the a-b path of every MST, each in its own drawing */
+  function mstProperty(host) {
+    const g = G['9L8'], w = wedgesOf(g), ids = idsOf(g), a = '2', b = '4', trees = L.mstBrute(ids, w).trees;
+    const { q, msg } = exBox(host, `The property for a = ${a}, b = ${b}`, 'Orange: the path from a to b. Blue: the other edges of the MST. Dashed: in G, edges that cost more than C; in an MST, edges that are not in it. Change C to see what happens.',
+      `<div class="ex-controls" data-c></div><p class="strip-name">The graph G</p><div class="ex-graph" data-g></div><p class="mp-cap" data-gcap></p>
+      <div class="fl-pair">${trees.map((_, i) => `<div><p class="strip-name">MST ${i + 1} of ${trees.length}</p><div class="ex-graph" data-t${i}></div><p class="mp-cap" data-t${i}cap></p></div>`).join('')}</div>`);
+    const draw = box => { const gv = gvWeighted(box, g, { badges: true }); gv.setBadge(a, 'a'); gv.setBadge(b, 'b'); [a, b].forEach(v => gv.setNodeState(v, 'cur')); return gv; };
+    const views = [{ gv: draw(q('g')), cap: q('gcap') }, ...trees.map((t, i) => ({ gv: draw(q(`t${i}`)), cap: q(`t${i}cap`), tree: t }))];
+    const costs = p => p.edges.map(k => w[k][2]), top = p => Math.max(...costs(p));
+    let C = 4, stop = () => {};
+    function show(move) {
+      stop();
+      const inG = L.boundedPath(ids, w, a, b, C), inT = trees.map(t => L.pathOver(ids, w, t, a, b)), paths = [inG, ...inT];
+      views.forEach(({ gv, cap, tree }, i) => {
+        const p = paths[i];
+        w.forEach((e, k) => gv.setEdgeState(`e${k}`, tree ? (tree.includes(k) ? 'mst-blue' : 'gone') : e[2] <= C ? '' : 'gone'));
+        cap.textContent = p ? `${p.path.join('-')}, cost${p.edges.length > 1 ? 's' : ''} ${costs(p).join(', ')}: ${top(p) <= C ? 'all' : 'not all'} at most ${C}` : `No path from ${a} to ${b} with all edges at most ${C}`;
+      });
+      /* The paths grow from a toward b, all the drawings together */
+      const step = n => () => views.forEach(({ gv }, i) => { const p = paths[i]; if (p && p.edges[n] != null) { gv.setEdgeState(`e${p.edges[n]}`, 'mst-cyc'); if (move) drawFrom(gv, g, p.edges[n], p.path[n]); } });
+      const steps = Array.from({ length: Math.max(...paths.map(p => (p ? p.edges.length : 0))) }, (_, n) => step(n));
+      if (move) stop = seq(steps, 420); else steps.forEach(f => f());
+      const other = inG ? inT.map((_, i) => i).filter(i => inT[i].path.join() !== inG.path.join()) : [];
+      const outside = inG && inG.edges.filter(k => trees.every(t => !t.includes(k)));
+      say(msg, inG
+        ? `C = ${C}: G has the path ${inG.path.join('-')} within C, so every MST must join ${a} and ${b} within C, and both do. ${outside.length ? `The path itself can be different: the edge ${outside.map(k => `(${w[k][0]},${w[k][1]})`).join(', ')} is in no MST.` : `In ${other.map(i => `MST ${i + 1}`).join(' and ')} it is a different path.`}`
+        : `C = ${C}: no path from ${a} to ${b} in G stays within C, so the property says nothing. The paths in the MSTs do use an edge of cost ${[...new Set(inT.map(top))].join(' or ')}.`, inG ? 'ok' : '');
+    }
+    const lab = document.createElement('label');
+    lab.className = 'algo-field'; lab.innerHTML = `C <select>${[4, 3, 2].map(x => `<option>${x}</option>`).join('')}</select>`;
+    lab.querySelector('select').addEventListener('change', e => { C = +e.target.value; show(true); });
+    q('c').append(lab, makeBtn('Draw the paths again', null, () => show(true)));
+    show(false);
+  }
+
+  /* 10L7, 10L9: every MST takes x - 1 edges of weight alpha. The components beside one MST at a time */
+  function sameAlphaCount(host) {
+    const g = G['10L7add'], w = wedgesOf(g), ids = idsOf(g), r = L.maxWeightCount(ids, w), trees = L.mstBrute(ids, w).trees;
+    const heavy = w.map((_, k) => k).filter(k => w[k][2] === r.alpha), name = k => `(${w[k][0]},${w[k][1]})`, used = t => t.filter(k => heavy.includes(k));
+    const never = heavy.filter(k => trees.every(t => !t.includes(k)));
+    const { q, msg } = exBox(host, `α = ${r.alpha}: which edges of weight ${r.alpha} does an MST take?`, `Each color is one component of G without its edges of weight ${r.alpha}. Choose an MST. Blue: its lighter edges. Orange: its edges of weight ${r.alpha}. Dashed: edges that were removed, or that this MST does not take.`,
+      `<div class="ex-controls" data-c></div><div class="fl-pair"><div><p class="strip-name">G without its edges of weight ${r.alpha}</p><div class="ex-graph" data-l></div><p class="mp-cap" data-lcap></p></div><div><p class="strip-name" data-name></p><div class="ex-graph" data-t></div><p class="mp-cap" data-tcap></p></div></div>`);
+    const draw = box => { const gv = gvWeighted(box, g); r.comps.forEach((c, i) => c.forEach(v => gv.setNodeState(v, `g${i + 1}`))); return gv; };
+    const left = draw(q('l')), right = draw(q('t'));
+    heavy.forEach(k => left.setEdgeState(`e${k}`, 'gone'));
+    q('lcap').textContent = `x = ${r.x} components: ${r.comps.map(setStr).join(', ')}`;
+    let stop = () => {};
+    function show(i, move) {
+      stop();
+      const t = trees[i], add = used(t);
+      w.forEach((_, k) => right.setEdgeState(`e${k}`, t.includes(k) && !heavy.includes(k) ? 'mst-blue' : 'gone'));
+      /* The edges join the components one by one, each growing out of the part that is already joined */
+      let joined = [...r.comps[0]], rest = [...add];
+      const steps = [];
+      while (rest.length) {
+        const k = rest.find(e => joined.includes(w[e][0]) || joined.includes(w[e][1])), from = joined.includes(w[k][0]) ? w[k][0] : w[k][1], to = from === w[k][0] ? w[k][1] : w[k][0];
+        joined = [...joined, ...r.comps.find(c => c.includes(to))]; rest = rest.filter(e => e !== k);
+        steps.push(() => { right.setEdgeState(`e${k}`, 'mst-cyc'); if (move) drawFrom(right, g, k, from); });
+      }
+      if (move) stop = seq(steps, 480); else steps.forEach(f => f());
+      q('name').textContent = `MST ${i + 1} of ${trees.length}`;
+      q('tcap').textContent = `${add.length} edges of weight ${r.alpha}: ${add.map(name).join(', ')}`;
+      host.querySelectorAll('[data-c] button').forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+      say(msg, `MST ${i + 1} joins the ${r.x} components with ${add.map(name).join(' and ')}: ${add.length} edges of weight ${r.alpha}, and x − 1 = ${r.answer}. G has ${heavy.length} such edges. ${never.map(name).join(', ')} is in no MST, because both its ends are already in one component.`, add.length === r.answer ? 'ok' : 'fail');
+    }
+    trees.forEach((_, i) => q('c').append(makeBtn(`MST ${i + 1}`, null, () => show(i, true))));
+    show(0, false);
+  }
 
   /* 10L14: is this flow legal, and if not, which condition breaks? */
   function flowLegal(host, keys) {
@@ -6106,7 +6178,7 @@ window.Exercises = (function () {
     huffmanBuild, huffmanBuildR, treeWalk, huffmanVerdict, fin22Table, blueRedPick, kruskalPick, kruskalPickR,
     dufByHand, mazeByHand, yellowPick, kruskalFind, primPick, bestEdgeArray, cheapPath, maxEdgeCount, orderRun,
     kruskalFindL: h => kruskalFind(h, ['9L8']), kruskalFindR: h => kruskalFind(h, ['9R7', '9L8']), primPickL: h => primPick(h, ['9L8']), primPickR: h => primPick(h, ['9R7', '9L8']),
-    bestEdgeArrayL: h => bestEdgeArray(h, ['9L8', '9R7']), cheapPathL: h => cheapPath(h, ['9R7', '9L8']), maxEdgeCountL: h => maxEdgeCount(h, ['9L8', '9R7', '8L38']), orderForTree, maxTree, weightOrder,
+    mstProperty, sameAlphaCount, bestEdgeArrayL: h => bestEdgeArray(h, ['9L8', '9R7']), cheapPathL: h => cheapPath(h, ['9R7', '9L8']), maxEdgeCountL: h => maxEdgeCount(h, ['9L8', '9R7', '8L38']), orderForTree, maxTree, weightOrder,
     flowLegal, cutPick, residualBuild, ffByHand, edgeInSomeMst,
     flowLegalL: h => flowLegal(h, ['10L14', '10L18']), cutPickL: h => cutPick(h, ['10L18', '10L14']), cutPickR: h => cutPick(h, ['10R27', '10R26']),
     residualBuildL: h => residualBuild(h, resL), residualBuildR: h => residualBuild(h, resR),

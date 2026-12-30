@@ -78,37 +78,37 @@ entry:topological-sort                66336a3551  2026-11-25  Week 1, first revi
 entry:toposort-queue                  4d6c0213b4  2026-11-25  Week 1, first review with the review pack
 entry:valid-orders                    70bda23109  2026-11-25  Week 1, first review with the review pack
 entry:variants                        f088a4625c  2026-11-25  Week 1, first review with the review pack
-entry:w10-augment                     57743fdf90  2026-12-21  Week 10, added with /add-week-no-checklist 10
-entry:w10-cut                         e3417f40f0  2026-12-21  Week 10, added with /add-week-no-checklist 10
-entry:w10-cut-capacity                3f8db9c44d  2026-12-21  Week 10, added with /add-week-no-checklist 10
-entry:w10-discussion                  e523a33bec  2026-12-21  Week 10, added with /add-week-no-checklist 10
-entry:w10-ek                          22af80c0b2  2026-12-21  Week 10, added with /add-week-no-checklist 10
-entry:w10-ff                          dc1764dd70  2026-12-21  Week 10, added with /add-week-no-checklist 10
-entry:w10-ff-try                      7f72b9d739  2026-12-21  Week 10, added with /add-week-no-checklist 10
-entry:w10-greedy                      1181aa05b0  2026-12-21  Week 10, added with /add-week-no-checklist 10
-entry:w10-legal                       195cf211f1  2026-12-21  Week 10, added with /add-week-no-checklist 10
-entry:w10-mfmc                        980376e47f  2026-12-21  Week 10, added with /add-week-no-checklist 10
-entry:w10-problem                     5ed49dafd4  2026-12-21  Week 10, added with /add-week-no-checklist 10
-entry:w10-proof-legal                 c52d08a46e  2026-12-21  Week 10, added with /add-week-no-checklist 10
-entry:w10-proof-max                   0316b51a98  2026-12-21  Week 10, added with /add-week-no-checklist 10
-entry:w10-property                    e5964f9ea8  2026-12-21  Week 10, added with /add-week-no-checklist 10
-entry:w10-r-cut                       0ed8784940  2026-12-21  Week 10, added with /add-week-no-checklist 10
-entry:w10-r-ex1-search                ec360b9f2b  2026-12-21  Week 10, added with /add-week-no-checklist 10
-entry:w10-r-ex1-yellow                5ec070cf8e  2026-12-21  Week 10, added with /add-week-no-checklist 10
-entry:w10-r-ex2                       26a48bae28  2026-12-21  Week 10, added with /add-week-no-checklist 10
-entry:w10-r-ex3                       7bf876f548  2026-12-21  Week 10, added with /add-week-no-checklist 10
-entry:w10-r-ff                        400ea39eec  2026-12-21  Week 10, added with /add-week-no-checklist 10
-entry:w10-r-flow                      b85958e7f5  2026-12-21  Week 10, added with /add-week-no-checklist 10
-entry:w10-r-mincut                    c4a93c6c92  2026-12-21  Week 10, added with /add-week-no-checklist 10
-entry:w10-r-mst                       4364fc5c21  2026-12-21  Week 10, added with /add-week-no-checklist 10
-entry:w10-r-residual                  c516b92e10  2026-12-21  Week 10, added with /add-week-no-checklist 10
-entry:w10-residual                    9dfc58d156  2026-12-21  Week 10, added with /add-week-no-checklist 10
-entry:w10-review                      379c0c7d53  2026-12-21  Week 10, added with /add-week-no-checklist 10
-entry:w10-sample2                     9ddd0b36be  2026-12-21  Week 10, added with /add-week-no-checklist 10
-entry:w10-time                        01f8f0ce98  2026-12-21  Week 10, added with /add-week-no-checklist 10
-entry:w10-value                       895bea7061  2026-12-21  Week 10, added with /add-week-no-checklist 10
-entry:w10-value-proof                 473ff4edff  2026-12-21  Week 10, added with /add-week-no-checklist 10
-entry:w10-widest                      75d48bc2db  2026-12-21  Week 10, added with /add-week-no-checklist 10
+entry:w10-augment                     57743fdf90  2026-12-29  Week 10, visual examples and the cut proof animation
+entry:w10-cut                         e3417f40f0  2026-12-29  Week 10, visual examples and the cut proof animation
+entry:w10-cut-capacity                3f8db9c44d  2026-12-29  Week 10, visual examples and the cut proof animation
+entry:w10-discussion                  e523a33bec  2026-12-29  Week 10, visual examples and the cut proof animation
+entry:w10-ek                          22af80c0b2  2026-12-29  Week 10, visual examples and the cut proof animation
+entry:w10-ff                          dc1764dd70  2026-12-29  Week 10, visual examples and the cut proof animation
+entry:w10-ff-try                      7f72b9d739  2026-12-29  Week 10, visual examples and the cut proof animation
+entry:w10-greedy                      1181aa05b0  2026-12-29  Week 10, visual examples and the cut proof animation
+entry:w10-legal                       195cf211f1  2026-12-29  Week 10, visual examples and the cut proof animation
+entry:w10-mfmc                        980376e47f  2026-12-29  Week 10, visual examples and the cut proof animation
+entry:w10-problem                     5ed49dafd4  2026-12-29  Week 10, visual examples and the cut proof animation
+entry:w10-proof-legal                 c52d08a46e  2026-12-29  Week 10, visual examples and the cut proof animation
+entry:w10-proof-max                   0316b51a98  2026-12-29  Week 10, visual examples and the cut proof animation
+entry:w10-property                    31ab0ce758  2026-12-29  Week 10, visual examples and the cut proof animation
+entry:w10-r-cut                       0ed8784940  2026-12-29  Week 10, visual examples and the cut proof animation
+entry:w10-r-ex1-search                ec360b9f2b  2026-12-29  Week 10, visual examples and the cut proof animation
+entry:w10-r-ex1-yellow                5ec070cf8e  2026-12-29  Week 10, visual examples and the cut proof animation
+entry:w10-r-ex2                       26a48bae28  2026-12-29  Week 10, visual examples and the cut proof animation
+entry:w10-r-ex3                       7bf876f548  2026-12-29  Week 10, visual examples and the cut proof animation
+entry:w10-r-ff                        400ea39eec  2026-12-29  Week 10, visual examples and the cut proof animation
+entry:w10-r-flow                      b85958e7f5  2026-12-29  Week 10, visual examples and the cut proof animation
+entry:w10-r-mincut                    c4a93c6c92  2026-12-29  Week 10, visual examples and the cut proof animation
+entry:w10-r-mst                       4364fc5c21  2026-12-29  Week 10, visual examples and the cut proof animation
+entry:w10-r-residual                  c516b92e10  2026-12-29  Week 10, visual examples and the cut proof animation
+entry:w10-residual                    9dfc58d156  2026-12-29  Week 10, visual examples and the cut proof animation
+entry:w10-review                      379c0c7d53  2026-12-29  Week 10, visual examples and the cut proof animation
+entry:w10-sample2                     88714ebd79  2026-12-29  Week 10, visual examples and the cut proof animation
+entry:w10-time                        01f8f0ce98  2026-12-29  Week 10, visual examples and the cut proof animation
+entry:w10-value                       895bea7061  2026-12-29  Week 10, visual examples and the cut proof animation
+entry:w10-value-proof                 660d935a80  2026-12-29  Week 10, visual examples and the cut proof animation
+entry:w10-widest                      75d48bc2db  2026-12-29  Week 10, visual examples and the cut proof animation
 entry:w2-bridges                      96842f14cf  2026-11-24  Week 2, reviewed with the review pack
 entry:w2-bridges-back                 0b825507fb  2026-11-24  Week 2, reviewed with the review pack
 entry:w2-classify                     45f9d39fe7  2026-11-24  Week 2, reviewed with the review pack
@@ -401,6 +401,7 @@ exercise:maxEdgeCount                 0017dcf28b  2026-12-15  Week 9, added with
 exercise:maxTree                      3199d56dfc  2026-12-15  Week 9, added with /add-week-no-checklist 9
 exercise:mazeByHand                   293a139857  2026-12-15  Week 9, added with /add-week-no-checklist 9
 exercise:minimalTree                  b15812b7c7  2026-11-25  Week 3, whole-week review with the review pack
+exercise:mstProperty                  c25e92b35c  2026-12-29  Week 10, visual examples and the cut proof animation
 exercise:negFromSource                ea2a992c08  2026-11-30  Exam mid22, built, content review with the review pack, and visual review
 exercise:order                        49ea1d6cf0  2026-11-24  Week 1, first review with the review pack
 exercise:orderForTree                 947a25d7c8  2026-12-15  Week 9, added with /add-week-no-checklist 9
@@ -412,6 +413,7 @@ exercise:removeForTopo                e2ca7b119c  2026-11-30  Exam mid22, built,
 exercise:represent                    9c54f6c9b9  2026-11-24  Week 1, first review with the review pack
 exercise:residualBuild                03011a9bcc  2026-12-21  Week 10, added with /add-week-no-checklist 10
 exercise:roundPaths                   8d169da87e  2026-11-30  Exam mid23, built, content review with the review pack, and visual review
+exercise:sameAlphaCount               e2225bb468  2026-12-29  Week 10, visual examples and the cut proof animation
 exercise:shiftFix                     c820eef73e  2026-11-25  Week 5, whole-week review with the review pack
 exercise:sinkhole                     97547d5a15  2026-11-30  Exam mid22, built, content review with the review pack, and visual review
 exercise:spByHand                     ee5eccfa1c  2026-11-30  Exam mid25, built, content review with the review pack, and visual review
@@ -448,13 +450,13 @@ file:js/algorithms/source-removal.js  2d3360fbfa  2026-11-24  Week 1, first revi
 file:js/algorithms/sssp.js            a1098c6b0b  2026-11-27  Exam mid04, content review with the review pack
 file:js/algorithms/toposort.js        3186987d04  2026-11-25  Week 1, first review with the review pack
 file:js/algorithms/tournament.js      bbcbd5fbcd  2026-11-24  Week 2, reviewed with the review pack
-file:js/algorithms/week10.js          5e1b648ca8  2026-12-21  Week 10, added with /add-week-no-checklist 10
+file:js/algorithms/week10.js          271ff98af7  2026-12-29  Week 10, visual examples and the cut proof animation
 file:js/algorithms/week7.js           24f7e5daba  2026-12-01  Week 7, added with /add-week-no-checklist 7
 file:js/algorithms/week8.js           dc24baeddb  2026-12-08  Week 8, added with /add-week-no-checklist 8
 file:js/algorithms/week9.js           be3b7ef7be  2026-12-15  Week 9, added with /add-week-no-checklist 9
 file:js/exam.js                       226a3f8780  2026-11-30  Exam mid22, built, content review with the review pack, and visual review
-file:js/flow-view.js                  c14dd72b67  2026-12-21  Week 10, added with /add-week-no-checklist 10
-file:js/graph-logic.js                a1df06b35f  2026-12-21  Week 10, added with /add-week-no-checklist 10
+file:js/flow-view.js                  64bbba6536  2026-12-29  Week 10, visual examples and the cut proof animation
+file:js/graph-logic.js                d18abcaba2  2026-12-29  Week 10, visual examples and the cut proof animation
 file:js/greedy-view.js                fd11f6a68f  2026-12-01  Week 7, added with /add-week-no-checklist 7
 file:js/render.js                     35d91147bd  2026-11-27  Exam mid04, content review with the review pack
 file:js/sets-view.js                  5e4a83d416  2026-12-15  Week 9, added with /add-week-no-checklist 9
@@ -476,7 +478,7 @@ file:tools/checks/exam-mid22.js       652116de51  2026-11-30  Exam mid22, built,
 file:tools/checks/exam-mid23.js       386102e77e  2026-11-30  Exam mid23, built, content review with the review pack, and visual review
 file:tools/checks/exam-mid25.js       8c705dcd19  2026-11-30  Weekly DFS/BFS widgets: tree edges grow from the parent (reported by the user)
 file:tools/checks/week1.js            c9b5452b07  2026-11-24  Week 1, first review with the review pack
-file:tools/checks/week10.js           44c9c4e451  2026-12-21  Week 10, added with /add-week-no-checklist 10
+file:tools/checks/week10.js           122111477f  2026-12-29  Week 10, visual examples and the cut proof animation
 file:tools/checks/week2.js            b8da784d93  2026-11-24  Week 2, reviewed with the review pack
 file:tools/checks/week3.js            6c645626c7  2026-11-25  Week 3, whole-week review with the review pack
 file:tools/checks/week4.js            e8c09e1a97  2026-11-25  Week 4, whole-week review with the review pack
@@ -485,20 +487,21 @@ file:tools/checks/week6.js            f882ba4503  2026-11-25  Week 6, whole-week
 file:tools/checks/week7.js            51fd345eb0  2026-12-01  Week 7, added with /add-week-no-checklist 7
 file:tools/checks/week8.js            8f00f22d62  2026-12-08  Week 8, added with /add-week-no-checklist 8
 file:tools/checks/week9.js            006b92f460  2026-12-15  Week 9, added with /add-week-no-checklist 9
-graph:10L12                           db3f26fb1a  2026-12-21  Week 10, added with /add-week-no-checklist 10
-graph:10L14                           72d28ccf6c  2026-12-21  Week 10, added with /add-week-no-checklist 10
-graph:10L18                           55e73bf819  2026-12-21  Week 10, added with /add-week-no-checklist 10
-graph:10L29                           c79ec869e7  2026-12-21  Week 10, added with /add-week-no-checklist 10
-graph:10L30                           a109013b00  2026-12-21  Week 10, added with /add-week-no-checklist 10
-graph:10L36                           f024b7c4d0  2026-12-21  Week 10, added with /add-week-no-checklist 10
-graph:10L45                           d65a8709fe  2026-12-21  Week 10, added with /add-week-no-checklist 10
-graph:10R17                           9458a1faf5  2026-12-21  Week 10, added with /add-week-no-checklist 10
-graph:10R22                           aa19cd1507  2026-12-21  Week 10, added with /add-week-no-checklist 10
-graph:10R23                           d3232de69b  2026-12-21  Week 10, added with /add-week-no-checklist 10
-graph:10R26                           714707c8a6  2026-12-21  Week 10, added with /add-week-no-checklist 10
-graph:10R27                           224cbee351  2026-12-21  Week 10, added with /add-week-no-checklist 10
-graph:10R38                           ae0369d2e5  2026-12-21  Week 10, added with /add-week-no-checklist 10
-graph:10R42                           89935f3f28  2026-12-21  Week 10, added with /add-week-no-checklist 10
+graph:10L12                           db3f26fb1a  2026-12-29  Week 10, visual examples and the cut proof animation
+graph:10L14                           72d28ccf6c  2026-12-29  Week 10, visual examples and the cut proof animation
+graph:10L18                           55e73bf819  2026-12-29  Week 10, visual examples and the cut proof animation
+graph:10L29                           c79ec869e7  2026-12-29  Week 10, visual examples and the cut proof animation
+graph:10L30                           a109013b00  2026-12-29  Week 10, visual examples and the cut proof animation
+graph:10L36                           f024b7c4d0  2026-12-29  Week 10, visual examples and the cut proof animation
+graph:10L45                           d65a8709fe  2026-12-29  Week 10, visual examples and the cut proof animation
+graph:10L7add                         5262aef3d6  2026-12-29  Week 10, visual examples and the cut proof animation
+graph:10R17                           9458a1faf5  2026-12-29  Week 10, visual examples and the cut proof animation
+graph:10R22                           aa19cd1507  2026-12-29  Week 10, visual examples and the cut proof animation
+graph:10R23                           d3232de69b  2026-12-29  Week 10, visual examples and the cut proof animation
+graph:10R26                           714707c8a6  2026-12-29  Week 10, visual examples and the cut proof animation
+graph:10R27                           224cbee351  2026-12-29  Week 10, visual examples and the cut proof animation
+graph:10R38                           ae0369d2e5  2026-12-29  Week 10, visual examples and the cut proof animation
+graph:10R42                           89935f3f28  2026-12-29  Week 10, visual examples and the cut proof animation
 graph:2004E1a                         9229b80b55  2026-11-27  Exam mid04, moved to past-exams/
 graph:2004E1b                         289bd80137  2026-11-27  Exam mid04, moved to past-exams/
 graph:2004E2                          53a3800a03  2026-11-27  Exam mid04, moved to past-exams/
@@ -693,6 +696,7 @@ logic:bestEdges                       5955c00943  2026-12-15  Week 9, added with
 logic:bfsLayers                       3a92503f78  2026-11-25  Week 4, whole-week review with the review pack
 logic:bfsTwoLeafTrees                 1ca0729062  2026-11-30  Exam mid23, built, content review with the review pack, and visual review
 logic:blueRuleApplies                 9f7d4196bd  2026-12-08  Week 8, added with /add-week-no-checklist 8
+logic:boundedPath                     19fe4cd6d6  2026-12-29  Week 10, visual examples and the cut proof animation
 logic:canColorBlue                    4253c8afa3  2026-12-08  Week 8, added with /add-week-no-checklist 8
 logic:canColorRed                     c16287dc11  2026-12-08  Week 8, added with /add-week-no-checklist 8
 logic:cashier                         2fd308bd56  2026-12-01  Week 7, added with /add-week-no-checklist 7
@@ -807,9 +811,9 @@ term:amortized                        67a8d2ff83  2026-12-15  Week 9, added with
 term:anagram-class                    ca0995f4a5  2026-11-25  Week 1, first review with the review pack
 term:anti-parallel                    423964226e  2026-11-25  Week 4, whole-week review with the review pack
 term:apsp                             c32fc64cbd  2026-11-27  Exam mid04, built and checked
-term:augmenting-path                  b094731e73  2026-12-21  Week 10, added with /add-week-no-checklist 10
+term:augmenting-path                  b094731e73  2026-12-29  Week 10, visual examples and the cut proof animation
 term:back-edge                        2658eee306  2026-11-25  Week 3, whole-week review with the review pack
-term:backward-edge                    ce9670bf37  2026-12-21  Week 10, added with /add-week-no-checklist 10
+term:backward-edge                    ce9670bf37  2026-12-29  Week 10, visual examples and the cut proof animation
 term:bellman-ford                     0c3f0b0770  2026-11-25  Week 5, whole-week review with the review pack
 term:best-edge-array                  6e04d04f00  2026-12-15  Week 9, added with /add-week-no-checklist 9
 term:bfs                              481e816ad9  2026-11-25  Week 4, whole-week review with the review pack
@@ -817,7 +821,7 @@ term:bfs-tree                         1763c18e80  2026-11-25  Week 4, whole-week
 term:big-o                            5425d77350  2026-11-25  Week 1, first review with the review pack
 term:bipartite                        f69a855929  2026-11-25  Week 1, first review with the review pack
 term:blue-rule                        365aedbe52  2026-12-08  Week 8, added with /add-week-no-checklist 8
-term:capacity                         a10c77d253  2026-12-21  Week 10, added with /add-week-no-checklist 10
+term:capacity                         a10c77d253  2026-12-29  Week 10, visual examples and the cut proof animation
 term:cashiers-algorithm               9fe977ff83  2026-12-01  Week 7, added with /add-week-no-checklist 7
 term:clique                           c2e908b7c4  2026-11-25  Week 1, first review with the review pack
 term:code-tree                        d883027ca7  2026-12-08  Week 8, added with /add-week-no-checklist 8
@@ -827,9 +831,9 @@ term:compression-ratio                4a741390be  2026-12-08  Week 8, added with
 term:connected                        4ed0e6ef15  2026-11-25  Week 1, first review with the review pack
 term:connected-component              2d32e5d965  2026-11-25  Week 1, first review with the review pack
 term:cut                              b388fdd4fb  2026-12-08  Week 8, added with /add-week-no-checklist 8
-term:cut-capacity                     fe5ee3a88a  2026-12-21  Week 10, added with /add-week-no-checklist 10
+term:cut-capacity                     fe5ee3a88a  2026-12-29  Week 10, visual examples and the cut proof animation
 term:cut-edges                        7b1ad3bdf4  2026-12-08  Week 8, added with /add-week-no-checklist 8
-term:cut-out-in                       cd6076965b  2026-12-21  Week 10, added with /add-week-no-checklist 10
+term:cut-out-in                       cd6076965b  2026-12-29  Week 10, visual examples and the cut proof animation
 term:cycle                            41e8ac1144  2026-11-25  Week 1, first review with the review pack
 term:cycle-graph                      1049aef069  2026-11-25  Week 1, first review with the review pack
 term:d-u                              17981c0481  2026-11-27  Exam mid04, built and checked
@@ -851,7 +855,7 @@ term:duf                              a33ed239fb  2026-12-15  Week 9, added with
 term:duf-find                         77e5fe94d6  2026-12-15  Week 9, added with /add-week-no-checklist 9
 term:duf-union                        b6b077a268  2026-12-15  Week 9, added with /add-week-no-checklist 9
 term:edge                             3488fcf62f  2026-11-25  Week 1, first review with the review pack
-term:edmonds-karp                     055d1da5d2  2026-12-21  Week 10, added with /add-week-no-checklist 10
+term:edmonds-karp                     055d1da5d2  2026-12-29  Week 10, visual examples and the cut proof animation
 term:end-vertex                       9bcfec2e66  2026-11-24  Week 2, reviewed with the review pack
 term:euler-cycle                      b7c4b6cdd7  2026-11-24  Week 2, reviewed with the review pack
 term:euler-path                       08393aa2a3  2026-11-24  Week 2, reviewed with the review pack
@@ -859,12 +863,12 @@ term:exchange-argument                2c22132915  2026-12-01  Week 7, added with
 term:exhaustive-search                95a081ae3b  2026-11-24  Week 2, reviewed with the review pack
 term:fibonacci-heap                   31b6df0ba0  2026-11-25  Week 5, whole-week review with the review pack
 term:fixed-length-code                ee11d91351  2026-12-08  Week 8, added with /add-week-no-checklist 8
-term:flow                             eb02c030ec  2026-12-21  Week 10, added with /add-week-no-checklist 10
-term:flow-network                     5d32447af9  2026-12-21  Week 10, added with /add-week-no-checklist 10
-term:flow-value                       d22879aaa5  2026-12-21  Week 10, added with /add-week-no-checklist 10
+term:flow                             eb02c030ec  2026-12-29  Week 10, visual examples and the cut proof animation
+term:flow-network                     5d32447af9  2026-12-29  Week 10, visual examples and the cut proof animation
+term:flow-value                       d22879aaa5  2026-12-29  Week 10, visual examples and the cut proof animation
 term:floyd-warshall                   94eadab24c  2026-11-27  Exam mid04, built and checked
-term:ford-fulkerson                   fd92f0be25  2026-12-21  Week 10, added with /add-week-no-checklist 10
-term:forward-edge                     668e11c344  2026-12-21  Week 10, added with /add-week-no-checklist 10
+term:ford-fulkerson                   fd92f0be25  2026-12-29  Week 10, visual examples and the cut proof animation
+term:forward-edge                     668e11c344  2026-12-29  Week 10, visual examples and the cut proof animation
 term:full-binary-tree                 f8374457bf  2026-12-08  Week 8, added with /add-week-no-checklist 8
 term:graph                            c531cc529f  2026-11-25  Week 1, first review with the review pack
 term:graph-replication                1b609a15e0  2026-11-27  Exam mid04, built and checked
@@ -876,7 +880,7 @@ term:handshaking                      02bd962419  2026-11-25  Week 1, first revi
 term:huffman-algorithm                6fa77c868f  2026-12-08  Week 8, added with /add-week-no-checklist 8
 term:huffman-coding                   c32c104080  2026-12-08  Week 8, added with /add-week-no-checklist 8
 term:in-degree                        8ab9cd83af  2026-11-25  Week 1, first review with the review pack
-term:in-out                           4880d32b63  2026-12-21  Week 10, added with /add-week-no-checklist 10
+term:in-out                           4880d32b63  2026-12-29  Week 10, visual examples and the cut proof animation
 term:incident                         61e6035fee  2026-11-25  Week 1, first review with the review pack
 term:initial-vertex                   fde1f3e44e  2026-11-25  Week 1, first review with the review pack
 term:invariant                        dc4084d2e1  2026-11-25  Week 3, whole-week review with the review pack
@@ -886,7 +890,7 @@ term:label                            3428408716  2026-11-25  Week 1, first revi
 term:leaf                             eee0127d7c  2026-11-25  Week 3, whole-week review with the review pack
 term:lossless-compression             6b55eb4fad  2026-12-08  Week 8, added with /add-week-no-checklist 8
 term:lossy-compression                b6c480702b  2026-12-08  Week 8, added with /add-week-no-checklist 8
-term:max-flow-min-cut                 0931e0dfb4  2026-12-21  Week 10, added with /add-week-no-checklist 10
+term:max-flow-min-cut                 0931e0dfb4  2026-12-29  Week 10, visual examples and the cut proof animation
 term:max-spanning-tree                ed538687b2  2026-12-15  Week 9, added with /add-week-no-checklist 9
 term:most-yellow-mst                  1e2dc439d5  2026-12-15  Week 9, added with /add-week-no-checklist 9
 term:mst                              c3a9b42703  2026-12-08  Week 8, added with /add-week-no-checklist 8
@@ -909,7 +913,7 @@ term:ram-model                        518e39d2be  2026-11-25  Week 1, first revi
 term:red-rule                         7163fb82ca  2026-12-08  Week 8, added with /add-week-no-checklist 8
 term:reduction                        fefdbdb008  2026-11-25  Week 4, whole-week review with the review pack
 term:relax                            02235b578b  2026-11-25  Week 4, whole-week review with the review pack
-term:residual-graph                   95f4852094  2026-12-21  Week 10, added with /add-week-no-checklist 10
+term:residual-graph                   95f4852094  2026-12-29  Week 10, visual examples and the cut proof animation
 term:root                             7b7e734ff2  2026-11-25  Week 3, whole-week review with the review pack
 term:running-stack                    1261926c7b  2026-11-25  Week 3, whole-week review with the review pack
 term:scc                              01e7ca71d8  2026-11-25  Week 1, first review with the review pack
@@ -919,13 +923,13 @@ term:simple-cycle                     41bd33971f  2026-11-25  Week 1, first revi
 term:simple-digraph                   df53001bf9  2026-11-25  Week 1, first review with the review pack
 term:simple-graph                     62685c10e8  2026-11-25  Week 1, first review with the review pack
 term:simple-path                      3fb262b899  2026-11-25  Week 1, first review with the review pack
-term:slack                            10103c973e  2026-12-21  Week 10, added with /add-week-no-checklist 10
+term:slack                            10103c973e  2026-12-29  Week 10, visual examples and the cut proof animation
 term:source                           7edbae278b  2026-11-25  Week 1, first review with the review pack
 term:spanning-forest                  eda5a28954  2026-11-25  Week 4, whole-week review with the review pack
 term:spanning-tree                    35e7961eec  2026-11-25  Week 3, whole-week review with the review pack
 term:sparse-graph                     bcc6b72ae5  2026-11-25  Week 3, whole-week review with the review pack
 term:sssp                             a6124da052  2026-11-25  Week 4, whole-week review with the review pack
-term:st-cut                           efbb510e2f  2026-12-21  Week 10, added with /add-week-no-checklist 10
+term:st-cut                           efbb510e2f  2026-12-29  Week 10, visual examples and the cut proof animation
 term:star                             ab884a2c40  2026-11-25  Week 1, first review with the review pack
 term:start-vertex                     1eadb94766  2026-11-24  Week 2, reviewed with the review pack
 term:strongly-connected               589d3df666  2026-11-25  Week 1, first review with the review pack
@@ -951,6 +955,9 @@ term:worst-case                       59045f4d0f  2026-11-25  Week 1, first revi
 Decided in a review, with the reason. A reviewer should not raise these again.
 
 ### Week 10
+- **The step animation of w10-value-proof is added (the user's request, 2026-12-29):** the slides prove the claim without numbers. It runs their proof on the flow and the two cuts of 10L18, in the class colors of 10L19. The sums are written in one line, as Σ[e∈out(s)] f(e). The vertices of S are yellow so that they stand out from the others.
+- **The example of w10-sample2 is added, graph included (the user's request, 2026-12-29):** no lecture graph has several MSTs with different edges of weight α, apart from the three-vertex 9R20. In 10L7add the edge (2,3) lies inside a component on purpose: it shows that not every edge of weight α can be used.
+- **The example of w10-property is added (the user's request, 2026-12-29):** the slide draws none. It uses 9L8 with a = 2, b = 4, because the graph has exactly two MSTs, their 2–4 paths differ, and the edge (3,4) of G's path is in neither. Its vertices are numbers, so they don't clash with the property's a and b.
 - **⚠️ 10R32–10R35 write C({s,b,c}) but mark {a,b,c}:** "Not a legal s-t cut!" fits only the drawn set. The written set is legal, with capacity 29 (computed). The table row names the drawn set; the note explains.
 - **⚠️ 10R39 has a stray 8 beside A→C:** it belongs to no edge. Shown unchanged with the note.
 - **⚠️ 10L45 lists s-a-b-t first:** the middle edge is b→a, so the first path must be s-b-a-t. The animation starts there.
@@ -1099,6 +1106,38 @@ Decided in a review, with the reason. A reviewer should not raise these again.
 - **No score table in the exam:** the intro gives each question's points from its header.
 
 ## Reviews
+
+### 2026-12-29: Week 10, step animation of the cut proof (w10-value-proof)
+- **Scope:** the user asked for the proof of entry 289 to be visualized step by step on an example graph: buildFlowProof and Algorithms.flowProof (js/algorithms/week10.js), the ledger of js/flow-view.js, its CSS, the two new paragraphs and the 10L19–10L21 checks. The proof text is unchanged. Pack: `node tools/review-pack.js 10 --entries w10-value-proof` (flags clean). Reviewer P (prose) and Reviewer C (code). Nothing false, so no consultation.
+- **Checked and found correct:** the script lines against slides 19–21; both cuts of 10L18 worked out by hand, row by row (P, C); the class and sign of every edge; every frame holds its whole state; the flow animations without a ledger are unchanged (C). In the browser: both cuts run to the end, back and forward match, 390px light and dark, no clipping, the table keeps its size; week 10's other 16 animation runs ok.
+- **Not testable from the page:** smooth motion.
+
+| # | Kind | Finding | Decision |
+|---|---|---|---|
+| P1 | missing | The last line of 10L21, "Formally, for every cut S…", was not in the script | Added as the last step |
+| P2 | minor | "There are four classes" was under 10L20; it is on 10L19 | A line of its own, under 10L19 |
+| C1 | minor | A check said "classified" but only counted the states | It now compares the class of each edge |
+
+### 2026-12-29: Week 10, visual example of sample problem 2 (w10-sample2)
+- **Scope:** the user asked for a visual example in entry 284: the new paragraph, the graph 10L7add and the widget sameAlphaCount (js/exercises.js), and three checks in tools/checks/week10.js. The rest of the entry is unchanged. Pack: `node tools/review-pack.js 10 --entries w10-sample2` (flags clean). Reviewer P (prose) and Reviewer C (code). Nothing false, so no consultation.
+- **Checked and found correct:** α, x, the components and the five MSTs by hand (P) and by running the logic (C); every caption and message for each MST; the edges grow out of the joined part; choosing another MST mid-run leaves nothing behind. In the browser: 390px light and dark, no clipping.
+- **Not testable from the page:** smooth motion.
+
+| # | Kind | Finding | Decision |
+|---|---|---|---|
+| C1 | minor | The graph's title "(added)" is not shown in the widget | Dropped: the heading and the paragraph above it are both tagged |
+| C2 | minor | "(computed)" on checks whose expected values are typed in | Dropped: in the checks it means that no slide states the value |
+
+### 2026-12-29: Week 10, visual example of the MST property (w10-property)
+- **Scope:** the user asked for a visual example in entry 283: the new paragraph, the widget mstProperty (js/exercises.js), boundedPath (js/graph-logic.js) and five checks in tools/checks/week10.js. The rest of the entry is unchanged. Pack: `node tools/review-pack.js 10 --entries w10-property` (flags clean). Reviewer P (prose) and Reviewer C (code). Nothing false, so no consultation.
+- **Checked and found correct:** the graph of 9L8 edge by edge, its two MSTs, every path, caption and message for C = 4, 3, 2 (P, C); the property on every pair, edge cost and MST of 9L8 and 9R7 (checks). In the browser: paths grow from a toward b, changing C mid-run leaves nothing behind, 390px light and dark, no clipping, week 10's 16 animation runs ok.
+- **Not testable from the page:** smooth motion.
+
+| # | Kind | Finding | Decision |
+|---|---|---|---|
+| C1 | minor | A check's name said "every C" but it tries every edge cost | Renamed (nothing changes between two edge costs) |
+| C2 | minor | Check names did not say that the MST paths are computed | "(computed)" added |
+| C3 | minor | boundedPath's comment did not mention a = b | Added (the page never does this) |
 
 ### 2026-12-21: Week 10, added with /add-week-no-checklist 10
 

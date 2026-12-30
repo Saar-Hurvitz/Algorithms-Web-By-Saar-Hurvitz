@@ -1465,6 +1465,25 @@ window.GraphLogic = (function () {
     for (let c = b; prev[c]; c = prev[c][0]) { path.unshift(prev[c][0]); edges.unshift(prev[c][1]); }
     return { reach, path, edges };
   }
+  /* A path from a to b whose edges all cost at most C (10L6), or null. Of all such simple paths, it is
+     one whose most expensive edge costs the most, and of those one with the fewest edges.
+     For a = b it is the path with no edges. */
+  function boundedPath(ids, wedges, a, b, C) {
+    let best = null;
+    const top = edges => Math.max(...edges.map(k => wedges[k][2]));
+    (function go(path, edges) {
+      const v = path[path.length - 1];
+      if (v === b) {
+        if (!best || top(edges) > top(best.edges) || (top(edges) === top(best.edges) && edges.length < best.edges.length)) best = { path, edges };
+        return;
+      }
+      wedges.forEach(([x, y, w], k) => {
+        const u = x === v ? y : y === v ? x : null;
+        if (u != null && w <= C && !path.includes(u)) go([...path, u], [...edges, k]);
+      });
+    })([a], []);
+    return best;
+  }
   /* The cut-edges of the cut induced by U (8L43): indices of edges with one end in U */
   const cutEdges = (wedges, U) => wedges.map((e, k) => k).filter(k => U.includes(wedges[k][0]) !== U.includes(wedges[k][1]));
   /* The blue rule (8L45) applied as on a slide: the cut induced by U has no blue edge, and
@@ -1753,7 +1772,7 @@ window.GraphLogic = (function () {
     flowCheck, flowValue, stCut, minCutBrute, residual, residualPath, pathDelta, augmentFlow, residualBfs, residualPaths, widestPath, fordFulkerson, inSomeMst,
     dufMake, dufFind, dufUnion, dufTints, kruskalDuf, mazeWalls, mazeRun, bestEdges, primRun, primPQ, lightComponents, maxWeightCount, yellowOrder, sameWeightOrder, maxSpanningBrute,
     doughnutGreedy, doughnutBest, huffmanRun, pairIsMinimal, codeCost, encodeWord, codeTree, treeShape, huffmanCanProduce, dyadicFrequencies, decodeBits,
-    mstBrute, pathOver, cutEdges, blueRuleApplies, redRuleApplies, canColorBlue, canColorRed, kruskalRun,
+    mstBrute, pathOver, boundedPath, cutEdges, blueRuleApplies, redRuleApplies, canColorBlue, canColorRed, kruskalRun,
     allShortestPathsST, edgeOnEveryTest, edgeOnSomeTest, edgeOnPathsBrute, edgeDecreaseTest,
     compatible, activityGreedy, activityBest, pairCost, supermarketGreedy, allPairings, cashier, fewestCoins,
     completionTimes, sptOrder, allOrders, isVertexCover, minVertexCover, treeVertexCover, gasGreedy, gasFewest,

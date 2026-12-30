@@ -518,7 +518,7 @@ No checklist yet; connect it with /connect-checklist 9. Slides 9L1 and 9R1 (titl
 | 286 | A legal flow: the edge and vertex conditions | 10L14 | exercise |  |
 | 287 | s-t cuts, out(S) and in(S) | 10L15 10L16 |  |  |
 | 288 | The value of a flow, measured at any cut | 10L17 10L18 | exercise |  |
-| 289 | Proof: every cut measures the same value | 10L19 10L20 10L21 |  |  |
+| 289 | Proof: every cut measures the same value | 10L18 10L19 10L20 10L21 | algorithm |  |
 | 290 | The capacity of a cut bounds every flow | 10L22 |  |  |
 | 291 | The max-flow min-cut theorem | 10L23 |  |  |
 | 292 | Discussion: is this a max flow? | 10L24 10L25 10L26 10L27 | algorithm |  |

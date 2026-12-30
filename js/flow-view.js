@@ -9,6 +9,9 @@
      f:   the flow of every edge        netStates: { k: state }, nodeStates: { v: state }
      res: the flow R_f is drawn for (null = not built yet); stale = f has changed since
           resStates: { '3f' | '3b': state } (edge 3 forward / backward), resNodes
+     ledger: { shown: [row ids], cur, terms: { 'row:term': 'cancel' | 'out' | 'in' }, total, pop }: the state
+          of the run's ledger { name, rows: [{ id, name, lhs, terms: [{ id, text, sub }] }] }, a table
+          of equations under the network (10L19)
      changed, resChanged: edges whose numbers just changed     listStates: { id: 'take' }
 
    Two parts are used on their own by the exercises:
@@ -65,7 +68,7 @@ window.FlowView = (function () {
     host.innerHTML = `
       <div class="algo sv flv" tabindex="-1">
         <div class="algo-setup">
-          <label class="algo-field">Network <select data-r="preset"></select></label>
+          <label class="algo-field">${cfg.presetLabel || 'Network'} <select data-r="preset"></select></label>
           <div class="chapters" role="group" aria-label="Jump to a part of the algorithm" data-r="chapters"></div>
         </div>
         <div class="algo-transport">
@@ -85,6 +88,7 @@ window.FlowView = (function () {
           <div class="fl-res algo-graph" data-r="resBlock"><p class="strip-name" data-r="resName"></p><div data-r="res"></div></div>
           <div class="sv-side">
             <div data-r="listBlock"><p class="strip-name" data-r="listName"></p><div class="kr-list" data-r="list"></div></div>
+            <div data-r="ledgerBlock" hidden><p class="strip-name" data-r="ledgerName"></p><div class="fl-ledger" data-r="ledger"></div></div>
             <div class="vars" data-r="vars"></div>
           </div>
         </div>
@@ -116,6 +120,12 @@ window.FlowView = (function () {
       R.listName.textContent = run.listName || '';
       R.list.innerHTML = ''; chips = {};
       run.list.forEach(c => { const s = document.createElement('span'); s.className = 'seq-chip'; s.innerHTML = `${c.text}<small>${c.sub}</small>`; R.list.appendChild(s); chips[c.id] = s; });
+      /* All the rows take their place from the start, so nothing moves when one appears */
+      R.ledgerBlock.hidden = !run.ledger;
+      if (run.ledger) {
+        R.ledgerName.textContent = run.ledger.name;
+        R.ledger.innerHTML = run.ledger.rows.map(r => `<div class="fl-row" data-row="${r.id}"><b>${r.name}</b><span>${r.lhs} =</span><div>${r.terms.map(t => `<span class="seq-chip" data-term="${r.id}:${t.id}">${t.text}<small>${t.sub}</small></span>`).join('')}</div></div>`).join('') + '<p class="fl-total"></p>';
+      }
       R.chapters.innerHTML = '';
       chapterBtns = run.sections.map(s => {
         const idx = run.frames.findIndex(f => f.line >= s.from && f.line <= s.to);
@@ -138,6 +148,12 @@ window.FlowView = (function () {
       for (const id in chips) { const st = (f.listStates || {})[id] || ''; chips[id].dataset.state = st; chips[id].hidden = !st; }
       R.listName.textContent = Object.keys(f.listStates || {}).length ? run.listName : '';
       net.show(f.f, f.netStates, f.nodeStates);
+      if (f.ledger) {
+        const l = f.ledger;
+        R.ledger.querySelectorAll('.fl-row').forEach(r => { r.classList.toggle('off', !l.shown.includes(r.dataset.row)); r.classList.toggle('cur', l.cur === r.dataset.row); });
+        R.ledger.querySelectorAll('.seq-chip').forEach(c => { c.dataset.state = l.terms[c.dataset.term] || ''; if (i === prev + 1 && (l.pop.includes(c.dataset.term) || (l.cur && c.dataset.term.startsWith(`${l.cur}:`)))) pop(c); });
+        R.ledger.querySelector('.fl-total').innerHTML = l.total;
+      }
       if (res) {
         res.show(f.res, f.resStates, f.resNodes);
         R.resName.innerHTML = `The residual graph R<sub>f</sub>${!f.res ? ': not built yet' : f.stale ? ' (of the flow before this change)' : ''}`;

@@ -24,6 +24,17 @@ eq('10L18 second cut: 18 − 5 = 13', (c => [c.flowOut, c.flowIn, c.net])(cut('1
 eq('10L25 one more unit along the lower path turns slide 24 into slide 25', L.augmentFlow(G['10L14'].flow, L.residualPath(L.residual(E('10L14'), C('10L14'), G['10L14'].flow), ['s', 'e', 'f', 't']), 1), G['10L18'].flow);
 eq('10L26 no s-t path of G has room on every edge', L.residualBfs(ids('10L18'), L.residual(E('10L18'), C('10L18'), G['10L18'].flow).filter(x => x.dir === 1)).path, null);
 
+// ---- 10L19–10L21: the proof, run on the two cuts of 10L18
+for (const [p, S, o, i, none, both] of [['sabd', 'sabd', 18, 5, ['cf', 'ef', 'ft'], ['ab', 'ad', 'sa']], ['sacde', 'saced', 16, 3, ['bt', 'ft'], ['ad', 'cd', 'sa', 'sc', 'se']]]) {
+  const r = A.flowProof.build(p), last = r.frames[r.frames.length - 1], c = cut('10L18', S), rowsOf = r.ledger.rows.map(x => [x.lhs, x.terms.reduce((s, t) => s + +t.text.replace('−', '-'), 0)]);
+  eq(`10L19 ${p}: the row of s sums to F = 13, every other row to 0`, rowsOf, rowsOf.map((x, j) => (j ? ['0', 0] : ['F', 13])));
+  const kept = r.ledger.rows.flatMap(x => x.terms.map(t => `${x.id}:${t.id}`)).filter(t => last.ledger.terms[t] !== 'cancel');
+  eq(`10L20 ${p}: the terms left are + for each edge of out(S) and − for each edge of in(S)`, kept.map(t => t.split(':')[1]).sort(), [...c.out.map(k => `${k}+`), ...c.in.map(k => `${k}-`)].sort());
+  eq(`10L21 ${p}: ends with ${o} − ${i} = 13`, [last.result.ok, last.ledger.total.replace(/<[^>]+>/g, '').endsWith(`= ${o} − ${i} = 13`)], [true, true]);
+  const ofState = st => nm('10L18', Object.keys(last.netStates).filter(k => last.netStates[k] === st).map(Number));
+  eq(`10L20 ${p}: the class of each of the 12 edges: outside, inside, out(S), in(S)`, ['fl-off', 'fl-both', 'fl-out', 'fl-in'].map(ofState), [none, both, nm('10L18', c.out), nm('10L18', c.in)]);
+}
+
 // ---- 10L29–10L32: augmenting
 const g29 = run('10L29', { start: G['10L29'].flow });
 eq('10L29 s-w-u-v-t: from 13 to the new flow of value 15', [g29.steps[0].d, g29.steps[0].next, g29.steps[0].value], [2, G['10L29'].after, 15]);
@@ -70,6 +81,21 @@ for (const k of ['10L12', '10L30', '10L36', '10L45', '10R27', '10R38', '10R42'])
 
 // ---- Exercise 1 and 2 of the recitation
 const we = k => E(k).map(([a, b], i) => [a, b, C(k)[i]]);
+// ---- 10L6: the property, and the added example on the graph of 9L8 (a = 2, b = 4)
+const bound = c => (p => p && [p.path.join('-'), p.edges.map(i => we('9L8')[i][2])])(L.boundedPath(ids('9L8'), we('9L8'), '2', '4', c));
+const trees6 = L.mstBrute(ids('9L8'), we('9L8')).trees;
+eq('10L6 example: the path in G for C = 4, 3, 2 (computed)', [4, 3, 2].map(bound), [['2-3-4', [3, 4]], ['2-7-4', [3, 0]], null]);
+eq('10L6 example: the 2-4 paths of the two MSTs, most expensive edge 3 (computed)', trees6.map(t => (p => [p.path.join('-'), Math.max(...p.edges.map(i => we('9L8')[i][2]))])(L.pathOver(ids('9L8'), we('9L8'), t, '2', '4'))), [['2-1-6-5-7-4', 3], ['2-7-4', 3]]);
+eq('10L6 example: (3,4) is in no MST (computed)', trees6.some(t => t.some(i => we('9L8')[i].slice(0, 2).sort().join() === '3,4')), false);
+// ---- 10L7–10L9: the added example: x - 1 edges of weight alpha in every MST
+const g7 = L.maxWeightCount(ids('10L7add'), we('10L7add')), t7 = L.mstBrute(ids('10L7add'), we('10L7add')).trees, isMax = i => we('10L7add')[i][2] === 9;
+eq('10L7 example: α, its edges, x, x − 1 (computed)', [g7.alpha, we('10L7add').filter(e => e[2] === 9).length, g7.comps.map(c => c.slice().sort().join('')).sort(), g7.answer], [9, 5, ['123', '45', '67'], 2]);
+eq('10L7 example: five MSTs, two edges of weight 9 in each, five different pairs (computed)', [t7.map(t => t.filter(isMax).length), new Set(t7.map(t => t.filter(isMax).join())).size], [[2, 2, 2, 2, 2], 5]);
+eq('10L7 example: (2,3) is in no MST (computed)', t7.some(t => t.some(i => we('10L7add')[i].slice(0, 2).join('') === '23')), false);
+for (const k of ['9L8', '9R7']) {
+  const n = ids(k), e = we(k), all = L.mstBrute(n, e).trees, cs = [...new Set(e.map(x => x[2]))];
+  eq(`10L6 on ${k}: a path within C in G <=> one in every MST, for every pair and every edge cost C (computed)`, n.every((a, i) => n.slice(i + 1).every(b => cs.every(c => all.every(t => !!L.boundedPath(n, e, a, b, c) === L.pathOver(n, e, t, a, b).edges.every(x => e[x][2] <= c))))), true);
+}
 for (const k of ['9R7', '9L8']) eq(`10R11 on ${k}: agrees with a search over all MSTs, for every edge`, we(k).map((e, i) => L.inSomeMst(ids(k), we(k), i).answer), we(k).map((e, i) => L.mstBrute(ids(k), we(k)).trees.some(t => t.includes(i))));
 const w17 = we('10R17'), n17 = ids('10R17'), at = e => w17.findIndex(([a, b]) => a === e[0] && b === e[1]), old = w17.slice(0, 9), T = G['10R17'].tree.map(at).sort((a, b) => a - b), fresh = G['10R17'].fresh.map(at);
 eq('10R17 G has 9 edges, T is an MST of it (weights added), G′ has one more edge', [old.length, L.mstBrute(n17, old).trees.some(t => t.slice().sort((a, b) => a - b).join() === T.join()), fresh], [9, true, [9]]);
@@ -77,7 +103,7 @@ const two = [...T, ...fresh].map(i => w17[i]);
 eq('10R18 an MST of G″ costs the same as an MST of G′', L.mstBrute(n17, two).cost, L.mstBrute(n17, w17).cost);
 
 // ---- the animations end in success and show the slides' numbers
-for (const [name, cfg] of Object.entries({ flowSteps: A.flowSteps, fordFulkerson: A.fordFulkerson, inSomeMst: A.inSomeMst, mstAfterAdd: A.mstAfterAdd }))
+for (const [name, cfg] of Object.entries({ flowSteps: A.flowSteps, fordFulkerson: A.fordFulkerson, inSomeMst: A.inSomeMst, mstAfterAdd: A.mstAfterAdd, flowProof: A.flowProof }))
   for (const p of Object.keys(cfg.presets)) for (const m of cfg.modeIds || [undefined]) {
     const r = cfg.build(p, m), last = r.frames[r.frames.length - 1];
     eq(`animation ${name} ${p} ${m || ''}: ends ok, every line exists`, [!!(last.result && last.result.ok), r.frames.every(x => x.line == null || r.code.some(c => c.n === x.line))], [true, true]);
